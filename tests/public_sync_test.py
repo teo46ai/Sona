@@ -67,5 +67,12 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     git(clone, "checkout", "-qB", "main")
     git(clone, "remote", "remove", "origin")
     assert "history" in run(clone, v1)
+    retired = pathlib.Path(tmp).resolve() / "retired"  # a clone of the retired public history is refused
+    assert run(retired, v1) == 0
+    git(retired, "add", "-A")
+    git(retired, "commit", "-qm", "old")
+    head = ps.git(retired, "rev-parse", "HEAD").strip()
+    ps.RETIRED_COMMITS = {head}
+    assert "retired" in run(retired, v2) and (retired / "a.txt").read_bytes() == b"a\n"
 
 print("public_sync tests passed")

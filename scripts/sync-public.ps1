@@ -4,10 +4,10 @@
 
     .\scripts\sync-public.ps1              # preview (dry run)
     .\scripts\sync-public.ps1 -Diff        # preview + text differences
-    .\scripts\sync-public.ps1 -Apply       # uygula
+    .\scripts\sync-public.ps1 -Apply       # apply
 #>
 param(
-    [string]$Dest = "C:\Sona-Public",
+    [string]$Dest = "C:\Sona-Public-Clean",
     [switch]$Apply,
     [switch]$Diff
 )

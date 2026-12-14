@@ -25,7 +25,7 @@ Güncelleme yayımlamak için kendi ECDSA anahtarınızı `RELEASE_SIGNING_GUIDE
 `-UpdatePubKeys` ile kendi deponuzu ve açık anahtarınızı gömün. Farklı ad/logo: `TRADEMARK_POLICY.draft.md`.
 
 ## 1. Temiz herkese açık depo
-`scripts/sync-public.ps1 -Apply` (özel depodan `C:\Sona-Public`'e). İstemci anonim indirdiği için depo güncellemeden
+`scripts/sync-public.ps1 -Apply` (özel depodan `C:\Sona-Public-Clean`'e). İstemci anonim indirdiği için depo güncellemeden
 önce **public** yapılmalı. Özel geliştirme deposu ve geçmişi olduğu gibi kalır.
 
 ## 2. Depo adresi

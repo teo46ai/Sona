@@ -2,8 +2,8 @@
 
 > **İterasyon 24.1 güncellemesi (2026-12-13):** bu belgedeki lisans durumu eskidir. Güncel durum: `FINAL_LICENSE_COMPLIANCE.md`, `RELEASE_BLOCKERS.md`.
 > `licenses/PENDING.md` kaldırıldı; tek engel kaydı `licenses/blockers.json`.
-> **24.2:** depo <https://github.com/teo46ai/Sona> (private), yerel `C:\Sona-Public` hazır, güncelleme deposu `cmake/repository.json`.
-> Kaynak kapısı açık engel göstermiyor; ikili ve güncelleme yayını engelli. Push, release, üretim anahtarı yok.
+> **24.2:** depo <https://github.com/teo46ai/Sona> (private), yerel `C:\Sona-Public-Clean` (24.7), güncelleme deposu `cmake/repository.json`.
+> Kaynak kapısı açık engel göstermiyor; ikili ve güncelleme yayını engelli. Kaynak push edildi (24.7); release ve üretim anahtarı yok.
 
 Tarih: 2026-12-12 (it. 22). `[x]` yalnız kanıtı olan maddeler içindir. Hukuki görüş değildir.
 "Engel" sütunu: **K** herkese açık kaynak yayını, **P** ikili paket dağıtımı, **S** "kararlı" etiketi.
@@ -31,7 +31,7 @@ Tarih: 2026-12-12 (it. 22). `[x]` yalnız kanıtı olan maddeler içindir. Hukuk
 | [ ] | Kaynak kodu gizliliği (IP, alan adı, kişisel yol, yazar kimliği) | K | Çalışma ağacında yer tutucu; özel geçmişte duruyor | Temiz geçmişli depo + noreply kimliği |
 | [ ] | Public repository aktarımı | K | Prosedür ve dry-run envanter hazır; uygulanmadı | `docs/PUBLIC_REPO_TRANSFER.md` |
 | [ ] | `SECURITY.md` bildirim kanalı | K | Metin hazır; GitHub ayarı açılmadı | Private vulnerability reporting etkin |
-| [ ] | Davranış kuralları | — | Taslak; iletişim adresi boş | Sahibi onaylar ve doldurur |
+| [x] | Davranış kuralları | — | `CODE_OF_CONDUCT.md` yürürlükte (sahip onayı 2026-12-14); bildirim adresi `sona.opensource@gmail.com` | — |
 
 ## Doğrulama
 

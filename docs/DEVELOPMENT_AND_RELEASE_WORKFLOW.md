@@ -5,7 +5,7 @@
 | Klasör | Görev |
 |---|---|
 | Özel depo (mevcut geliştirme deposu) | Bütün geliştirme. Geçmişi **hiçbir yere gönderilmez**. |
-| `C:\Sona-Public` | Temiz yayın deposu; `origin` = <https://github.com/teo46ai/Sona.git>. Kod burada elle değiştirilmez. |
+| `C:\Sona-Public-Clean` | Temiz yayın deposu; `origin` = <https://github.com/teo46ai/Sona.git>. Kod burada elle değiştirilmez. |
 
 Depo adresinin tek yapılandırma kaynağı `cmake/repository.json`. Belgelerdeki bağlantılar düz metindir; depo
 taşınırsa onları da değiştirin. Fork: bu dosyayı değiştirin (ya da `-UpdateRepo`) ve kendi anahtarınızı kullanın.
@@ -23,7 +23,7 @@ git add <dosyalar>; git commit -m "<mesaj>"
 Sonra public depoda:
 
 ```powershell
-cd C:\Sona-Public
+cd C:\Sona-Public-Clean
 git status; git diff --stat; git diff
 git add -A
 git commit -s -m "<mesaj>"
@@ -34,23 +34,14 @@ Eşitleme yalnız HEAD'deki onaylı dosyaları taşır. Commit edilmemiş deği�
 yapılmış bir değişiklikle (ör. GitHub'da birleştirilen bir PR) çakışırsa hiçbir şey yazmadan durur: değişikliği
 önce özel depoya alın, commit edin, yeniden çalıştırın. Önceki eşitlemede olmayan dosyalar silinmez.
 
-## İlk commit ve push (bir kez)
+## Resmî depo ve emekli edilen klasör
 
-Ön koşul: GitHub → Settings → Emails → "Keep my email addresses private" açık; aynı sayfadaki
-`...@users.noreply.github.com` adresini kopyalayın. Genel (`--global`) Git ayarı değişmez.
-
-```powershell
-cd C:\Sona-Public
-git config user.name "<GitHub'da görünecek ad>"
-git config user.email "<GitHub noreply adresi>"
-git ls-remote origin          # çıktı boş olmalı (GitHub deposu README/lisans olmadan açılmış olmalı)
-git add -A
-git commit -s -m "Sona 2.13.0: ilk kaynak yayını"
-git log --format="%an <%ae> | %cn <%ce>"   # yalnız noreply adresi görünmeli
-git push -u origin main
-```
-
-`git ls-remote` boş değilse **durun**; `--force` kullanmayın.
+Resmî kaynak deposu 2026-12-14'ten beri `C:\Sona-Public-Clean`'dir (`origin` aynı: `teo46ai/Sona`); ilk commit `b61c1da`
+push edildi. Eski `C:\Sona-Public` klasörü **kullanılmaz**: önceki public geçmişi taşır, oradan push etmek onu geri
+getirir. Koruma: `tools/public_sync.py` o geçmişi taşıyan hedefi reddeder; eski klonda push adresi kapalıdır ve
+`pre-push` kancası push'u durdurur (`--no-verify` kancayı atlar, kullanmayın). Başka bir bilgisayarda yayın klasörü
+gerekiyorsa `git clone https://github.com/teo46ai/Sona.git C:\Sona-Public-Clean` ile alın, yerel `user.name` ve
+GitHub noreply `user.email` ayarlayın.
 
 ## Kaynak yayını ile ikili yayın
 
@@ -97,7 +88,7 @@ olduktan sonra çalışır. İstemciye token gömülmez.
 ## İmzalama anahtarları (bir kez, siz çalıştırın)
 
 ```powershell
-cd C:\Sona-Public
+cd C:\Sona-Public-Clean
 pip install cryptography
 New-Item -ItemType Directory C:\Sona-Signing
 python tools\update_release.py keygen --out C:\Sona-Signing\sona-2026.sonakey --id sona-2026 | Add-Content C:\Sona-Signing\sona.pub -Encoding ascii

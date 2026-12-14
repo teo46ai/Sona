@@ -1,7 +1,7 @@
 # Temiz Herkese Açık Depoya Kaynak Aktarım Prosedürü
 
-> **İterasyon 24.2:** yerel `C:\Sona-Public` deposu `scripts/sync-public.ps1` (`tools/public_sync.py`) ile hazırlanır;
-> güncel prosedür [`DEVELOPMENT_AND_RELEASE_WORKFLOW.md`](DEVELOPMENT_AND_RELEASE_WORKFLOW.md). Push ve yayın yapılmadı.
+> **İterasyon 24.2:** yerel `C:\Sona-Public-Clean` deposu (24.7; eski `C:\Sona-Public` emekli) `scripts/sync-public.ps1` (`tools/public_sync.py`) ile hazırlanır;
+> güncel prosedür [`DEVELOPMENT_AND_RELEASE_WORKFLOW.md`](DEVELOPMENT_AND_RELEASE_WORKFLOW.md). Kaynak 2026-12-14'te push edildi; ikili yayın yapılmadı.
 > Aşağıdaki metin önceki hazırlık notlarıdır.
 
 Bu iterasyonda **repo oluşturulmadı, push yapılmadı, kaynak yayımlanmadı**, Git geçmişi ve author ayarları değiştirilmedi.

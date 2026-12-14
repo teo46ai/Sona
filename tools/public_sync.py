@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Syncs HEAD of the private repository into the clean public repository. Dry run by default; does NOT commit or push.
 
-  python tools/public_sync.py --dest C:\\Sona-Public            preview (writes nothing)
-  python tools/public_sync.py --dest C:\\Sona-Public --diff     preview + text differences
-  python tools/public_sync.py --dest C:\\Sona-Public --apply    apply
+  python tools/public_sync.py --dest C:\\Sona-Public-Clean            preview (writes nothing)
+  python tools/public_sync.py --dest C:\\Sona-Public-Clean --diff     preview + text differences
+  python tools/public_sync.py --dest C:\\Sona-Public-Clean --apply    apply
 
 File selection is the same as public_export.py / public_inventory.py. In the target only files written by the previous sync
 (PUBLIC_EXPORT_MANIFEST.json) and unchanged since then are updated or deleted. On a conflict with a change made by hand
@@ -29,6 +29,8 @@ STATE = "sona-sync.json"            # inside .git; does not enter the repository
 # Never exported even if it gets into the selection by mistake
 FORBIDDEN_SUFFIX = {".exe", ".dll", ".pdb", ".lib", ".pem", ".sonakey", ".key", ".p12", ".pfx"}
 FORBIDDEN_PREFIX = ("rnnoise_data",)   # model weights with unclear license
+# First commit of the retired public history (before 2026-12-14). A clone that still has it is never a target.
+RETIRED_COMMITS = {"561baaefe1a5f05cbdd69608e09c38e884bf8054"}
 
 
 class Stop(Exception):
@@ -86,7 +88,10 @@ def check_dest(src, dest, url):
         if remote != "origin" or got != [url] or push != [url]:
             raise Stop("Unexpected remote address: %s %s (only origin %s expected)" % (remote, got + push, url))
     private = set(git(src, "rev-list", "--all").split())
-    if private & set(git(dest, "rev-list", "--all").split()):
+    target = set(git(dest, "rev-list", "--all").split())
+    if RETIRED_COMMITS & target:
+        raise Stop("The target is the retired public repository; use the new one (C:\\Sona-Public-Clean)")
+    if private & target:
         raise Stop("The target has commits of the private repository; history was carried over")
     return True
 

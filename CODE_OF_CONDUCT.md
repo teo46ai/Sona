@@ -1,7 +1,6 @@
-# Code of Conduct (DRAFT — not yet adopted)
+# Code of Conduct
 
-This is a short draft for the project owner to review. It applies to issues, pull requests and other
-project spaces once adopted.
+This code of conduct applies to issues, pull requests and other project spaces.
 
 ## Expected
 
@@ -24,6 +23,6 @@ public issues.
 
 ## Türkçe
 
-Bu bir **taslaktır**. Saygılı olun; kişiyi değil kodu ve fikri eleştirin; taciz, hakaret, ayrımcılık,
+Saygılı olun; kişiyi değil kodu ve fikri eleştirin; taciz, hakaret, ayrımcılık,
 başkalarının özel bilgilerini yayımlama ve spam kabul edilmez. Özel bildirim adresi:
 **sona.opensource@gmail.com**. Özel bilgileri açık issue'lara yazmayın.
