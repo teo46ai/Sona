@@ -171,10 +171,13 @@ class Case:
 FILES = {"Sona.exe": EXE, "SonaUpdater.exe": UPDATER, "marker.txt": "yeni"}
 
 
+NEXT = 1000   # offered sequence: independent of the product's own SONA_RELEASE_SEQUENCE
+
+
 def release_for(name, **kw):
     kw.setdefault("key", KEY)
     files = kw.pop("files", FILES)
-    return make_release(WORK / "rel" / name, files, "9.0.0", 2, **kw)
+    return make_release(WORK / "rel" / name, files, "9.0.0", NEXT, **kw)
 
 
 # State numbers: UpdateManager::State
@@ -280,7 +283,7 @@ try:
             check("old files", (c.install / "marker.txt").read_text() == "eski"
                   and (c.install / "Sona.exe").stat().st_size == EXE.stat().st_size)
             check("failed sequence recorded",
-                  c.wait(lambda: "failedSequence=2" in c.ini.read_text("utf-8"), 30), c.ini.read_text("utf-8"))
+                  c.wait(lambda: f"failedSequence={NEXT}" in c.ini.read_text("utf-8"), 30), c.ini.read_text("utf-8"))
             c.stop()
             c.log.unlink(missing_ok=True)
             SERVER.serve(crash)

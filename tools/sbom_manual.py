@@ -1,7 +1,7 @@
 # Hand written SPDX SBOM generator (data from the same sources as docs/DEPENDENCY_INVENTORY.md; not tool output).
 # Use: python tools/sbom_manual.py docs/sbom <package directory (…/Sona)>   (digests computed from the real files)
 # Verify: python tools/check_sbom.py docs/sbom/*.spdx.json [--package-root <package>\Sona]
-import hashlib, json, pathlib, sys
+import hashlib, json, pathlib, re, sys
 out_dir = sys.argv[1]
 REPO = pathlib.Path(__file__).resolve().parent.parent
 package = pathlib.Path(sys.argv[2])
@@ -91,9 +91,15 @@ server_sys = [
 ]
 
 
-def build(name, comp_list, extra, files=None, root_license="GPL-3.0-or-later", note="Sona istemcisi 2.13.0."):
+# One source for the version: the root CMakeLists.txt
+VERSION = re.search(r'set\(SONA_VERSION "([^"]+)"', (pathlib.Path(__file__).resolve().parent.parent /
+                    "CMakeLists.txt").read_text(encoding="utf-8")).group(1)
+
+
+def build(name, comp_list, extra, files=None, root_license="GPL-3.0-or-later", note=None):
     pk, rel = [], []
-    root = pkg(name.replace("-", ""), name, "2.13.0", NA,
+    note = note or "Sona istemcisi " + VERSION + "."
+    root = pkg(name.replace("-", ""), name, VERSION, NA,
                NA, note)
     root["licenseDeclared"] = root_license
     pk.append(root)
@@ -103,7 +109,7 @@ def build(name, comp_list, extra, files=None, root_license="GPL-3.0-or-later", n
         pk.append(p)
         rel.append({"spdxElementId": root["SPDXID"], "relationshipType": "DEPENDS_ON", "relatedSpdxElement": p["SPDXID"]})
     doc = {"spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT", "name": name,
-           "documentNamespace": NS + name + "-2.13.0",
+           "documentNamespace": NS + name + "-" + VERSION,
            "creationInfo": {"created": NOW, "creators": ["Tool: manual-curation (Sona it22; araç çıktısı değil)"],
                             "comment": "Elle derlenmiş SBOM. Alanlar docs/DEPENDENCY_INVENTORY.md'deki doğrulama kaynaklarına dayanır; doğrulanamayanlar NOASSERTION. Dosya özetleri üretim anında verilen paketten hesaplanır (yerel test paketi; yayın değildir). Resmî SPDX doğrulayıcıdan geçirilmedi."},
            "packages": pk, "relationships": rel,

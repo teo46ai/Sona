@@ -17,6 +17,8 @@ param(
     [Parameter(Mandatory)][string]$OutDir,
     [string]$NotesTr = "",
     [string]$NotesEn = "",
+    [string]$QtSources = "",       # with -ExtraSources: also collect source archives, SBOM and the readiness report
+    [string]$ExtraSources = "",
     [string]$BuildDir = "C:\sona-release-build",
     [string]$QtDir = "C:\Qt\6.8.3\msvc2022_64",
     [string]$VcpkgRoot = "C:\vcpkg"
@@ -35,6 +37,8 @@ $cmake = Get-Content "$Src\CMakeLists.txt" -Raw -Encoding UTF8
 if ($cmake -notmatch ('set\(SONA_VERSION "' + [regex]::Escape($Version) + '"')) { Fail "-Version must equal SONA_VERSION in CMakeLists.txt" }
 if ($cmake -notmatch ('set\(SONA_RELEASE_SEQUENCE "' + $Sequence + '"')) { Fail "-Sequence must equal SONA_RELEASE_SEQUENCE in CMakeLists.txt" }
 if ((Get-Content "$Src\vcpkg.json" -Raw | ConvertFrom-Json).'version-string' -ne $Version) { Fail "vcpkg.json version-string differs" }
+if (git -C $Src status --porcelain) { Fail "The working tree is not clean: the binary must match a commit" }
+if ((git -C $Src tag --points-at HEAD) -notcontains "v$Version") { Fail "HEAD is not tagged v$Version" }
 foreach ($f in $PubKeys, $KeyFile) { if (-not (Test-Path $f)) { Fail "Not found: $f" } }
 if ((Resolve-Path $KeyFile).Path.StartsWith((Resolve-Path $Src).Path + "\", [StringComparison]::OrdinalIgnoreCase)) {
     Fail "The private key must not be inside the repository"
@@ -76,6 +80,16 @@ $Assets | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_ -Algorithm SHA256).Has
 
 Write-Host "`nReady: $OutDir" -ForegroundColor Green
 if (Test-Path "$BuildDir\dist\Sona\NOT-FOR-PUBLIC-DISTRIBUTION.txt") { Fail "The package carries NOT-FOR-PUBLIC-DISTRIBUTION.txt" }
+if ($QtSources -and $ExtraSources) {
+    & "$PSScriptRoot\release-assets.ps1" -PackageDir "$BuildDir\dist\Sona" -OutDir $OutDir -QtSources $QtSources `
+        -ExtraSources $ExtraSources -Miniaudio "$BuildDir\_deps\miniaudio-src" -NotesTr $NotesTr -NotesEn $NotesEn
+    if ($LASTEXITCODE -ne 0) { Fail "Source assets could not be collected" }
+    # everything listed in SHA256SUMS.txt is uploaded
+    $listed = Get-Content "$OutDir\SHA256SUMS.txt" | ForEach-Object { ($_ -split ' \*', 2)[1] }
+    $Assets = @(Get-ChildItem $OutDir -Recurse -File | Where-Object { $listed -contains $_.Name -and $_.FullName -notlike "*\symbols\*" } | ForEach-Object FullName)
+} else {
+    Write-Host "Source archives and SBOM were NOT collected (-QtSources / -ExtraSources not given)." -ForegroundColor Yellow
+}
 $pre = if ($Channel -eq "beta") { " --prerelease" } else { "" }
 Write-Host "`nTo publish (run by hand). Release immutability is on: upload ALL files (source archives included)"
 Write-Host "to the draft and verify; they cannot be changed after publishing. Tag v$Version must be pushed beforehand."

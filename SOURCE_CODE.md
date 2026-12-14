@@ -4,8 +4,8 @@ Bu belge Windows dağıtım paketindeki (`Sona-Windows-x64.zip`) ikililerin hang
 
 ## 1. Sona kaynağı
 
-- Depo: <https://github.com/teo46ai/Sona> (şu an private; kaynak henüz yayımlanmadı).
-- Bu paketin kaynağı: depodaki sürüm etiketi `[DOLDURULACAK: örn. v2.13.0]` ve o etiketin gösterdiği commit.
+- Depo: <https://github.com/teo46ai/Sona> (public).
+- Bu paketin kaynağı: depodaki sürüm etiketi `[DOLDURULACAK: örn. v2.14.0]` ve o etiketin gösterdiği commit.
 - Derleme: `scripts/build-windows.ps1` (Qt `-QtDir`, vcpkg `-VcpkgRoot`, derleme `-BuildDir`), `docs/BUILD_AND_TEST.md`.
 
 ## 2. vcpkg ile gelen bileşenler (ikililer: `avcodec-63.dll`, `avutil-61.dll`, `swscale-10.dll`, `libx264-165.dll`, `libvpl.dll`, `opus.dll`, `libspeexdsp.dll`)

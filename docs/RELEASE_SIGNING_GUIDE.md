@@ -1,6 +1,7 @@
 # Güncelleme imzalama anahtarı kılavuzu
 
-**Üretim anahtarı henüz üretilmedi.** Aşağıdaki adımları yalnız sen, kendi bilgisayarında yap.
+Özel anahtarlar yalnız yayıncının bilgisayarında tutulur; depoda yoktur. Aşağıdaki adımları yalnız sen, kendi
+bilgisayarında yap. Anahtarlar zaten varsa yeniden üretme: dağıtılmış istemciler eski açık anahtarlara güvenir.
 Gereksinim: Python ve `pip install cryptography`.
 
 ## İlk kurulum (bir kez)
@@ -23,6 +24,29 @@ sona-yedek <128 onaltılık>
 
 `sona.pub` gizli değildir. `*.sonakey` ve parolası gizlidir: depoya, bulut klasörüne, sohbete koyma. Depoda
 `.gitignore` `*.sonakey` ve `*.pem` içerir; `keygen` depo içine yazmayı reddeder.
+
+`keygen` var olan bir anahtar dosyasının üzerine yazmaz. `sona.pub`'a aynı kimliği iki kez ekleme; derleme durur.
+
+## Doğrulama, izinler, yedek
+
+Açık satırın anahtar dosyasıyla eşleştiğini doğrula (parola sorar; çıktı `sona.pub` satırıyla aynı olmalı):
+
+```powershell
+python tools\update_release.py pubkey --key C:\Sona-Signing\sona-2026.sonakey --id sona-2026
+python tools\update_release.py pubkey --key C:\Sona-Signing\sona-yedek.sonakey --id sona-yedek
+Get-Content C:\Sona-Signing\sona.pub
+```
+
+`C:\` altında açılan klasör, bilgisayardaki diğer hesaplara da yazma izni verebilir; o durumda açık anahtar
+dosyası değiştirilip derlemeye yabancı bir anahtar gömülebilir. Klasörü yalnız kendi hesabına kısıtla:
+
+```powershell
+icacls C:\Sona-Signing /inheritance:r /grant:r "$($env:USERNAME):(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F"
+icacls C:\Sona-Signing
+```
+
+Yedek anahtarı şifreli (ör. BitLocker To Go) çıkarılabilir bir belleğe taşı, oradan `pubkey` komutuyla bir kez
+oku, sonra bilgisayardaki kopyayı sil. İki özel anahtarı aynı yerde saklama.
 
 ## Derlemeye gömme
 

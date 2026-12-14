@@ -10,8 +10,8 @@ project(Telsiz LANGUAGES C CXX)
 
 # SINGLE source of the client version. vcpkg.json "version-string" is kept equal by hand (prepare-release.ps1 checks).
 # The sequence number increases with every release; the update system uses it to block downgrades.
-set(SONA_VERSION "2.13.0" CACHE STRING "Sona client version (SemVer)")
-set(SONA_RELEASE_SEQUENCE "1" CACHE STRING "Release sequence number (increases monotonically)")
+set(SONA_VERSION "2.14.0" CACHE STRING "Sona client version (SemVer)")
+set(SONA_RELEASE_SEQUENCE "2" CACHE STRING "Release sequence number (increases monotonically)")
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(NOT DEFINED QT_QML_GENERATE_QMLLS_INI)

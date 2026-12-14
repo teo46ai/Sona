@@ -57,33 +57,27 @@ Engeller kapandıktan sonra:
 1. Özel depoda `SONA_VERSION`, `SONA_RELEASE_SEQUENCE` (`CMakeLists.txt`), `version-string` (`vcpkg.json`) ve
    `SOURCE_CODE.md` sürüm etiketini güncelleyin; commit, eşitle, public commit, push.
 2. Public depoda çalışma ağacı temizken: `git tag v<V>; git push origin v<V>`.
-3. Yine public depoda paketleyin ve imzalayın (depo adresi kendiliğinden gelir):
+3. Yine public depoda paketleyin ve imzalayın (depo adresi kendiliğinden gelir). Betik, çalışma ağacı temiz ve
+   `HEAD` `v<V>` etiketli değilse durur; parolayı kendisi sorar:
 
    ```powershell
    .\scripts\prepare-release.ps1 -Version <V> -Sequence <S> -PubKeys C:\Sona-Signing\sona.pub `
      -KeyFile C:\Sona-Signing\sona-2026.sonakey -KeyId sona-2026 `
-     -NotesTr <notlar.tr.txt> -NotesEn <notlar.en.txt> -BuildDir C:\sona-release-<V> -OutDir C:\sona-yayin\<V>
+     -NotesTr <notlar.tr.txt> -NotesEn <notlar.en.txt> -BuildDir C:\sona-release-<V> -OutDir C:\sona-yayin\<V> `
+     -QtSources <Qt kaynak arşivleri> -ExtraSources <rnnoise ve miniz arşivleri>
    ```
 
-4. Kaynak arşivlerini **aynı public commit'ten ve aynı paketten** üretin (vcpkg HEAD baseline'da olmalı):
-
-   ```powershell
-   python tools\make_source_bundle.py --package C:\sona-release-<V>\dist\Sona --qt-src <Qt arşivleri> `
-     --extra <rnnoise ve miniz arşivleri> --miniaudio C:\sona-release-<V>\_deps\miniaudio-src `
-     --write --out C:\sona-yayin\<V>-kaynak
-   ```
-
-   Çıktı düz yapıdadır (yaklaşık 140 MB; dosya başına 2 GiB sınırının çok altında).
-5. Betiğin yazdırdığı `gh release create ... --draft --verify-tag` komutunu çalıştırın; kaynak arşivlerini
-   `gh release upload v<V> <dosyalar> --repo teo46ai/Sona` ile **taslağa** ekleyin.
-6. Taslaktaki her dosyayı indirip özetini doğrulayın; kaynak arşivleri eksiksiz olmalı.
-7. `gh release edit v<V> --repo teo46ai/Sona --draft=false`.
+   Çıktı: imzalı ZIP, manifest ve imza, sunucu kaynak arşivi, karşılık gelen kaynaklar, SBOM, `SHA256SUMS.txt`,
+   `RELEASE-READINESS.txt` (yerel rapor, yüklenmez), `symbols\` (yüklenmez).
+4. Betiğin yazdırdığı `gh release create ... --draft --verify-tag` komutunu çalıştırın (tüm dosyaları içerir).
+5. Taslaktaki her dosyayı indirip `SHA256SUMS.txt` ile doğrulayın.
+6. `gh release edit v<V> --repo teo46ai/Sona --draft=false`.
 
 **Release değişmezliği açık:** yayımlanan asset değiştirilemez (`--clobber` yok), etiket yeniden kullanılmaz.
 Hatalı yayın = yeni sürüm ve daha yüksek sıra. Aynı sürüm numarasıyla farklı ikili yayımlanmaz.
 
-Depo **private** olduğu sürece istemcinin anonim istekleri başarısız olur (404); güncelleme ancak depo public
-olduktan sonra çalışır. İstemciye token gömülmez.
+Depo public'tir; istemci anonim istek yapar ve ona token gömülmez. Henüz release yok: bu durumda denetim
+"güncelleme yok" sonucunu verir.
 
 ## İmzalama anahtarları (bir kez, siz çalıştırın)
 

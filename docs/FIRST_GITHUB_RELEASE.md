@@ -1,7 +1,8 @@
 # İlk GitHub yayını (adım adım)
 
-**Durum (it. 24.2):** depo <https://github.com/teo46ai/Sona> açıldı (private, release değişmezliği açık); henüz push, release ve üretim anahtarı yok,
-gerçek GitHub ile güncelleme denenmedi. Kısa günlük akış: [`DEVELOPMENT_AND_RELEASE_WORKFLOW.md`](DEVELOPMENT_AND_RELEASE_WORKFLOW.md).
+**Durum (it. 24.8):** depo <https://github.com/teo46ai/Sona> public; henüz etiket ve release yok, gerçek GitHub
+yayınıyla güncelleme denenmedi. İlk yayın: sürüm `2.14.0`, sıra `2` (önceki yerel derlemeler sıra `1` idi);
+sonraki `2.14.1`, sıra `3`. Kısa günlük akış: [`DEVELOPMENT_AND_RELEASE_WORKFLOW.md`](DEVELOPMENT_AND_RELEASE_WORKFLOW.md).
 Ayrıntı: [`RELEASE_GUIDE.md`](RELEASE_GUIDE.md), [`RELEASE_SIGNING_GUIDE.md`](RELEASE_SIGNING_GUIDE.md),
 [`AUTO_UPDATE_DESIGN.md`](AUTO_UPDATE_DESIGN.md), [`UPDATE_RECOVERY.md`](UPDATE_RECOVERY.md).
 
@@ -63,8 +64,12 @@ bulunsun; sonradan eklenen anahtarı güncellememiş istemciler tanımaz.
 ```powershell
 .\scripts\prepare-release.ps1 -Version <V> -Sequence <S> `
   -PubKeys <anahtar>\sona.pub -KeyFile <anahtar>\sona-birincil.sonakey -KeyId sona-2026 `
-  -NotesTr notlar.tr.txt -NotesEn notlar.en.txt -OutDir <yayın>
+  -NotesTr notlar.tr.txt -NotesEn notlar.en.txt -OutDir <yayın> `
+  -QtSources <Qt kaynak arşivleri> -ExtraSources <rnnoise ve miniz arşivleri>
 ```
+
+Betik, depoda çalışma ağacı temiz ve `HEAD` `v<V>` etiketli değilse durur: etiketi 3. adımdan **önce** yerelde oluştur.
+Manifest imzası güncellemeyi doğrular; Authenticode kod imzası **değildir**, SmartScreen uyarısını kaldırmaz.
 
 İsteğe bağlı: `-Channel beta`, `-BuildDir`, `-QtDir`, `-VcpkgRoot`. Manifest imzalanırken anahtar parolası sorulur.
 

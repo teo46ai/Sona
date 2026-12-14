@@ -106,7 +106,16 @@ bool saveJournal(const Paths& p, const Journal& j) {
     DWORD w = 0;
     const bool ok = WriteFile(h, s.data(), DWORD(s.size()), &w, nullptr) && w == s.size() && FlushFileBuffers(h);
     CloseHandle(h);
-    return ok && MoveFileExW(tmp.c_str(), p.journal().c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+    if (!ok) return false;
+    // Same bounded retry as move(): a reader without delete sharing (antivirus, indexer) blocks the replace briefly
+    for (int attempt = 0; attempt < 20; ++attempt) {
+        if (MoveFileExW(tmp.c_str(), p.journal().c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return true;
+        const DWORD e = GetLastError();
+        if (e != ERROR_SHARING_VIOLATION && e != ERROR_ACCESS_DENIED && e != ERROR_LOCK_VIOLATION) break;
+        Sleep(250);
+    }
+    logLine(p, "journal could not be written (" + std::to_string(GetLastError()) + ")");
+    return false;
 }
 
 std::string preflight(const Paths& p, const Journal& j) {

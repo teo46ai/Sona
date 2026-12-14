@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import threading
 import tempfile
 import time
 
@@ -92,6 +93,19 @@ check("health argument", "--update-health=" + TOKEN in launches(staging))
 check("COMMITTED", '"COMMITTED"' in state(staging))
 check("staging temizlendi", not (staging / "package.zip").exists() and not (staging / "backup").exists()
       and not (staging / "new").exists())
+
+
+print("journal briefly held open by another reader (antivirus, indexer)")
+install, staging = setup("held")
+(staging / "journal.json").write_text('{"state":"COMMITTED","version":"2.13.0","sequence":1,"attempts":0,'
+                                      '"old":[],"new":[]}', encoding="utf-8")
+held = open(staging / "journal.json", "rb")   # no delete sharing: the replace fails until this is closed
+release = threading.Timer(3, held.close)
+release.start()
+rc = run(staging)
+release.join()
+check("held journal: installed after a retry", rc == 0 and '"COMMITTED"' in state(staging)
+      and snapshot(install).get("data/a.txt") == b"yeni", rc)
 
 
 def expect_rollback(name, label, behavior):

@@ -26,8 +26,11 @@ Paket `NOT-FOR-PUBLIC-DISTRIBUTION.txt` içerir (lisans maddeleri: `docs/OPEN_SO
 ```powershell
 .\scripts\prepare-release.ps1 -Version 2.14.0 -Sequence 2 `
   -PubKeys E:\sona-anahtar\sona.pub -KeyFile E:\sona-anahtar\sona-2026.sonakey -KeyId sona-2026 `
-  -NotesTr notlar.tr.txt -NotesEn notlar.en.txt -OutDir C:\sona-yayin\2.14.0
+  -NotesTr notlar.tr.txt -NotesEn notlar.en.txt -OutDir C:\sona-yayin\2.14.0 `
+  -QtSources <Qt kaynak arşivleri> -ExtraSources <rnnoise ve miniz arşivleri>
 ```
+
+Çalışma ağacı temiz ve `HEAD` `v<V>` etiketli olmalı (etiketi önce yerelde oluştur).
 
 Beta için `-Channel beta` (sürüm `2.14.0-beta.1` gibi). Betik: Release derleme (FI ve test anahtarları kapalı) →
 lisans denetimi → `sona-files.json` → ZIP → `symbols\Sona.pdb` → manifest + imza → `SonaUpdater --verify` →
