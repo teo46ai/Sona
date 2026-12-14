@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement
+labels: ["enhancement"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: textarea
+  id: problem
+  attributes:
+    label: What problem would this solve?
+  validations:
+    required: true
+- type: textarea
+  id: proposal
+  attributes:
+    label: Proposed solution
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives considered
+  validations:
+    required: false
+- type: textarea
+  id: compat
+  attributes:
+    label: Protocol or compatibility impact
+  validations:
+    required: false

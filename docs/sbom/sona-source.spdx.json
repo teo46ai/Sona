@@ -1,0 +1,977 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sona-source",
+  "documentNamespace": "https://github.com/teo46ai/Sona/spdx/sona-source-2.13.0",
+  "creationInfo": {
+    "created": "2026-12-13T00:00:00Z",
+    "creators": [
+      "Tool: manual-curation (Sona it22; araç çıktısı değil)"
+    ],
+    "comment": "Elle derlenmiş SBOM. Alanlar docs/DEPENDENCY_INVENTORY.md'deki doğrulama kaynaklarına dayanır; doğrulanamayanlar NOASSERTION. Dosya özetleri üretim anında verilen paketten hesaplanır (yerel test paketi; yayın değildir). Resmî SPDX doğrulayıcıdan geçirilmedi."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-sonasource",
+      "name": "sona-source",
+      "versionInfo": "2.13.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-3.0-or-later AND AGPL-3.0-or-later AND MIT AND CC0-1.0 AND CC-BY-4.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sona kaynak deposu (çok lisanslı; LICENSE)."
+    },
+    {
+      "SPDXID": "SPDXRef-Qt",
+      "name": "Qt (Core, Gui, Widgets, Svg, Quick, QuickControls2, Multimedia, Network, Qml)",
+      "versionInfo": "6.8.3",
+      "downloadLocation": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only OR GPL-3.0-only OR GPL-2.0-only OR LicenseRef-Qt-Commercial",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (DLL). Sürüm: C:/Qt/6.8.3/msvc2022_64/sbom/*.spdx.json ve Qt6Core.dll ProductVersion. Qt'nin dahili paketlenmiş üçüncü taraf kodu (pcre2, zlib, libpng, libjpeg-turbo, freetype, harfbuzz, double-conversion, md4c ...) Qt SBOM'unda listelidir."
+    },
+    {
+      "SPDXID": "SPDXRef-FFmpeg",
+      "name": "FFmpeg (libavcodec, libavutil, libswscale)",
+      "versionInfo": "9.1 (vcpkg port 9.1#2)",
+      "downloadLocation": "git+https://github.com/ffmpeg/ffmpeg@n9.1",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-or-later",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (avcodec-63.dll, avutil-61.dll, swscale-10.dll). Gömülü yapılandırma: --enable-gpl --enable-libx264 --enable-libvpl --enable-amf --enable-ffnvcodec; --enable-nonfree ve --enable-version3 YOK (avcodec-63.dll içinden doğrulandı); 'libavcodec license: GPL version 2 or later'. Sona minimal yapısı (cmake/vcpkg-ports/ffmpeg): --disable-everything + h264 çözücü, libx264/nvenc/amf/qsv/mf kodlayıcı, d3d11va/dxva2."
+    },
+    {
+      "SPDXID": "SPDXRef-x264",
+      "name": "x264",
+      "versionInfo": "0.165.3222 (vcpkg)",
+      "downloadLocation": "https://code.videolan.org/videolan/x264",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-or-later",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libx264-165.dll). Kaynak commit b35605ace3ddf7c1a5d67a2eb553f034aef41d55; arşiv SHA-512 vcpkg portfile ile eşleşti. GPL başlıklı 224 dosyanın 223'ü 'version 2 ... or (at your option) any later version' içerir; extras/getopt.c yalnız x264 komut satırı aracına girer (Makefile SRCCLI); kütüphanenin 91 nesne dosyasında extras/ yoktur ve paketteki DLL derleme ağacındakiyle aynıdır."
+    },
+    {
+      "SPDXID": "SPDXRef-libvpl",
+      "name": "oneVPL / libvpl dispatcher",
+      "versionInfo": "2.17 (vcpkg port 2.17.0#1)",
+      "downloadLocation": "https://github.com/intel/libvpl",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libvpl.dll). vcpkg copyright: MIT, Intel Corporation 2020."
+    },
+    {
+      "SPDXID": "SPDXRef-amf",
+      "name": "AMD AMF headers",
+      "versionInfo": "1.5.3#1",
+      "downloadLocation": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız başlık (FFmpeg derlemesine statik girer). vcpkg copyright: MIT + standartlar bildirimi."
+    },
+    {
+      "SPDXID": "SPDXRef-ffnvcodec",
+      "name": "nv-codec-headers (ffnvcodec)",
+      "versionInfo": "13.1.15.0",
+      "downloadLocation": "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız başlık (derleme zamanı)."
+    },
+    {
+      "SPDXID": "SPDXRef-opus",
+      "name": "Opus",
+      "versionInfo": "1.6.1",
+      "downloadLocation": "https://opus-codec.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (opus.dll). vcpkg copyright: BSD-3."
+    },
+    {
+      "SPDXID": "SPDXRef-speexdsp",
+      "name": "SpeexDSP",
+      "versionInfo": "1.2.1#1",
+      "downloadLocation": "https://github.com/xiph/speexdsp",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libspeexdsp.dll). vcpkg copyright: BSD-3 (Xiph.org ve diğer hak sahipleri)."
+    },
+    {
+      "SPDXID": "SPDXRef-rnnoise",
+      "name": "RNNoise (kod)",
+      "versionInfo": "0.2",
+      "downloadLocation": "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (SHA256 90fce4b0... sabit), statik. COPYING: BSD-3."
+    },
+    {
+      "SPDXID": "SPDXRef-rnnoise-model",
+      "name": "RNNoise model ağırlıkları (src/rnnoise_data.c, SHA-256 DECE58EABCA6A722A0BD9DBC8DFADBA27ABAC1271760FAD65E1071F54717DC78)",
+      "versionInfo": "0.2",
+      "downloadLocation": "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Model lisansı upstream tarafından belirtilmemiş (xiph/rnnoise #284, #286 açık, bakımcı yanıtı yok) -> NOASSERTION; tahmin edilmedi. Bkz. docs/LICENSE_OBLIGATIONS.md §3."
+    },
+    {
+      "SPDXID": "SPDXRef-miniaudio",
+      "name": "miniaudio",
+      "versionInfo": "0.11.21",
+      "downloadLocation": "https://github.com/mackron/miniaudio",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Unlicense OR MIT-0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (git tag 0.11.21 = commit 4a5b74bef029b3592c54b6048650ee5f972c1a48, CMake denetler), statik tek başlık. LICENSE: Alternative 1 Public Domain/Unlicense, Alternative 2 MIT No Attribution."
+    },
+    {
+      "SPDXID": "SPDXRef-miniz",
+      "name": "miniz",
+      "versionInfo": "3.0.2",
+      "downloadLocation": "https://github.com/richgel999/miniz/releases/download/3.0.2/miniz-3.0.2.zip",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (URL_HASH SHA256 ada38db0b703a56d3dd6d57bf84a9c5d664921d870d8fea4db153979fb5332c5; cmake/SonaUpdate.cmake), statik: Sona.exe ve SonaUpdater.exe. Yalnız ZIP okuma/açma."
+    },
+    {
+      "SPDXID": "SPDXRef-sounds",
+      "name": "Sona bildirim sesleri (sounds/, 10 dosya, qrc ile exe'ye gömülü)",
+      "versionInfo": "it24.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "CC0-1.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "tools/generate_sona_sounds.py ile sentezlendi; üçüncü taraf örnek yok. Özetler kaynak SBOM'unda."
+    },
+    {
+      "SPDXID": "SPDXRef-icons-table",
+      "name": "Çizgi ikon geometrileri (ImageProviders.cpp, 101 ikon; lucide-static)",
+      "versionInfo": "1.91.0",
+      "downloadLocation": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC AND MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "tools/gen_icons.py ile üretilir; Feather kökenli ikonlar MIT. docs/ICON_SOURCES.md."
+    },
+    {
+      "SPDXID": "SPDXRef-logo",
+      "name": "Uygulama logosu (client/assets/sona.{png,ico}, telsiz.{png,ico})",
+      "versionInfo": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Kaynak lisanslarına dahil değil (marka). Hak proje sahibinin beyanına dayanır; docs/TRADEMARK_POLICY.draft.md."
+    },
+    {
+      "SPDXID": "SPDXRef-noto",
+      "name": "Noto Sans yedek fontları (9 aile, 18 TTF)",
+      "versionInfo": "NOASSERTION",
+      "downloadLocation": "https://github.com/notofonts/notofonts.github.io",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "OFL-1.1",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Değiştirilmeden dağıtılır; sürümler THIRD_PARTY_NOTICES.md. licenses/Noto-OFL-1.1.txt."
+    },
+    {
+      "SPDXID": "SPDXRef-qtcatalogs",
+      "name": "Qt çeviri katalogları (qtbase_*.qm, exe'ye gömülü)",
+      "versionInfo": "6.8.3",
+      "downloadLocation": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qttranslations-everywhere-src-6.8.3.tar.xz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only OR GPL-3.0-only OR GPL-2.0-only OR LicenseRef-Qt-Commercial",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız Qt'nin sağladığı diller."
+    },
+    {
+      "SPDXID": "SPDXRef-sqlite",
+      "name": "SQLite amalgamation",
+      "versionInfo": "3.54.1",
+      "downloadLocation": "https://sqlite.org/2026/sqlite-amalgamation-3540100.zip",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LicenseRef-SQLite-PublicDomain",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Vendored: third_party/sqlite/. Yalnız sunucu. SQLITE_VERSION.txt içindeki SHA3-256 yerel olarak doğrulanmadı (belge beyanı)."
+    },
+    {
+      "SPDXID": "SPDXRef-asio",
+      "name": "Asio (standalone)",
+      "versionInfo": "1:1.30.2-1build1 (WSL Ubuntu dev ortamı)",
+      "downloadLocation": "https://think-async.com/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSL-1.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sunucu, yalnız başlık, sistem paketi libasio-dev. Debian copyright: Boost; bazı dosyalar GPL işaretli (derleme betikleri, başlıklara girmez - DOĞRULANMADI)."
+    },
+    {
+      "SPDXID": "SPDXRef-openssl",
+      "name": "OpenSSL",
+      "versionInfo": "3.5.5-1ubuntu3.8 (WSL dev ortamı; hedef Ubuntu 22.04 = 3.0.x DOĞRULANMADI)",
+      "downloadLocation": "https://www.openssl.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sunucu, sistem paketi libssl-dev, dinamik. Windows istemci OpenSSL KULLANMAZ (bcrypt)."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-sonasource"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Qt"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-FFmpeg"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-x264"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-libvpl"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-amf"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ffnvcodec"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-opus"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-speexdsp"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-rnnoise"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-rnnoise-model"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-miniaudio"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-miniz"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-sounds"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-icons-table"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-logo"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-noto"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-qtcatalogs"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-sqlite"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-asio"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-openssl"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-2"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-4"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-5"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-6"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-9"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-0-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-1-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-2-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-3-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-4-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-5-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-6-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-7-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-8-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-9-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-10-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-11-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-12-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-13-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-14-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-15-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-16-font"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonasource",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-f-17-font"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-Qt-Commercial",
+      "name": "Qt Commercial License",
+      "extractedText": "Qt Company ticari lisansı (Sona kullanmaz; yalnız seçenek)."
+    },
+    {
+      "licenseId": "LicenseRef-SQLite-PublicDomain",
+      "name": "SQLite public domain dedication",
+      "extractedText": "SQLite kaynağı public domain'dir (sqlite.org/copyright.html)."
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-f-0",
+      "fileName": "./sounds/Direct Message.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8d157dae2ada4cee495e3f6477aab7db1638010c74d0e9f708c01e26851ce308"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "76844 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-1",
+      "fileName": "./sounds/Error.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bdac2e039303dc25659d3dc31fff71854f335eed186ce19ec9db99b8adefa3a1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "88364 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-2",
+      "fileName": "./sounds/Message.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f723a3bd01e2c67c64c37019974bb887583d600e05430925d92de8452d091a55"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "86444 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-3",
+      "fileName": "./sounds/Mute.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d904c032548fb3e740cc4d645ecac2c7c3664e688b27d40230f953b3615c033a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "17324 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-4",
+      "fileName": "./sounds/Reconnected.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61f36420f763743341ffbd4a79e740aaf97b2c5584391dff59cc5a976dbac13c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "65324 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-5",
+      "fileName": "./sounds/Stream Ended.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b3086a958d6112661569ec60427e578e6fb8450c1d42b07b1449df54ba2926b4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "76844 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-6",
+      "fileName": "./sounds/Stream.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c7d8a33a66b5fe807fdcfa4b5d444438adce9b8736b5326b80bff09bc0f4338"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "80684 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-7",
+      "fileName": "./sounds/Unmute.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f4efe21ea726fe062de545dced163b6d77d3618c85a46c426bb7ecacd97fbbb6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "17324 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-8",
+      "fileName": "./sounds/User joined.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e876923136a047754c33daa32b7a4156d1da8cf26f52b25abe1faee515f0c55e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "99884 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-9",
+      "fileName": "./sounds/User left.wav",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "12fda9bc3bfa28d746ce7ecec3a171ec33e9c9ccc668f4800c21638ad8f655bf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "CC0-1.0"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "99884 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-0-font",
+      "fileName": "./client/assets/fonts/NotoSans-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "631484 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-1-font",
+      "fileName": "./client/assets/fonts/NotoSans-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "621572 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-2-font",
+      "fileName": "./client/assets/fonts/NotoSansArabic-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e5462d2e8be880317b9f49b5b2da109ddb6a3563d91cc604b67f3535832a555"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "261460 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-3-font",
+      "fileName": "./client/assets/fonts/NotoSansArabic-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "234892 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-4-font",
+      "fileName": "./client/assets/fonts/NotoSansBengali-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "923c6a4c2eb618a57ed83f4bca855b4f5287b87906a4d9df40a2ffa8ebd8c2e8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "144828 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-5-font",
+      "fileName": "./client/assets/fonts/NotoSansBengali-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b55c62ee531e3214da6c0701daecea89a52ba42db7d8206b92e6b51f397a3193"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "143072 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-6-font",
+      "fileName": "./client/assets/fonts/NotoSansDevanagari-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6a09c8d797cfc803d32cdc731e809424d74cbaff59f503de34ade421a08e5bc2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "250176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-7-font",
+      "fileName": "./client/assets/fonts/NotoSansDevanagari-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e3c66638958c3e2ab5d37f47a8deb89fffeb7be9985c665a519bbc7ba762313"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "243520 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-8-font",
+      "fileName": "./client/assets/fonts/NotoSansGujarati-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7c1da9cad53f83804a330bad413b015987f4b6520da54263b0e39b7b8736525b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "201032 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-9-font",
+      "fileName": "./client/assets/fonts/NotoSansGujarati-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9b5a7aaeeb649a2e75a49d8b006a1f87db1b61c0df3b001609f4e0725d88dbf6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "200704 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-10-font",
+      "fileName": "./client/assets/fonts/NotoSansHebrew-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "da9226e886c245a7e11673c24dec82bded64d8574c1e1f03983bf89297d2aaa8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "26860 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-11-font",
+      "fileName": "./client/assets/fonts/NotoSansHebrew-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cdefaf8efd47045f6820928eba84db5bed7557539328952b5f828315485e02ee"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "26860 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-12-font",
+      "fileName": "./client/assets/fonts/NotoSansTamil-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "683682d585698b8b44da066d4903762d8aaa471bdffb919ac869753689ba3950"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "77176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-13-font",
+      "fileName": "./client/assets/fonts/NotoSansTamil-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3c0a186feb3c63c7f6d63e1511dcdc144e745ae09b98e217c83f3e317974f6f9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "73992 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-14-font",
+      "fileName": "./client/assets/fonts/NotoSansTelugu-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec98c4f82abfe52ebe00be298d39c469deb86cf027929987759ba1eab361fbb4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "243412 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-15-font",
+      "fileName": "./client/assets/fonts/NotoSansTelugu-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b274780b69d1d23fe84b55e809a152cb2ac5306d33864b1f87622f6971871aae"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "235176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-16-font",
+      "fileName": "./client/assets/fonts/NotoSansThai-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2ac6c6e8a478e23b15f76e4894af1fa2210f8f350e4e6e54aad530bec03efbfb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "37824 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-f-17-font",
+      "fileName": "./client/assets/fonts/NotoSansThai-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61cf814eec46b294d6ea4401ac295d0cecd5207bd2331dcc5a15e7301d30ee44"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "37780 bayt"
+    }
+  ]
+}

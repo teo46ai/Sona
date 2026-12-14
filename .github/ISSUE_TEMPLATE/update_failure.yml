@@ -1,0 +1,84 @@
+name: Update failure
+description: The in-app update failed or rolled back
+labels: ["update"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: current
+  attributes:
+    label: Current version
+    description: Version before the update
+  validations:
+    required: true
+- type: input
+  id: target
+  attributes:
+    label: Target version
+  validations:
+    required: true
+- type: dropdown
+  id: channel
+  attributes:
+    label: Update channel
+    options:
+      - "stable"
+      - "beta"
+  validations:
+    required: true
+- type: input
+  id: windows
+  attributes:
+    label: Windows version and build
+    description: winver
+  validations:
+    required: true
+- type: dropdown
+  id: stage
+  attributes:
+    label: Failing stage
+    options:
+      - "Check"
+      - "Download"
+      - "Verification"
+      - "Installation"
+      - "Restart / health check"
+      - "Recovery after crash or power loss"
+  validations:
+    required: true
+- type: dropdown
+  id: rollback
+  attributes:
+    label: Rollback result
+    options:
+      - "Previous version restored"
+      - "Rollback failed"
+      - "Nothing was installed"
+      - "Unknown"
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What happened?
+    description: Include the message shown
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Sanitised updater log
+    description: From .sona-update\\updater.log in the installation folder. Remove user names and paths.
+    render: text
+  validations:
+    required: false
+- type: checkboxes
+  id: clean
+  attributes:
+    label: Privacy
+    options:
+      - label: I removed personal data, paths and server addresses from the logs.
+        required: true

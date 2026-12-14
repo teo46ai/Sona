@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-label="Sona: native, self-hosted voice, messaging and screen sharing">
+<title>Sona: native, self-hosted voice, messaging and screen sharing</title>
+<!-- SPDX-FileCopyrightText: 2026 Sona contributors; SPDX-License-Identifier: CC-BY-4.0 -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1640"/><stop offset="1" stop-color="#0b0d12"/></linearGradient></defs>
+<rect width="960" height="300" rx="18" fill="url(#g)"/>
+<circle cx="800" cy="150" r="150" fill="none" stroke="#9178ff" stroke-width="3" opacity="0.10"/>
+<circle cx="800" cy="150" r="110" fill="none" stroke="#9178ff" stroke-width="3" opacity="0.18"/>
+<circle cx="800" cy="150" r="72" fill="none" stroke="#9178ff" stroke-width="3" opacity="0.30"/>
+<circle cx="800" cy="150" r="36" fill="none" stroke="#9178ff" stroke-width="3" opacity="0.55"/>
+<circle cx="800" cy="150" r="11" fill="#9178ff"/>
+<text x="52" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="700" fill="#ffffff" text-anchor="start">Sona</text>
+<text x="54" y="136" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#d9d4ff" text-anchor="start">Native, self-hosted voice chat, messaging</text>
+<text x="54" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#d9d4ff" text-anchor="start">and real-time screen sharing.</text>
+<rect x="54" y="212" width="67" height="34" rx="17" fill="#201c48" stroke="#4a3fa8"/>
+<text x="87" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e9ebf1" text-anchor="middle">C++20</text>
+<rect x="133" y="212" width="91" height="34" rx="17" fill="#201c48" stroke="#4a3fa8"/>
+<text x="178" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e9ebf1" text-anchor="middle">Qt Quick</text>
+<rect x="236" y="212" width="116" height="34" rx="17" fill="#201c48" stroke="#4a3fa8"/>
+<text x="294" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e9ebf1" text-anchor="middle">Self-hosted</text>
+<rect x="364" y="212" width="140" height="34" rx="17" fill="#201c48" stroke="#4a3fa8"/>
+<text x="434" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e9ebf1" text-anchor="middle">H.264 hardware</text>
+</svg>

@@ -1,0 +1,148 @@
+{
+ "schema": 1,
+ "updated": "2026-12-14",
+ "blockers": [
+  {
+   "id": "RB-01",
+   "component": "Sona proje lisansı",
+   "type": "lisans seçimi",
+   "status": "RESOLVED",
+   "blocks": [
+    "source",
+    "binary",
+    "update"
+   ],
+   "needs": "Proje sahibinin lisans seçimi ve yetki teyidi",
+   "evidence": "Kullanıcı onayı 2026-12-13; LICENSE, licenses/, REUSE.toml. Yapay zekâ katkılarının telif durumu hukuki inceleme konusu olarak kalır"
+  },
+  {
+   "id": "RB-02",
+   "component": "Bildirim sesleri",
+   "type": "kaynağı belirsiz varlık",
+   "status": "RESOLVED",
+   "blocks": [
+    "source",
+    "binary",
+    "update"
+   ],
+   "needs": "Lisansı bilinmeyen 42 dosyanın dağıtımdan çıkması",
+   "evidence": "sounds/ içinde yalnız 10 özgün sentez sesi (CC0-1.0, tools/generate_sona_sounds.py); test_sound_assets"
+  },
+  {
+   "id": "RB-03",
+   "component": "Çizgi ikonlar",
+   "type": "kaynağı belirsiz varlık",
+   "status": "RESOLVED",
+   "blocks": [
+    "source",
+    "binary",
+    "update"
+   ],
+   "needs": "Her ikonun kaynağı ve lisansı",
+   "evidence": "101 ikon lucide-static 1.91.0'dan üretildi (docs/ICON_SOURCES.md, tools/gen_icons.py --check)"
+  },
+  {
+   "id": "RB-04",
+   "component": "Uygulama logosu",
+   "type": "sahiplik",
+   "status": "RESOLVED",
+   "blocks": [
+    "source",
+    "binary",
+    "update"
+   ],
+   "needs": "Sahiplik teyidi",
+   "evidence": "Proje sahibinin beyanı 2026-12-13 (bağımsız kanıt yok); docs/TRADEMARK_POLICY.draft.md"
+  },
+  {
+   "id": "RB-05",
+   "component": "RNNoise 0.2 model ağırlıkları (rnnoise_data.c)",
+   "type": "lisansı belirtilmemiş",
+   "status": "PENDING UPSTREAM CONFIRMATION",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Yetkili bakımcıdan model ağırlıklarının yeniden dağıtım lisansı",
+   "evidence": "24.3 (2026-12-13): xiph/rnnoise #284 ve #286 açık, bakımcı yanıtı yok; upstream README/COPYING ağırlık lisansı belirtmiyor. Debian kopyası rnnoise_data.{c,h} dosyalarını COPYING (BSD-3) kapsamında sayıyor (üçüncü taraf yorumu, upstream teyidi değil). v0.1.1 ağırlıkları (src/rnn_data.c) Git ağacında, BSD-3 COPYING ile; dosyada ayrı başlık yok. Soru taslağı gönderilmedi. 24.7 (2026-12-14): kaynak kodu lisansı (BSD-3-Clause, Git ağacındaki COPYING) ile ayrıca indirilen önceden eğitilmiş ağırlıkların lisans belirsizliği ayrı konulardır; engel yalnız ağırlıklar içindir. Ürün profili RNNoise 0.2 olarak kalır (sahip kararı); TELSIZ_RNNOISE=OFF seçeneği korunur. Fedora, Arch ve Alpine paket kayıtları okunamadı (siteler otomatik erişimi engelliyor): **doğrulanmadı**"
+  },
+  {
+   "id": "RB-06",
+   "component": "Microsoft çalışma zamanı ve DirectX DLL'leri",
+   "type": "yeniden dağıtım koşulu",
+   "status": "RESOLVED",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Dosyaların resmî yeniden dağıtım listesinde olması",
+   "evidence": "VS 2026 Distributable List (VC\\redist, VS Community) ve Windows SDK REDIST listesi (Redist\\D3D\\x64\\dxcompiler.dll, dxil.dll); paket dosyaları SDK kopyalarıyla bayt bayt aynı; licenses/Microsoft-Redist-NOTICE.txt; d3dcompiler_47.dll pakete konmaz (sistem kopyası)"
+  },
+  {
+   "id": "RB-07",
+   "component": "Qt 6.8.3 üçüncü taraf atıfları",
+   "type": "atıf yükümlülüğü",
+   "status": "DOCUMENTED LIMITATION",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Dağıtılan modüllerin atıf ve lisans metinleri",
+   "evidence": "licenses/qt/ resmî Qt 6.8.3 modül kaynak arşivlerinden (SHA-256 doğrulandı) birebir metinlerle üretildi. Sınır: her atfın dağıtılan DLL'lerde derlendiği ayrıca doğrulanmadı (liste ihtiyatlı)"
+  },
+  {
+   "id": "RB-08",
+   "component": "SOURCE_CODE.md yayın adresi ve iletişim",
+   "type": "eksik bilgi",
+   "status": "PENDING USER APPROVAL",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Sürüm etiketi",
+   "evidence": "24.2: depo adresi dolduruldu (https://github.com/teo46ai/Sona, private); 24.5: iletişim adresi dolduruldu (sona.opensource@gmail.com). Kalan: sürüm etiketi; release ve etiket yok"
+  },
+  {
+   "id": "RB-09",
+   "component": "FFmpeg/x264/Qt karşılık gelen kaynak barındırma",
+   "type": "GPL/LGPL kaynak erişimi",
+   "status": "PENDING USER APPROVAL",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Kaynak arşivlerinin ikiliyle aynı yerde (GPLv3 §6(d)) yayımlanması",
+   "evidence": "24.3: tools/make_source_bundle.py düz asset yapısı ve kurulan 15 vcpkg portunun tamamı; Qt 6.8.3 arşivleri yerelde doğrulandı. C:\\sona-it24.1-test\\sources eski commit'e (d6b859c) ait, yayında yeniden üretilmeli. Barındırma yapılmadı"
+  },
+  {
+   "id": "RB-10",
+   "component": "H.264 patent lisansı",
+   "type": "patent (telif lisansından ayrı)",
+   "status": "PENDING LEGAL REVIEW",
+   "blocks": [
+    "binary",
+    "update"
+   ],
+   "needs": "Dağıtım biçimi ve ülkeye göre hukuki değerlendirme ve proje sahibinin kararı",
+   "evidence": "Değerlendirilmedi. 24.7 (2026-12-14) paket ölçümü: avcodec-63.dll yalnız 1 decoder (h264) ve 5 encoder (libx264, h264_nvenc, h264_amf, h264_qsv, h264_mf) içeriyor (24.5 minimal profili). Daraltma H.264 patent sorusunu çözmez. Via LA AVC/H.264 sayfası (via-la.com/licensing-programs/avc-h-264/, 2026-12-14 okundu): kodek ürünlerinde yılda ilk 100.000 birim için birim ücreti 0 ABD doları; bu, lisans programının bir ücret kademesidir, otomatik muafiyet değildir (lisans için info@via-la.com). Ücretsiz, ticari olmayan, kendi sunucusunda barındırılan GPL yazılım dağıtımına uygulanan koşullar **doğrulanmadı**; sahip Via LA'ya soracak. Lisans alınmadı, hukuki onay yok"
+  },
+  {
+   "id": "RB-11",
+   "component": "GPL ikilisi ile Microsoft Distributable Code koşulları",
+   "type": "lisans etkileşimi",
+   "status": "PENDING LEGAL REVIEW",
+   "blocks": [],
+   "needs": "Microsoft'un son kullanıcı koşulu şartı ile GPL-3.0 §10'un birlikte değerlendirilmesi",
+   "evidence": "Engel sayılmadı: DLL'ler değiştirilmeden, ayrı dosya olarak ve kendi koşullarıyla dağıtılıyor; hukuki görüş alınmadı"
+  },
+  {
+   "id": "RB-12",
+   "component": "Eklenti (etkinlik) lisans istisnası",
+   "type": "hukuki soru",
+   "status": "PENDING LEGAL REVIEW",
+   "blocks": [],
+   "needs": "Üçüncü taraf eklenti ekosistemi açılmadan önce karar",
+   "evidence": "docs/license-proposal/PLUGIN_EXCEPTION.draft.md (uygulanmadı)"
+  }
+ ]
+}

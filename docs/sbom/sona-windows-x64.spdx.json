@@ -1,0 +1,2393 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sona-windows-x64",
+  "documentNamespace": "https://github.com/teo46ai/Sona/spdx/sona-windows-x64-2.13.0",
+  "creationInfo": {
+    "created": "2026-12-13T00:00:00Z",
+    "creators": [
+      "Tool: manual-curation (Sona it22; araç çıktısı değil)"
+    ],
+    "comment": "Elle derlenmiş SBOM. Alanlar docs/DEPENDENCY_INVENTORY.md'deki doğrulama kaynaklarına dayanır; doğrulanamayanlar NOASSERTION. Dosya özetleri üretim anında verilen paketten hesaplanır (yerel test paketi; yayın değildir). Resmî SPDX doğrulayıcıdan geçirilmedi."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-sonawindowsx64",
+      "name": "sona-windows-x64",
+      "versionInfo": "2.13.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-3.0-or-later",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sona istemcisi 2.13.0."
+    },
+    {
+      "SPDXID": "SPDXRef-Qt",
+      "name": "Qt (Core, Gui, Widgets, Svg, Quick, QuickControls2, Multimedia, Network, Qml)",
+      "versionInfo": "6.8.3",
+      "downloadLocation": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only OR GPL-3.0-only OR GPL-2.0-only OR LicenseRef-Qt-Commercial",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (DLL). Sürüm: C:/Qt/6.8.3/msvc2022_64/sbom/*.spdx.json ve Qt6Core.dll ProductVersion. Qt'nin dahili paketlenmiş üçüncü taraf kodu (pcre2, zlib, libpng, libjpeg-turbo, freetype, harfbuzz, double-conversion, md4c ...) Qt SBOM'unda listelidir."
+    },
+    {
+      "SPDXID": "SPDXRef-FFmpeg",
+      "name": "FFmpeg (libavcodec, libavutil, libswscale)",
+      "versionInfo": "9.1 (vcpkg port 9.1#2)",
+      "downloadLocation": "git+https://github.com/ffmpeg/ffmpeg@n9.1",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-or-later",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (avcodec-63.dll, avutil-61.dll, swscale-10.dll). Gömülü yapılandırma: --enable-gpl --enable-libx264 --enable-libvpl --enable-amf --enable-ffnvcodec; --enable-nonfree ve --enable-version3 YOK (avcodec-63.dll içinden doğrulandı); 'libavcodec license: GPL version 2 or later'. Sona minimal yapısı (cmake/vcpkg-ports/ffmpeg): --disable-everything + h264 çözücü, libx264/nvenc/amf/qsv/mf kodlayıcı, d3d11va/dxva2."
+    },
+    {
+      "SPDXID": "SPDXRef-x264",
+      "name": "x264",
+      "versionInfo": "0.165.3222 (vcpkg)",
+      "downloadLocation": "https://code.videolan.org/videolan/x264",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-or-later",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libx264-165.dll). Kaynak commit b35605ace3ddf7c1a5d67a2eb553f034aef41d55; arşiv SHA-512 vcpkg portfile ile eşleşti. GPL başlıklı 224 dosyanın 223'ü 'version 2 ... or (at your option) any later version' içerir; extras/getopt.c yalnız x264 komut satırı aracına girer (Makefile SRCCLI); kütüphanenin 91 nesne dosyasında extras/ yoktur ve paketteki DLL derleme ağacındakiyle aynıdır."
+    },
+    {
+      "SPDXID": "SPDXRef-libvpl",
+      "name": "oneVPL / libvpl dispatcher",
+      "versionInfo": "2.17 (vcpkg port 2.17.0#1)",
+      "downloadLocation": "https://github.com/intel/libvpl",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libvpl.dll). vcpkg copyright: MIT, Intel Corporation 2020."
+    },
+    {
+      "SPDXID": "SPDXRef-amf",
+      "name": "AMD AMF headers",
+      "versionInfo": "1.5.3#1",
+      "downloadLocation": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız başlık (FFmpeg derlemesine statik girer). vcpkg copyright: MIT + standartlar bildirimi."
+    },
+    {
+      "SPDXID": "SPDXRef-ffnvcodec",
+      "name": "nv-codec-headers (ffnvcodec)",
+      "versionInfo": "13.1.15.0",
+      "downloadLocation": "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız başlık (derleme zamanı)."
+    },
+    {
+      "SPDXID": "SPDXRef-opus",
+      "name": "Opus",
+      "versionInfo": "1.6.1",
+      "downloadLocation": "https://opus-codec.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (opus.dll). vcpkg copyright: BSD-3."
+    },
+    {
+      "SPDXID": "SPDXRef-speexdsp",
+      "name": "SpeexDSP",
+      "versionInfo": "1.2.1#1",
+      "downloadLocation": "https://github.com/xiph/speexdsp",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Dinamik (libspeexdsp.dll). vcpkg copyright: BSD-3 (Xiph.org ve diğer hak sahipleri)."
+    },
+    {
+      "SPDXID": "SPDXRef-rnnoise",
+      "name": "RNNoise (kod)",
+      "versionInfo": "0.2",
+      "downloadLocation": "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (SHA256 90fce4b0... sabit), statik. COPYING: BSD-3."
+    },
+    {
+      "SPDXID": "SPDXRef-rnnoise-model",
+      "name": "RNNoise model ağırlıkları (src/rnnoise_data.c, SHA-256 DECE58EABCA6A722A0BD9DBC8DFADBA27ABAC1271760FAD65E1071F54717DC78)",
+      "versionInfo": "0.2",
+      "downloadLocation": "https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Model lisansı upstream tarafından belirtilmemiş (xiph/rnnoise #284, #286 açık, bakımcı yanıtı yok) -> NOASSERTION; tahmin edilmedi. Bkz. docs/LICENSE_OBLIGATIONS.md §3."
+    },
+    {
+      "SPDXID": "SPDXRef-miniaudio",
+      "name": "miniaudio",
+      "versionInfo": "0.11.21",
+      "downloadLocation": "https://github.com/mackron/miniaudio",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Unlicense OR MIT-0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (git tag 0.11.21 = commit 4a5b74bef029b3592c54b6048650ee5f972c1a48, CMake denetler), statik tek başlık. LICENSE: Alternative 1 Public Domain/Unlicense, Alternative 2 MIT No Attribution."
+    },
+    {
+      "SPDXID": "SPDXRef-miniz",
+      "name": "miniz",
+      "versionInfo": "3.0.2",
+      "downloadLocation": "https://github.com/richgel999/miniz/releases/download/3.0.2/miniz-3.0.2.zip",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "FetchContent (URL_HASH SHA256 ada38db0b703a56d3dd6d57bf84a9c5d664921d870d8fea4db153979fb5332c5; cmake/SonaUpdate.cmake), statik: Sona.exe ve SonaUpdater.exe. Yalnız ZIP okuma/açma."
+    },
+    {
+      "SPDXID": "SPDXRef-sounds",
+      "name": "Sona bildirim sesleri (sounds/, 10 dosya, qrc ile exe'ye gömülü)",
+      "versionInfo": "it24.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "CC0-1.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "tools/generate_sona_sounds.py ile sentezlendi; üçüncü taraf örnek yok. Özetler kaynak SBOM'unda."
+    },
+    {
+      "SPDXID": "SPDXRef-icons-table",
+      "name": "Çizgi ikon geometrileri (ImageProviders.cpp, 101 ikon; lucide-static)",
+      "versionInfo": "1.91.0",
+      "downloadLocation": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC AND MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "tools/gen_icons.py ile üretilir; Feather kökenli ikonlar MIT. docs/ICON_SOURCES.md."
+    },
+    {
+      "SPDXID": "SPDXRef-logo",
+      "name": "Uygulama logosu (client/assets/sona.{png,ico}, telsiz.{png,ico})",
+      "versionInfo": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Kaynak lisanslarına dahil değil (marka). Hak proje sahibinin beyanına dayanır; docs/TRADEMARK_POLICY.draft.md."
+    },
+    {
+      "SPDXID": "SPDXRef-noto",
+      "name": "Noto Sans yedek fontları (9 aile, 18 TTF)",
+      "versionInfo": "NOASSERTION",
+      "downloadLocation": "https://github.com/notofonts/notofonts.github.io",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "OFL-1.1",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Değiştirilmeden dağıtılır; sürümler THIRD_PARTY_NOTICES.md. licenses/Noto-OFL-1.1.txt."
+    },
+    {
+      "SPDXID": "SPDXRef-qtcatalogs",
+      "name": "Qt çeviri katalogları (qtbase_*.qm, exe'ye gömülü)",
+      "versionInfo": "6.8.3",
+      "downloadLocation": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qttranslations-everywhere-src-6.8.3.tar.xz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only OR GPL-3.0-only OR GPL-2.0-only OR LicenseRef-Qt-Commercial",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Yalnız Qt'nin sağladığı diller."
+    },
+    {
+      "SPDXID": "SPDXRef-msvcrt",
+      "name": "Microsoft Visual C++ Runtime (vcruntime140*, msvcp140*, concrt140, vccorlib140)",
+      "versionInfo": "14.51",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LicenseRef-Microsoft-Distributable",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "VS 2026 Distributable List (VC\\redist), VS Community. licenses/Microsoft-Redist-NOTICE.txt."
+    },
+    {
+      "SPDXID": "SPDXRef-dxc",
+      "name": "DirectX Shader Compiler (dxcompiler.dll, dxil.dll)",
+      "versionInfo": "1.8.2502.11",
+      "downloadLocation": "https://github.com/microsoft/DirectXShaderCompiler",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LicenseRef-Microsoft-Distributable",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Windows SDK Redist\\D3D\\x64 kopyaları (bayt bayt aynı); Windows SDK REDIST listesi. Kaynak lisansı UIUC/NCSA."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-sonawindowsx64"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Qt"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-FFmpeg"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-x264"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-libvpl"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-amf"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-ffnvcodec"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-opus"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-speexdsp"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-rnnoise"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-rnnoise-model"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-miniaudio"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-miniz"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-sounds"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-icons-table"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-logo"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-noto"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-qtcatalogs"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-msvcrt"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-dxc"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-2"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-4"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-5"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-6"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-9"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-10"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-11"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-12"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-13"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-14"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-15"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-16"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-17"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-18"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-19"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-20"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-21"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-22"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-23"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-24"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-25"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-26"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-27"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-28"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-29"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-30"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-31"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-32"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-33"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-34"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-35"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-36"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-37"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-38"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-39"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-40"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-41"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-42"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-43"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-44"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-45"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-46"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-47"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-48"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-49"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-50"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-51"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-52"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-53"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-54"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-55"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-56"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-57"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-58"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-59"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-60"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-61"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-62"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-63"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-64"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-65"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-66"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-67"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-68"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-69"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-70"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-71"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-72"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-73"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-74"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-75"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-76"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-77"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-78"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-79"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-80"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-81"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-82"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-83"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-84"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-85"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-86"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-87"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-88"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-89"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-90"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-91"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-92"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-93"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-94"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonawindowsx64",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-Sona-95"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-Qt-Commercial",
+      "name": "Qt Commercial License",
+      "extractedText": "Qt Company ticari lisansı (Sona kullanmaz; yalnız seçenek)."
+    },
+    {
+      "licenseId": "LicenseRef-SQLite-PublicDomain",
+      "name": "SQLite public domain dedication",
+      "extractedText": "SQLite kaynağı public domain'dir (sqlite.org/copyright.html)."
+    },
+    {
+      "licenseId": "LicenseRef-Microsoft-Distributable",
+      "name": "Microsoft Distributable Code terms",
+      "extractedText": "Microsoft Software License Terms (Visual Studio / Windows SDK), Distributable Code. See licenses/Microsoft-Redist-NOTICE.txt."
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-Sona-0",
+      "fileName": "./Sona/avcodec-63.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c40c50ac7e94fcb542eb16792fa2cf8f5077a5e94037cc094417f9602f8e1230"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1959424 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-1",
+      "fileName": "./Sona/avutil-61.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "67da0d8ec59031e4ddb2c97ae4e2d6f27584f4fd2ceb8743efec0e2a31bb00cb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "938496 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-2",
+      "fileName": "./Sona/concrt140.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "374200 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-3",
+      "fileName": "./Sona/dxcompiler.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a5aa1d9a95bf9ea68eff4502eb687161464bb5a505e817782b7a770a2a312044"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "14317000 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-4",
+      "fileName": "./Sona/dxil.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "95ac1bb413178c4596f49498e912c270f8f343282b63840f174cbf5154ad1557"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1509800 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-5",
+      "fileName": "./Sona/fonts/NotoSans-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "631484 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-6",
+      "fileName": "./Sona/fonts/NotoSans-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "621572 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-7",
+      "fileName": "./Sona/fonts/NotoSansArabic-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e5462d2e8be880317b9f49b5b2da109ddb6a3563d91cc604b67f3535832a555"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "261460 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-8",
+      "fileName": "./Sona/fonts/NotoSansArabic-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "234892 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-9",
+      "fileName": "./Sona/fonts/NotoSansBengali-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "923c6a4c2eb618a57ed83f4bca855b4f5287b87906a4d9df40a2ffa8ebd8c2e8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "144828 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-10",
+      "fileName": "./Sona/fonts/NotoSansBengali-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b55c62ee531e3214da6c0701daecea89a52ba42db7d8206b92e6b51f397a3193"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "143072 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-11",
+      "fileName": "./Sona/fonts/NotoSansDevanagari-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6a09c8d797cfc803d32cdc731e809424d74cbaff59f503de34ade421a08e5bc2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "250176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-12",
+      "fileName": "./Sona/fonts/NotoSansDevanagari-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4e3c66638958c3e2ab5d37f47a8deb89fffeb7be9985c665a519bbc7ba762313"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "243520 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-13",
+      "fileName": "./Sona/fonts/NotoSansGujarati-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7c1da9cad53f83804a330bad413b015987f4b6520da54263b0e39b7b8736525b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "201032 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-14",
+      "fileName": "./Sona/fonts/NotoSansGujarati-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9b5a7aaeeb649a2e75a49d8b006a1f87db1b61c0df3b001609f4e0725d88dbf6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "200704 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-15",
+      "fileName": "./Sona/fonts/NotoSansHebrew-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "da9226e886c245a7e11673c24dec82bded64d8574c1e1f03983bf89297d2aaa8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "26860 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-16",
+      "fileName": "./Sona/fonts/NotoSansHebrew-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cdefaf8efd47045f6820928eba84db5bed7557539328952b5f828315485e02ee"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "26860 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-17",
+      "fileName": "./Sona/fonts/NotoSansTamil-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "683682d585698b8b44da066d4903762d8aaa471bdffb919ac869753689ba3950"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "77176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-18",
+      "fileName": "./Sona/fonts/NotoSansTamil-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3c0a186feb3c63c7f6d63e1511dcdc144e745ae09b98e217c83f3e317974f6f9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "73992 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-19",
+      "fileName": "./Sona/fonts/NotoSansTelugu-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec98c4f82abfe52ebe00be298d39c469deb86cf027929987759ba1eab361fbb4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "243412 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-20",
+      "fileName": "./Sona/fonts/NotoSansTelugu-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b274780b69d1d23fe84b55e809a152cb2ac5306d33864b1f87622f6971871aae"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "235176 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-21",
+      "fileName": "./Sona/fonts/NotoSansThai-Bold.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2ac6c6e8a478e23b15f76e4894af1fa2210f8f350e4e6e54aad530bec03efbfb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "37824 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-22",
+      "fileName": "./Sona/fonts/NotoSansThai-Regular.ttf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61cf814eec46b294d6ea4401ac295d0cecd5207bd2331dcc5a15e7301d30ee44"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "37780 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-23",
+      "fileName": "./Sona/generic/qtuiotouchplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8e123c011d13ddf884d33f6fba50182d6525a3a7504b7eac0788ef45ab2f2cb1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "102024 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-24",
+      "fileName": "./Sona/iconengines/qsvgicon.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6418cb7f188af89fc6876059692d3940377a80bbdb55d70ab907406b46f671d0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "77448 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-25",
+      "fileName": "./Sona/imageformats/qgif.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0ee32e5b48bf1404532842862045c523e0c915f223e34ea900c709e7c72b0b1e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "47752 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-26",
+      "fileName": "./Sona/imageformats/qico.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "30b344703bccbf4bf70809cb9b6ce0075b74bdc765d18e539339190b095bb552"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "46216 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-27",
+      "fileName": "./Sona/imageformats/qjpeg.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1c3f3996b18b9a6d3f2690ef333843c9195bec2a4eb08f6e68a3b3bc7f097c32"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "575624 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-28",
+      "fileName": "./Sona/imageformats/qsvg.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d901931d7f5da8b408f9fcfcfe9e53a4d2247b5fa391fd67ac22a9e9f13c1636"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "39048 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-29",
+      "fileName": "./Sona/libspeexdsp.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89f0fd91acf3855afdc8a43b805fa4da969d7f607fe1505d26c80b9d9d70559b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "104960 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-30",
+      "fileName": "./Sona/libvpl.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fb756f62ff018eb5ea1895c929338de28b8f8c1a32100c60df44d09a4bafe2a7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "312832 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-31",
+      "fileName": "./Sona/libx264-165.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "48786601bcbb4b5e217dd8bf827d6cb219b7f709f3f1a3e58ef602889fda76b3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "2071552 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-32",
+      "fileName": "./Sona/msvcp140.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "643512 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-33",
+      "fileName": "./Sona/msvcp140_1.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "35768 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-34",
+      "fileName": "./Sona/msvcp140_2.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "274872 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-35",
+      "fileName": "./Sona/msvcp140_atomic_wait.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "57792 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-36",
+      "fileName": "./Sona/msvcp140_codecvt_ids.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "31160 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-37",
+      "fileName": "./Sona/multimedia/windowsmediaplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a0d8985e9fdaaaceb58040b092813f091c6ec6646f17f14f7ca67dd0454221f8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "298120 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-38",
+      "fileName": "./Sona/networkinformation/qnetworklistmanager.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9950a4a34df745df88b84bb605982999332f27217cba5802c2c30df5197db247"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "71304 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-39",
+      "fileName": "./Sona/opus.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1ac45cd846b4b2669ed2a9f9b3df55afe0f38595b572d2b562c50492c3836477"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "451584 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-40",
+      "fileName": "./Sona/platforms/qwindows.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "12577a7c4f2230bbea53f279573d7e3d1a08d631197855481e1e1580f61bb877"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "907912 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-41",
+      "fileName": "./Sona/qml/Qt/labs/folderlistmodel/qmlfolderlistmodelplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c826bfe878b2f840dbd978ea510fbda9079482e076d4d73262802c45e4708fd5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-42",
+      "fileName": "./Sona/qml/QtMultimedia/quickmultimediaplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22b63e150e7980c5672e191407a92f3ae9ebef8e23596aa9c4a36a05b63519dd"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "32904 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-43",
+      "fileName": "./Sona/qml/QtQml/Models/modelsplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0152d46d72902cdae64a5d612ea88c5a4b4ecbc50cccd1b107bca79c40f49217"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-44",
+      "fileName": "./Sona/qml/QtQml/qmlplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "53ba192916ace1433806bbb3283601bb39228b8c5ba34be6fa82d72d475af497"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-45",
+      "fileName": "./Sona/qml/QtQml/WorkerScript/workerscriptplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a08fe7f3941602c9df04055c3b75df716b6ae98c741a8b9e052b56532ad982ce"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-46",
+      "fileName": "./Sona/qml/QtQuick/Controls/Basic/impl/qtquickcontrols2basicstyleimplplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff62fb5708dd80da649f3524799fc5f3b30317da00bd06a83b6d3c8322949fe9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-47",
+      "fileName": "./Sona/qml/QtQuick/Controls/Basic/qtquickcontrols2basicstyleplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "77aacba2ed59b401269ad026ddcbdc5436b5f7c8874cb12113a738ecfe5e3a3a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "31880 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-48",
+      "fileName": "./Sona/qml/QtQuick/Controls/impl/qtquickcontrols2implplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "51c7a7270eae364360924d385cc8d22003945d4011b52d9a436fcdcd5d0a861e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-49",
+      "fileName": "./Sona/qml/QtQuick/Controls/qtquickcontrols2plugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "459fd8258994a19865f5e81ccda1d4a2cd6c0eb51c609bf692c31f3daa157db4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "40584 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-50",
+      "fileName": "./Sona/qml/QtQuick/Dialogs/qtquickdialogsplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d0280acb6728066c5d62888ff33340228b1775157493aeaf9a837d39bd4f196d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-51",
+      "fileName": "./Sona/qml/QtQuick/Dialogs/quickimpl/qtquickdialogs2quickimplplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "84fc40687225e175b215c35095fe5cce3bae1c918c8d23f04d95555d8f6acd37"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-52",
+      "fileName": "./Sona/qml/QtQuick/Effects/effectsplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cba2f1089a2e99d610fefa5bd0b6cd0602fa326abf8fc460ae5504ca1c730b44"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-53",
+      "fileName": "./Sona/qml/QtQuick/Layouts/qquicklayoutsplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "298df7ebb2dde96c7a97619c5e38e7d69eafaec3c4b1f64f029caca2cd4d5909"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-54",
+      "fileName": "./Sona/qml/QtQuick/NativeStyle/qtquickcontrols2nativestyleplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7f5ed5fd69f4bfa798f794d86b1b9d90819f176890513ba5fd4aef4b6025d4e2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "786056 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-55",
+      "fileName": "./Sona/qml/QtQuick/Particles/particlesplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "db31127c024d74f931eaa642ccdecc5a20980b2fbd807fd95584bed47d2daa55"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-56",
+      "fileName": "./Sona/qml/QtQuick/qtquick2plugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "11506e9a11d12fe8957b8f0daf1a00f50e5230ec5a838f19109b08e1e9554e0b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-57",
+      "fileName": "./Sona/qml/QtQuick/Shapes/qmlshapesplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f9e2e18842d780f4c1992f6b2ef76c77901b9a4d29e69b48a3341a09037c6d82"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "30856 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-58",
+      "fileName": "./Sona/qml/QtQuick/Templates/qtquicktemplates2plugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89be9c2dd571418961451d8ec9ead8fbc3e7cd50c2a95c63474da6b7da97395e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "31368 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-59",
+      "fileName": "./Sona/qml/QtQuick/Window/quickwindowplugin.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c6a6c889f24656c53001725245257f1fc068b9bc9a3d6cc905b73f99f3b2fa04"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "31880 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-60",
+      "fileName": "./Sona/Qt6Core.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0cc62e841959fb8f6d366ea116c6f6bbc273e30f0ef90d8aa2e4adeb81fd63f8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "6159496 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-61",
+      "fileName": "./Sona/Qt6Gui.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ca9f20d9b59d5bc321a87005b926b853ebcd6a2394823e14d3c8b5fc5702fa8c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "9285768 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-62",
+      "fileName": "./Sona/Qt6LabsFolderListModel.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "55fb45369b529bbf0334d5dbd452349961962cf5b094f14c09060534dc060c25"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "110216 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-63",
+      "fileName": "./Sona/Qt6Multimedia.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "94802f20522ff2d64004265b579a7228e7377cdf38144a5d55275e5083341a15"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "976520 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-64",
+      "fileName": "./Sona/Qt6MultimediaQuick.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dd5b6f6adf94b6e1c5b8bf6f3396016d5f9bfe85f80487058b71c3203dbd4933"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "262792 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-65",
+      "fileName": "./Sona/Qt6Network.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2c2f65c70989646f06d668883c031f06fac3f8de1f459278c94cc50dfe89988d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1755784 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-66",
+      "fileName": "./Sona/Qt6OpenGL.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "85fdcd74cd4a8f6a25a0a4adc7f1e83a1a6e7c17f85b4aec06ad0c80bf827a50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1970824 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-67",
+      "fileName": "./Sona/Qt6Qml.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5a322b9ea0d262dc7f9c88960a2ceb5ad353911c21f52feba2935a4e67f5f6b9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "5250184 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-68",
+      "fileName": "./Sona/Qt6QmlMeta.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "329ff4a43416da0050118aa3d215a588653b580f270d85ccb6472ac9495e12e5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "150152 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-69",
+      "fileName": "./Sona/Qt6QmlModels.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "389367c7afbbb4c5703f97bbc03440370482dd1ce4dc8b80a226c2f0b975c6b2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "739464 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-70",
+      "fileName": "./Sona/Qt6QmlWorkerScript.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a208b780f9f9a6a9bf767ae16f2991e9f9c57c5a8fb7a1043b56e29b694a8a5c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "75400 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-71",
+      "fileName": "./Sona/Qt6Quick.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e20c0c68f756af02fcc8603a3bcf45db1649ce5c3f42d92bddff23b04e661cc0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "6281352 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-72",
+      "fileName": "./Sona/Qt6QuickControls2.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "531924111c72eca55e3f7ec27f10980c1c12e33242888494489cdeea9b5c0493"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "97928 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-73",
+      "fileName": "./Sona/Qt6QuickControls2Basic.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e5e2b2a73573e891f9be6593ea70b9c85550612d8b446410b2dc39c765af075c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1351304 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-74",
+      "fileName": "./Sona/Qt6QuickControls2BasicStyleImpl.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "18c5ee438603dcc4bf695c7a499d06748744355c2600945b8cd29e208359c786"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "62600 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-75",
+      "fileName": "./Sona/Qt6QuickControls2Impl.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "db97d9d8758e0da7abb723b2559bfc4dcc02c9a5c908ffe04620c84bdc12446c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "288904 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-76",
+      "fileName": "./Sona/Qt6QuickDialogs2.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "552926012b90096e65fe42b17caac7280168cb60bdd120c1af85dd658881071d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "154760 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-77",
+      "fileName": "./Sona/Qt6QuickDialogs2QuickImpl.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3e8b0b1b0c154da12cfe9b3044c07111776e04add6207f08eec38c994bdd2283"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "2041992 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-78",
+      "fileName": "./Sona/Qt6QuickDialogs2Utils.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "641bfa734311887d7b0dfe295b8f6458c4e496cca0a594deb175a432da70f4ec"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "47752 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-79",
+      "fileName": "./Sona/Qt6QuickEffects.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "37a870ea3a51e8c140d2c0ea21fafd62b381f381a13a57dc28f0e83fb618ff99"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "389256 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-80",
+      "fileName": "./Sona/Qt6QuickLayouts.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "010bfdadd5c1c1a58df239095d12346628483b4e1b7c943c2b8d96671a961752"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "205448 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-81",
+      "fileName": "./Sona/Qt6QuickParticles.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "51f5fe2f9446bf052bc680a59402d64318e3f2e028efb11f74dc7d596907be31"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "629896 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-82",
+      "fileName": "./Sona/Qt6QuickShapes.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0d04343cbc7d643d8d901cd2353de183a11250afac1aac96614cde0afc536f1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "330888 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-83",
+      "fileName": "./Sona/Qt6QuickTemplates2.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "12abebf6cff2d266138aed8596a862770647486265037565eb2b624ac3b87775"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1868936 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-84",
+      "fileName": "./Sona/Qt6Svg.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "efaf94c5c757a430ec5b89fc209089b14171b5cce945db961c32264f1cc99f80"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "528520 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-85",
+      "fileName": "./Sona/Qt6Widgets.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d34ef78b3d3b5506ee8279ce6efbfc263d773b74860af76e66b0715346897a3a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "6500488 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-86",
+      "fileName": "./Sona/Sona.exe",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1f686ec6be3d79d4412c053f28ec1776b812cca71359d86904e2c8d66d91a1ed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "14700544 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-87",
+      "fileName": "./Sona/SonaUpdater.exe",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6adde8ec9e55c5857d302fac7fa6202192472ac8a7bf0ff56a672ade0774faf7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "405504 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-88",
+      "fileName": "./Sona/styles/qmodernwindowsstyle.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "33f30e3ed3159b607cac9fb13c478f3e1059b63b39201194ee5f67d239180f01"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "215688 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-89",
+      "fileName": "./Sona/swscale-10.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2f4a9f77831223e526f93d68f80f646097b244090ce280c9c10f5484b5063d7b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "1158144 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-90",
+      "fileName": "./Sona/tls/qcertonlybackend.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "063f369b7975c97fb989eda88f7a78896e7c6d5de2b73cccf30aefa92b608aff"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "102024 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-91",
+      "fileName": "./Sona/tls/qschannelbackend.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c58ab3c5873d3d5187ff1e6703662810f555ebe60c532e025250c47bbac2e50c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "254600 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-92",
+      "fileName": "./Sona/vccorlib140.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "350648 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-93",
+      "fileName": "./Sona/vcruntime140.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "178616 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-94",
+      "fileName": "./Sona/vcruntime140_1.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "50112 bayt"
+    },
+    {
+      "SPDXID": "SPDXRef-File-Sona-95",
+      "fileName": "./Sona/vcruntime140_threads.dll",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION",
+      "comment": "38840 bayt"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Plugin SDK issue
+description: Activity API or SDK problem
+labels: ["sdk"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: version
+  attributes:
+    label: Sona version
+    description: Client and, if relevant, server version
+  validations:
+    required: true
+- type: input
+  id: api
+  attributes:
+    label: api / min_host values in activity.conf
+  validations:
+    required: true
+- type: dropdown
+  id: mode
+  attributes:
+    label: Where it happens
+    options:
+      - "Local folder test"
+      - "Installed on a server"
+      - "activity_lint.py"
+      - "Documentation"
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What happened and what did you expect?
+  validations:
+    required: true
+- type: textarea
+  id: repro
+  attributes:
+    label: Smallest activity that reproduces it
+    render: qml
+  validations:
+    required: false

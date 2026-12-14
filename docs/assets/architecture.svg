@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Clients connect to your Sona Server over TLS and encrypted UDP; the server forwards media and can read it">
+<title>Clients connect to your Sona Server over TLS and encrypted UDP; the server forwards media and can read it</title>
+<!-- SPDX-FileCopyrightText: 2026 Sona contributors; SPDX-License-Identifier: CC-BY-4.0 -->
+<rect width="960" height="360" rx="18" fill="#0b0d12"/>
+<rect x="36" y="70" width="234" height="220" rx="12" fill="#161921" stroke="#343a48"/>
+<text x="153" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Sona client</text>
+<text x="54" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Voice: Opus, RNNoise</text>
+<text x="54" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Screen: H.264 encode/decode</text>
+<text x="54" y="196" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Chat, files, activities</text>
+<text x="54" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Windows (Linux: unverified)</text>
+<rect x="690" y="70" width="234" height="220" rx="12" fill="#161921" stroke="#343a48"/>
+<text x="807" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Sona client</text>
+<text x="708" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Voice: Opus, RNNoise</text>
+<text x="708" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Screen: H.264 encode/decode</text>
+<text x="708" y="196" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Chat, files, activities</text>
+<text x="708" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="start">Windows (Linux: unverified)</text>
+<rect x="362" y="70" width="236" height="220" rx="12" fill="#1b1640" stroke="#7c5cff"/>
+<text x="480" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Sona Server</text>
+<text x="380" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#d9d4ff" text-anchor="start">Forwards voice and video (SFU)</text>
+<text x="380" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#d9d4ff" text-anchor="start">Rooms, roles, messages, files</text>
+<text x="380" y="196" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#d9d4ff" text-anchor="start">Flat files or SQLite</text>
+<text x="380" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#d9d4ff" text-anchor="start">Linux</text>
+<line x1="270" y1="140" x2="362" y2="140" stroke="#9178ff" stroke-width="3"/>
+<circle cx="270" cy="140" r="4" fill="#9178ff"/><circle cx="362" cy="140" r="4" fill="#9178ff"/>
+<text x="316" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#9178ff" text-anchor="middle">TCP · TLS 1.3</text>
+<line x1="270" y1="226" x2="362" y2="226" stroke="#14ae9f" stroke-width="3"/>
+<circle cx="270" cy="226" r="4" fill="#14ae9f"/><circle cx="362" cy="226" r="4" fill="#14ae9f"/>
+<text x="316" y="216" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#14ae9f" text-anchor="middle">UDP · AES-GCM</text>
+<line x1="598" y1="140" x2="690" y2="140" stroke="#9178ff" stroke-width="3"/>
+<circle cx="598" cy="140" r="4" fill="#9178ff"/><circle cx="690" cy="140" r="4" fill="#9178ff"/>
+<text x="644" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#9178ff" text-anchor="middle">TCP · TLS 1.3</text>
+<line x1="598" y1="226" x2="690" y2="226" stroke="#14ae9f" stroke-width="3"/>
+<circle cx="598" cy="226" r="4" fill="#14ae9f"/><circle cx="690" cy="226" r="4" fill="#14ae9f"/>
+<text x="644" y="216" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#14ae9f" text-anchor="middle">UDP · AES-GCM</text>
+<text x="480" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#e9ebf1" text-anchor="middle">One server you control; clients never connect to each other</text>
+<text x="480" y="332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#a3a9b7" text-anchor="middle">Encrypted in transit, not end-to-end: the server operator can access content.</text>
+</svg>

@@ -1,0 +1,47 @@
+name: Build problem
+description: Building from source fails
+labels: ["build"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: commit
+  attributes:
+    label: Commit or tag
+  validations:
+    required: true
+- type: dropdown
+  id: os
+  attributes:
+    label: Build OS
+    options:
+      - "Windows 11"
+      - "Windows 10"
+      - "Ubuntu 24.04"
+      - "Ubuntu 22.04"
+      - "Other Linux"
+  validations:
+    required: true
+- type: input
+  id: tools
+  attributes:
+    label: Compiler, CMake, Qt and vcpkg versions
+  validations:
+    required: true
+- type: textarea
+  id: command
+  attributes:
+    label: Command you ran
+    render: shell
+  validations:
+    required: true
+- type: textarea
+  id: error
+  attributes:
+    label: First error and a few lines before it
+    render: text
+  validations:
+    required: true

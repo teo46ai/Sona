@@ -1,0 +1,51 @@
+# Sona Server configuration  (/etc/telsiz/server.conf)
+# After a change:  sudo systemctl restart telsiz
+
+# TLS identity. Empty: tls.crt / tls.key next to this file are used (created by the setup script).
+# With a domain certificate give the full chain and the key.
+# tls_cert = /etc/letsencrypt/live/example.com/fullchain.pem
+# tls_key  = /etc/letsencrypt/live/example.com/privkey.pem
+# UDP media key renewal interval in seconds (5 .. 604800; default 43200)
+# rekey_seconds = 43200
+
+# Name shown in the application
+server_name = Sona
+
+# One port for TCP and UDP (open both in the firewall)
+port = 7777
+
+# Password needed to connect (empty: anyone can connect)
+password = CHANGE-ME
+
+# Rooms created on first start (afterwards they live in the data directory)
+channels = general, gaming, music, chat
+
+# Maximum number of users connected at the same time
+max_users = 64
+
+# Messages kept in memory per room. The full history stays on disk and loads page by page.
+history_size = 200
+
+# May users create and delete rooms from the application?
+allow_channel_edit = true
+max_channels = 50
+
+# File sharing: total space and single file limit (MB). Over the total, the oldest files are removed.
+file_quota_mb = 1024
+max_file_mb = 1024
+
+# Persistent data (history, direct messages, profiles, files)
+data_dir = /var/lib/telsiz
+
+# Listen on one address only (empty: all interfaces)
+# bind = 192.0.2.10
+
+# Activities offered to users (comma separated). Default: the shared drawing board.
+# "*" = every valid package in the activity folder (development). Unlisted packages stay on disk.
+# activities_allow = cizim
+
+# Presentation conversion (only in builds with SONA_ENABLE_PRESENTATION=ON):
+# convert_sandbox = auto      # auto | require | off
+# convert_timeout = 300       # seconds (30-900)
+# convert_mem_mb = auto       # resident memory budget of the converter, MiB
+# convert_vm_mb = 16384       # virtual address space limit, MiB

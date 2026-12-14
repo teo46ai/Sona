@@ -1,0 +1,51 @@
+name: Translation issue
+description: Wrong, missing or clipped text
+labels: ["translation"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: version
+  attributes:
+    label: Sona version
+    description: Client and, if relevant, server version
+  validations:
+    required: true
+- type: dropdown
+  id: lang
+  attributes:
+    label: Language
+    options:
+      - "English"
+      - "Türkçe"
+      - "New language"
+  validations:
+    required: true
+- type: input
+  id: where
+  attributes:
+    label: Screen or dialog
+  validations:
+    required: true
+- type: input
+  id: current
+  attributes:
+    label: Current text
+  validations:
+    required: false
+- type: input
+  id: suggested
+  attributes:
+    label: Suggested text
+  validations:
+    required: false
+- type: textarea
+  id: shot
+  attributes:
+    label: Screenshot
+    description: No private content
+  validations:
+    required: false

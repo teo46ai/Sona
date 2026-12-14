@@ -1,0 +1,533 @@
+ActivityApi method[public] QString avatarFor(QString name)
+ActivityApi method[public] QString fileUrl(QString path)
+ActivityApi method[public] QString localFileUrl(double fileId)
+ActivityApi method[public] QString readText(QString path)
+ActivityApi method[public] QStringList keys()
+ActivityApi method[public] QStringList keys(QString prefix)
+ActivityApi method[public] QVariant get(QString key)
+ActivityApi method[public] QVariant get(QString key,QVariant fallback)
+ActivityApi method[public] QVariant loadLocal(QString key)
+ActivityApi method[public] QVariant loadLocal(QString key,QVariant fallback)
+ActivityApi method[public] QVariant readJson(QString path)
+ActivityApi method[public] bool isMe(QString name)
+ActivityApi method[public] bool playSound(QString path)
+ActivityApi method[public] bool remove(QString key)
+ActivityApi method[public] bool removePrefix(QString prefix)
+ActivityApi method[public] bool saveLocal(QString key,QVariant value)
+ActivityApi method[public] bool send(QString type)
+ActivityApi method[public] bool send(QString type,QVariant data)
+ActivityApi method[public] bool send(QString type,QVariant data,QString to)
+ActivityApi method[public] bool set(QString key,QVariant value)
+ActivityApi method[public] double now()
+ActivityApi method[public] int pickAndUpload()
+ActivityApi method[public] int pickAndUpload(QVariantMap options)
+ActivityApi method[public] void deleteFile(double fileId)
+ActivityApi method[public] void downloadFile(double fileId)
+ActivityApi method[public] void leave()
+ActivityApi method[public] void log(QString text)
+ActivityApi method[public] void toast(QString text)
+ActivityApi property QString baseUrl constant
+ActivityApi property QString host notify=hostChanged
+ActivityApi property QString id constant
+ActivityApi property QString me constant
+ActivityApi property QString name constant
+ActivityApi property QString starter constant
+ActivityApi property QString version constant
+ActivityApi property QStringList capabilities constant
+ActivityApi property QStringList participants notify=participantsChanged
+ActivityApi property QVariantMap store notify=storeChanged
+ActivityApi property bool isHost notify=hostChanged
+ActivityApi property bool testMode constant
+ActivityApi property bool visible notify=visibleChanged
+ActivityApi property int apiVersion constant
+ActivityApi property int maxPlayers constant
+ActivityApi signal downloadFailed(double fileId,QString error)
+ActivityApi signal downloadProgress(double fileId,double fraction)
+ActivityApi signal eventReceived(QString from,QString type,QVariant data)
+ActivityApi signal fileReady(double fileId,QString url)
+ActivityApi signal hostChanged()
+ActivityApi signal limited()
+ActivityApi signal participantJoined(QString name)
+ActivityApi signal participantLeft(QString name)
+ActivityApi signal participantsChanged()
+ActivityApi signal stateChanged(QString key,QVariant value,QString by)
+ActivityApi signal storeChanged()
+ActivityApi signal uploadCanceled(int tag)
+ActivityApi signal uploadFailed(int tag,QString error)
+ActivityApi signal uploadFinished(int tag,double fileId)
+ActivityApi signal uploadProgress(int tag,double fraction)
+ActivityApi signal visibleChanged()
+ActivityAppProxy method[public] QString avatarFor(QString name)
+ActivityAppProxy method[public] QString profileUrl(QString name,int kind,QString descriptor,int revision)
+ActivityAppProxy property int imagesRevision notify=imagesChanged
+ActivityAppProxy signal imagesChanged()
+ActivityFiles signal downloadFailed(quint64 fileId,QString error)
+ActivityFiles signal downloadFinished(quint64 fileId,QString path)
+ActivityFiles signal downloadProgress(quint64 fileId,double fraction)
+ActivityFiles signal uploadFailed(int tag,QString error)
+ActivityFiles signal uploadFinished(int tag,quint64 fileId)
+ActivityFiles signal uploadProgress(int tag,double fraction)
+ActivityHost signal openBlocked(QUrl url)
+ActivityHost slot[public] void openRequested(QUrl url)
+ActivityManager method[public] QString consoleText()
+ActivityManager method[public] bool isMe(QString name)
+ActivityManager method[public] bool startLocal(QString folderOrUrl)
+ActivityManager method[public] double cacheSize()
+ActivityManager method[public] void approve()
+ActivityManager method[public] void clearCache()
+ActivityManager method[public] void clearConsole()
+ActivityManager method[public] void join()
+ActivityManager method[public] void leave()
+ActivityManager method[public] void refreshCatalog()
+ActivityManager method[public] void reload()
+ActivityManager method[public] void retry()
+ActivityManager method[public] void setHost(QQuickItem* host)
+ActivityManager method[public] void start(QString id)
+ActivityManager method[public] void stop()
+ActivityManager property QString activityId notify=statusChanged
+ActivityManager property QString consentText notify=phaseChanged
+ActivityManager property QString errorText notify=phaseChanged
+ActivityManager property QString host notify=statusChanged
+ActivityManager property QString icon notify=statusChanged
+ActivityManager property QString name notify=statusChanged
+ActivityManager property QString progressText notify=progressChanged
+ActivityManager property QString starter notify=statusChanged
+ActivityManager property QString testFolder notify=statusChanged
+ActivityManager property QStringList participants notify=statusChanged
+ActivityManager property QVariantList catalog notify=catalogChanged
+ActivityManager property QVariantList consoleLines notify=consoleChanged
+ActivityManager property QWindow* viewWindow notify=viewWindowChanged
+ActivityManager property bool active notify=statusChanged
+ActivityManager property bool canStop notify=statusChanged
+ActivityManager property bool catalogLoading notify=catalogChanged
+ActivityManager property bool full notify=statusChanged
+ActivityManager property bool joined notify=statusChanged
+ActivityManager property bool testMode notify=statusChanged
+ActivityManager property int apiVersion constant
+ActivityManager property int errorCount notify=consoleChanged
+ActivityManager property int maxPlayers notify=statusChanged
+ActivityManager property int phase notify=phaseChanged
+ActivityManager property qint64 startedMs notify=statusChanged
+ActivityManager property qreal progress notify=progressChanged
+ActivityManager signal catalogChanged()
+ActivityManager signal consoleChanged()
+ActivityManager signal notice(QString text,bool isError)
+ActivityManager signal phaseChanged()
+ActivityManager signal progressChanged()
+ActivityManager signal startedByOther(QString who,QString activityName)
+ActivityManager signal statusChanged()
+ActivityManager signal viewWindowChanged()
+AdminController method[public] QString uploadPackage(QString pathOrUrl)
+AdminController method[public] int call(QString op)
+AdminController method[public] int call(QString op,QVariantMap args)
+AdminController method[public] void cancelPackageUpload()
+AdminController method[public] void login(QString name,QString password)
+AdminController method[public] void logout()
+AdminController method[public] void reset()
+AdminController property QString adminName notify=stateChanged
+AdminController property QString role notify=stateChanged
+AdminController property bool busy notify=stateChanged
+AdminController property bool loggedIn notify=stateChanged
+AdminController property double packageProgress notify=packageProgressChanged
+AdminController signal finished(int reqId,bool ok,QString message,QVariantList rows)
+AdminController signal loginFailed(QString note)
+AdminController signal packageProgressChanged()
+AdminController signal packageUploadFailed(QString error)
+AdminController signal packageUploaded()
+AdminController signal revoked(QString note)
+AdminController signal stateChanged()
+AppController enum ConnectionState {Disconnected,Connecting,Connected,Reconnecting}
+AppController method[public] QObject* perf()
+AppController method[public] QString avatarFor(QString name)
+AppController method[public] QString avatarFor(QString name,int usersRev)
+AppController method[public] QString avatarFor(QString name,int usersRev,int dmRev)
+AppController method[public] QString defaultSoundForSlot(QString slot)
+AppController method[public] QString importSound(QString pathOrUrl)
+AppController method[public] QString keyName(int qtKey)
+AppController method[public] QString profileUrl(QString name,int kind,QString descriptor,int revision)
+AppController method[public] QString soundForSlot(QString slot)
+AppController method[public] QString soundTitle(QString id)
+AppController method[public] QString userName(quint32 userId)
+AppController method[public] QStringList availableEncoders()
+AppController method[public] QStringList clipboardAttachments()
+AppController method[public] QStringList inputDevices()
+AppController method[public] QStringList localPaths(QVariant urls)
+AppController method[public] QStringList outputDevices()
+AppController method[public] QVariantList captureSources()
+AppController method[public] QVariantList readersOf(quint64 messageId,QString author)
+AppController method[public] QVariantList recentProfileImages(int kind)
+AppController method[public] QVariantList searchLoaded(QString query)
+AppController method[public] QVariantList soundList()
+AppController method[public] QVariantList switcherItems()
+AppController method[public] QVariantMap adaptiveStatus()
+AppController method[public] QVariantMap describeFile(QString path)
+AppController method[public] QVariantMap healingStatus()
+AppController method[public] QVariantMap resourceStatus()
+AppController method[public] QVariantMap streamStats(quint32 userId)
+AppController method[public] QVariantMap userInfo(QString name)
+AppController method[public] bool copyImageToClipboard(QString pathOrUrl)
+AppController method[public] bool fileAssociated()
+AppController method[public] bool isWatching(quint32 userId)
+AppController method[public] bool sendChat(QString text)
+AppController method[public] bool setFileAssociation(bool on)
+AppController method[public] bool setProfileImageFile(int kind,QString fileUrl)
+AppController method[public] bool startStream(QString sourceId,int resolution,int fps,int bitrateKbps,bool withAudio)
+AppController method[public] int adaptiveMode()
+AppController method[public] int healingMode()
+AppController method[public] int keyboardModifiers()
+AppController method[public] int playSound(QString id)
+AppController method[public] int resourceMode()
+AppController method[public] int userVolume(quint32 userId)
+AppController method[public] void attachStreamSink(quint32 userId,QObject* videoSink)
+AppController method[public] void beginWindowDrag(QObject* window,qreal localX,qreal localY)
+AppController method[public] void cancelNameRequest()
+AppController method[public] void clearDm(QString name)
+AppController method[public] void clearProfile(int kind)
+AppController method[public] void clearSavedPinAndReconnect()
+AppController method[public] void clearUnreadMark()
+AppController method[public] void connectSaved(int index)
+AppController method[public] void connectToServer(QString address,int port,QString username,QString password,bool rememberPassword,bool autoConnect)
+AppController method[public] void connectToServer(QString address,int port,QString username,QString password,bool rememberPassword,bool autoConnect,QString fingerprint)
+AppController method[public] void connectToServer(QString address,int port,QString username,QString password,bool rememberPassword,bool autoConnect,QString fingerprint,bool legacyInsecure)
+AppController method[public] void copyText(QString text)
+AppController method[public] void createChannel(QString name)
+AppController method[public] void createChannel(QString name,QString color)
+AppController method[public] void createChannel(QString name,QString color,QString icon)
+AppController method[public] void createDesktopShortcut()
+AppController method[public] void deleteChannel(quint32 channelId)
+AppController method[public] void deleteMessage(quint64 messageId)
+AppController method[public] void disconnectFromServer()
+AppController method[public] void fetchRemoteAttachments(QStringList urls)
+AppController method[public] void forgetRecentProfileImage(int kind,QString rev)
+AppController method[public] void joinVoice(quint32 channelId)
+AppController method[public] void leaveVoice()
+AppController method[public] void loadOlder()
+AppController method[public] void markSeen(quint64 messageId)
+AppController method[public] void notifyTyping()
+AppController method[public] void openConnectionFile(QString pathOrUrl)
+AppController method[public] void openDm(QString name)
+AppController method[public] void previewSound(int theme,int event)
+AppController method[public] void refreshCaptureThumbnails()
+AppController method[public] void removeSound(QString id)
+AppController method[public] void requestQuit()
+AppController method[public] void resetSounds()
+AppController method[public] void selectChannel(quint32 channelId)
+AppController method[public] void sendWithAttachments(QString text,QVariant paths)
+AppController method[public] void setAdaptiveMode(int mode)
+AppController method[public] void setAutostart(bool on)
+AppController method[public] void setHealingMode(int mode)
+AppController method[public] void setLevelMeterActive(bool on)
+AppController method[public] void setProfilePreset(int kind,int preset)
+AppController method[public] void setPttKey(int qtKey,QString displayName)
+AppController method[public] void setPttPressed(bool pressed)
+AppController method[public] void setResourceMode(int mode)
+AppController method[public] void setServerIconPreset(int preset)
+AppController method[public] void setServerName(QString name)
+AppController method[public] void setSoundForSlot(QString slot,QString id)
+AppController method[public] void setStageVisible(bool visible)
+AppController method[public] void setStartMenuShortcut(bool on)
+AppController method[public] void setStreamBitrate(int kbps)
+AppController method[public] void setStreamVolume(quint32 userId,int percent)
+AppController method[public] void setUserVolume(quint32 userId,int percent)
+AppController method[public] void showTrayHint()
+AppController method[public] void stopSoundPreview()
+AppController method[public] void stopStream()
+AppController method[public] void submitUsername(QString name)
+AppController method[public] void toggleDeafen()
+AppController method[public] void toggleMaximize(QObject* window)
+AppController method[public] void toggleMute()
+AppController method[public] void tryAutoConnect()
+AppController method[public] void unwatchStream(quint32 userId)
+AppController method[public] void updateChannel(quint32 channelId,QString name,QString color,QString icon)
+AppController method[public] void uploadFiles(QVariant urls)
+AppController method[public] void uploadFiles(QVariant urls,QString caption)
+AppController method[public] void useRecentProfileImage(int kind,QString rev)
+AppController method[public] void watchStream(quint32 userId)
+AppController property QObject* activities constant
+AppController property QObject* channels constant
+AppController property QObject* chat constant
+AppController property QObject* idleUserModel constant
+AppController property QObject* settings constant
+AppController property QObject* streams constant
+AppController property QObject* transfers constant
+AppController property QString appVersion constant
+AppController property QString currentChannelColor notify=currentChannelInfoChanged
+AppController property QString currentChannelIcon notify=currentChannelInfoChanged
+AppController property QString currentChannelName notify=currentChannelInfoChanged
+AppController property QString currentDm notify=currentChannelChanged
+AppController property QString lastError notify=lastErrorChanged
+AppController property QString myAvatar notify=usersChanged
+AppController property QString myBanner notify=usersChanged
+AppController property QString myName notify=connectionStateChanged
+AppController property QString serverAddress notify=connectionStateChanged
+AppController property QString serverIcon notify=serverInfoChanged
+AppController property QString serverName notify=serverInfoChanged
+AppController property QString statusText notify=statusTextChanged
+AppController property QString trustProblem notify=trustProblemChanged
+AppController property QString trustSummary notify=serverInfoChanged
+AppController property QString typingText notify=typingChanged
+AppController property QString voiceChannelName notify=voiceChannelInfoChanged
+AppController property QStringList typingNames notify=typingChanged
+AppController property QVariantList activeStreams notify=usersChanged
+AppController property QVariantList dmConversations notify=dmChanged
+AppController property QVariantList idleUsers notify=usersChanged
+AppController property QVariantList roomMembers notify=usersChanged
+AppController property QVariantList speakingUsers notify=speakingChanged
+AppController property QVariantMap dmPeerInfo notify=dmChanged
+AppController property QVariantMap ownStreamStats notify=statsTick
+AppController property bool autoConnecting notify=connectionStateChanged
+AppController property bool deafened notify=selfStateChanged
+AppController property bool echoCancelAvailable constant
+AppController property bool globalPttSupported constant
+AppController property bool historyHasMore notify=historyStateChanged
+AppController property bool historyLoading notify=historyStateChanged
+AppController property bool insecureConnection notify=serverInfoChanged
+AppController property bool loopbackSupported constant
+AppController property bool maximized notify=maximizedChanged
+AppController property bool micTest write=setMicTest notify=micTestChanged
+AppController property bool muted notify=selfStateChanged
+AppController property bool nameRequired notify=nameRequiredChanged
+AppController property bool noiseSuppressionAvailable constant
+AppController property bool pttActive notify=pttActiveChanged
+AppController property bool quitting notify=quittingChanged
+AppController property bool selfSpeaking notify=speakingChanged
+AppController property bool shortcutsSupported constant
+AppController property bool streaming notify=streamingChanged
+AppController property bool trayAvailable constant
+AppController property bool udpOk notify=pingChanged
+AppController property bool windowMoving notify=windowMovingChanged
+AppController property int connectionState notify=connectionStateChanged
+AppController property int dmRevision notify=dmChanged
+AppController property int dmUnreadTotal notify=dmChanged
+AppController property int imagesRevision notify=imagesChanged
+AppController property int lossPct notify=pingChanged
+AppController property int onlineCount notify=usersChanged
+AppController property int pingMs notify=pingChanged
+AppController property int readRevision notify=readsChanged
+AppController property int recentImagesRevision notify=recentImagesChanged
+AppController property int soundsRevision notify=soundsChanged
+AppController property int thumbsRevision notify=thumbsChanged
+AppController property int usersRevision notify=usersChanged
+AppController property qreal firstUnreadId notify=firstUnreadChanged
+AppController property qreal inputLevel notify=inputLevelChanged
+AppController property qreal inputLevelDb notify=inputLevelChanged
+AppController property quint32 currentChannelId notify=currentChannelChanged
+AppController property quint32 focusedStream write=setFocusedStream notify=focusedStreamChanged
+AppController property quint32 myUserId notify=connectionStateChanged
+AppController property quint32 voiceChannelId notify=voiceChannelChanged
+AppController signal chatMessageArrived(quint32 channelId,QString author,bool mentionsMe)
+AppController signal connectionFileOpened(QVariantMap draft)
+AppController signal connectionStateChanged()
+AppController signal currentChannelChanged()
+AppController signal currentChannelInfoChanged()
+AppController signal dmChanged()
+AppController signal firstUnreadChanged()
+AppController signal focusedStreamChanged()
+AppController signal historyPrepended(int count)
+AppController signal historyStateChanged()
+AppController signal imagesChanged()
+AppController signal inputLevelChanged()
+AppController signal lastErrorChanged()
+AppController signal maximizedChanged()
+AppController signal micTestChanged()
+AppController signal nameRequiredChanged()
+AppController signal pingChanged()
+AppController signal pttActiveChanged()
+AppController signal quittingChanged()
+AppController signal readsChanged()
+AppController signal recentImagesChanged()
+AppController signal remoteAttachmentFailed(QString url,QString reason)
+AppController signal remoteAttachmentReady(QString path)
+AppController signal selfStateChanged()
+AppController signal serverInfoChanged()
+AppController signal soundsChanged()
+AppController signal speakingChanged()
+AppController signal statsTick()
+AppController signal statusTextChanged()
+AppController signal streamingChanged()
+AppController signal thumbsChanged()
+AppController signal toast(QString message,bool isError)
+AppController signal trustProblemChanged()
+AppController signal typingChanged()
+AppController signal usersChanged()
+AppController signal voiceChannelChanged()
+AppController signal voiceChannelInfoChanged()
+AppController signal windowMovingChanged()
+ChannelModel method[public] QVariantMap get(int row)
+ChannelModel property int count notify=countChanged
+ChannelModel signal countChanged()
+ChatModel method[public] int rowOfMessage(double messageId)
+ChatModel property int count notify=countChanged
+ChatModel signal countChanged()
+ControlClient signal activityMessage(int type,QByteArray body)
+ControlClient signal adminResult(quint32 reqId,bool ok,QString message,QVariantList rows)
+ControlClient signal adminState(bool loggedIn,QString name,QString role,QString note)
+ControlClient signal authFailed(QString reason,bool rejectedByServer)
+ControlClient signal authenticated(quint32 userId,quint64 udpToken,quint16 udpPort,QString serverName)
+ControlClient signal channelAdded(proto::Channel c)
+ControlClient signal channelMeta(proto::Channel c)
+ControlClient signal channelRemoved(quint32 channelId)
+ControlClient signal chatHistory(quint32 channelId,quint64 beforeId,bool hasMore,std::vector<proto::ChatEntry> entries)
+ControlClient signal chatMessage(proto::ChatEntry e)
+ControlClient signal connectionProgress(QString status)
+ControlClient signal disconnected(QString reason,bool wasAuthenticated)
+ControlClient signal dmCleared(QString peer)
+ControlClient signal dmHistory(QString peer,quint64 beforeId,bool hasMore,std::vector<proto::ChatEntry> entries)
+ControlClient signal dmList(std::vector<proto::DmPeer> peers)
+ControlClient signal fileRemoved(quint64 fileId)
+ControlClient signal keyframeNeeded()
+ControlClient signal mediaRekeyed()
+ControlClient signal messageDeleted(quint32 channelId,QString dmPeer,quint64 messageId,QString byName)
+ControlClient signal nameRequired()
+ControlClient signal profileImage(QString name,quint8 kind,QString descriptor,QByteArray bytes)
+ControlClient signal readState(quint32 channelId,QString dmPeer,QVariantMap nameToMessageId)
+ControlClient signal readUpdate(quint32 channelId,QString dmPeer,QString name,quint64 messageId)
+ControlClient signal rttChanged(int ms)
+ControlClient signal serverError(QString message)
+ControlClient signal serverInfo(QString name,QString iconDesc)
+ControlClient signal serverState(std::vector<proto::Channel> channels,std::vector<proto::User> users)
+ControlClient signal streamFeedback(quint32 viewerId,int lossPermille,int rxKbps,int rawLossPermille,int queueDelayMs)
+ControlClient signal streamQuality(quint32 userId,int kbps,int fps,bool degraded)
+ControlClient signal streamStarted(quint32 userId,int w,int h,int fps,bool audio)
+ControlClient signal streamStopped(quint32 userId)
+ControlClient signal trustProblem(QString kind)
+ControlClient signal typing(quint32 channelId,QString dmPeer,quint32 userId,QString name)
+ControlClient signal userJoined(proto::User u)
+ControlClient signal userLeft(quint32 userId)
+ControlClient signal userUpdated(proto::User u)
+FileTransferManager enum State {Queued,Active,Paused,Done,Failed}
+FileTransferManager method[public] QString defaultSaveFolder()
+FileTransferManager method[public] QString formatSize(double bytes)
+FileTransferManager method[public] QVariantMap fileState(quint64 fileId)
+FileTransferManager method[public] QVariantMap fileState(quint64 fileId,QString name)
+FileTransferManager method[public] QVariantMap fileState(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] bool isImage(QString name)
+FileTransferManager method[public] double previewCacheSize()
+FileTransferManager method[public] void cancel(int id)
+FileTransferManager method[public] void clearFinished()
+FileTransferManager method[public] void clearPreviewCache()
+FileTransferManager method[public] void download(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void ensurePreview(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void ensurePreview(quint64 fileId,QString name,quint64 size,bool force)
+FileTransferManager method[public] void openFile(quint64 fileId)
+FileTransferManager method[public] void openFile(quint64 fileId,QString name)
+FileTransferManager method[public] void openFile(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void openLocalPath(QString path)
+FileTransferManager method[public] void openOrFetch(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void pause(int id)
+FileTransferManager method[public] void redownload(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void resume(int id)
+FileTransferManager method[public] void saveTo(quint64 fileId,QString name,quint64 size,QString destPathOrUrl)
+FileTransferManager method[public] void showInFolder(quint64 fileId)
+FileTransferManager method[public] void showInFolder(quint64 fileId,QString name)
+FileTransferManager method[public] void showInFolder(quint64 fileId,QString name,quint64 size)
+FileTransferManager method[public] void upload(QString pathOrUrl,quint32 channelId,QString dmTo,QString caption)
+FileTransferManager property int count notify=countChanged
+FileTransferManager property int revision notify=revisionChanged
+FileTransferManager signal countChanged()
+FileTransferManager signal notify(QString message,bool isError)
+FileTransferManager signal revisionChanged()
+KeyedListModel property int count notify=countChanged
+KeyedListModel signal countChanged()
+LanguageManager property QString effective notify=changed
+LanguageManager property bool rightToLeft notify=changed
+LanguageManager signal changed()
+PerfMonitor method[public] QString diagnosticsJson()
+PerfMonitor method[public] QVariantList events()
+PerfMonitor method[public] QVariantList history(QString series)
+PerfMonitor method[public] bool saveDiagnostics(QUrl file)
+PerfMonitor method[public] double historySpanSec()
+PerfMonitor method[public] void attach()
+PerfMonitor method[public] void detach()
+PerfMonitor method[public] void setDetailed(bool on)
+PerfMonitor property QVariantMap summary notify=summaryChanged
+PerfMonitor property int observers notify=observersChanged
+PerfMonitor signal observersChanged()
+PerfMonitor signal summaryChanged()
+Settings method[public] QString serverPassword(int index)
+Settings method[public] QVariant get(int revision,QString key)
+Settings method[public] QVariant value(QString key)
+Settings method[public] void removeServer(int index)
+Settings method[public] void resetToDefaults(QStringList prefixes)
+Settings method[public] void resetToDefaults(QStringList prefixes,QStringList except)
+Settings method[public] void setAutoConnect(int index,bool on)
+Settings method[public] void setServerName(int index,QString name)
+Settings method[public] void setValue(QString key,QVariant v)
+Settings property QVariantList savedServers notify=savedServersChanged
+Settings property int revision notify=revisionChanged
+Settings signal revisionChanged()
+Settings signal savedServersChanged()
+Settings signal valueChanged(QString key)
+SingleInstance signal activateRequested()
+SingleInstance signal openRequested(QString path)
+SingleInstance signal quitRequested()
+StreamModel property int count notify=countChanged
+StreamModel signal countChanged()
+StreamReceiver signal firstFrameReceived(quint32 userId)
+StreamReceiver signal keyframeNeeded(quint32 userId)
+TrayController method[public] void notify(QString title,QString message)
+TrayController method[public] void showWindow()
+TrayController property bool available constant
+Typography method[public] QString chatFamily(QString preference)
+Typography method[public] QString fileLabel(QString name)
+Typography method[public] QString fold(QString text)
+Typography method[public] QString initial(QString name)
+Typography method[public] QString ltr(QString text)
+Typography method[public] QStringList uiFamilies()
+UiMetrics slot[private] void onMainLoaded()
+UiMetrics slot[public] void onAnySignal()
+UpdateManager enum State {Unconfigured,Idle,Checking,UpToDate,Available,Downloading,Verifying,Ready,Installing,Error}
+UpdateManager method[public] QString sizeText(double bytes)
+UpdateManager method[public] QString timeText(double ms)
+UpdateManager method[public] QStringList busyReasons()
+UpdateManager method[public] void cancel()
+UpdateManager method[public] void checkNow()
+UpdateManager method[public] void dismiss()
+UpdateManager method[public] void download()
+UpdateManager method[public] void installAndRestart()
+UpdateManager property QString currentVersion constant
+UpdateManager property QString errorText notify=changed
+UpdateManager property QString newVersion notify=changed
+UpdateManager property QString notes notify=changed
+UpdateManager property QString notice notify=changed
+UpdateManager property QUrl pageUrl notify=changed
+UpdateManager property bool canInstall notify=changed
+UpdateManager property bool configured constant
+UpdateManager property double lastCheck notify=changed
+UpdateManager property double packageSize notify=changed
+UpdateManager property double progress notify=progressChanged
+UpdateManager property int state notify=changed
+UpdateManager signal changed()
+UpdateManager signal progressChanged()
+UpdateManager signal quitRequested()
+UpdateManager signal updateOffered(QString version)
+WindowFrame method[public] void hideToTray()
+WindowFrame method[public] void minimize()
+WindowFrame method[public] void savePlacement()
+WindowFrame method[public] void setDarkFrame(bool dark)
+WindowFrame method[public] void startMove()
+WindowFrame method[public] void startResize(int edges)
+WindowFrame method[public] void toggleMaximize()
+WindowFrame property bool maximized notify=stateChanged
+WindowFrame property bool moving notify=movingChanged
+WindowFrame property bool native constant
+WindowFrame property bool resizable write=setResizable notify=captionChanged
+WindowFrame property int buttonsWidth write=setButtonsWidth notify=captionChanged
+WindowFrame property int captionHeight write=setCaptionHeight notify=captionChanged
+WindowFrame signal captionChanged()
+WindowFrame signal movingChanged()
+WindowFrame signal stateChanged()
+linkpreview::PreviewService method[public] QStringList extract(QString text)
+linkpreview::PreviewService method[public] QStringList extractHtml(QString html)
+linkpreview::PreviewService method[public] QVariantMap preview(QString url)
+linkpreview::PreviewService method[public] bool isHidden(QString url)
+linkpreview::PreviewService method[public] void clearCache()
+linkpreview::PreviewService method[public] void hide(QString url)
+linkpreview::PreviewService method[public] void refreshDiskUsage()
+linkpreview::PreviewService method[public] void request(QStringList urls,int priority,bool persist)
+linkpreview::PreviewService method[public] void setContext(QString key)
+linkpreview::PreviewService property double diskUsage notify=diskUsageChanged
+linkpreview::PreviewService property int revision notify=updated
+linkpreview::PreviewService signal cacheCleared()
+linkpreview::PreviewService signal diskUsageChanged()
+linkpreview::PreviewService signal updated()

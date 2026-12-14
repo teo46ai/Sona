@@ -1,0 +1,47 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: version
+  attributes:
+    label: Sona version
+    description: Client and, if relevant, server version
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+      - "Windows 11"
+      - "Windows 10"
+      - "Linux client"
+      - "Linux server"
+      - "Other"
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What happened and what did you expect?
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Logs or screenshots
+    description: Sanitised
+  validations:
+    required: false

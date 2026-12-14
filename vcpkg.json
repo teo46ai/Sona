@@ -1,0 +1,23 @@
+{
+  "name": "telsiz",
+  "version-string": "2.13.0",
+  "builtin-baseline": "99541cc939bf01ae3c42f928266d648f5acb88fd",
+  "description": "Yüksek performanslı sesli sohbet ve ekran paylaşımı",
+  "dependencies": [
+    "opus",
+    "speexdsp",
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": [
+        "avcodec",
+        "swscale",
+        "gpl",
+        "x264",
+        { "name": "nvcodec", "platform": "windows & x64" },
+        { "name": "amf", "platform": "windows & x64" },
+        { "name": "qsv", "platform": "windows & x64" }
+      ]
+    }
+  ]
+}

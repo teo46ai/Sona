@@ -1,0 +1,98 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sona-server-source",
+  "documentNamespace": "https://github.com/teo46ai/Sona/spdx/sona-server-source-2.13.0",
+  "creationInfo": {
+    "created": "2026-12-13T00:00:00Z",
+    "creators": [
+      "Tool: manual-curation (Sona it22; araç çıktısı değil)"
+    ],
+    "comment": "Elle derlenmiş SBOM. Alanlar docs/DEPENDENCY_INVENTORY.md'deki doğrulama kaynaklarına dayanır; doğrulanamayanlar NOASSERTION. Dosya özetleri üretim anında verilen paketten hesaplanır (yerel test paketi; yayın değildir). Resmî SPDX doğrulayıcıdan geçirilmedi."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-sonaserversource",
+      "name": "sona-server-source",
+      "versionInfo": "2.13.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "AGPL-3.0-or-later AND MIT",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sona sunucusu 2.12.0, yalnız kaynak."
+    },
+    {
+      "SPDXID": "SPDXRef-sqlite",
+      "name": "SQLite amalgamation",
+      "versionInfo": "3.54.1",
+      "downloadLocation": "https://sqlite.org/2026/sqlite-amalgamation-3540100.zip",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LicenseRef-SQLite-PublicDomain",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Vendored: third_party/sqlite/. Yalnız sunucu. SQLITE_VERSION.txt içindeki SHA3-256 yerel olarak doğrulanmadı (belge beyanı)."
+    },
+    {
+      "SPDXID": "SPDXRef-asio",
+      "name": "Asio (standalone)",
+      "versionInfo": "1:1.30.2-1build1 (WSL Ubuntu dev ortamı)",
+      "downloadLocation": "https://think-async.com/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSL-1.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sunucu, yalnız başlık, sistem paketi libasio-dev. Debian copyright: Boost; bazı dosyalar GPL işaretli (derleme betikleri, başlıklara girmez - DOĞRULANMADI)."
+    },
+    {
+      "SPDXID": "SPDXRef-openssl",
+      "name": "OpenSSL",
+      "versionInfo": "3.5.5-1ubuntu3.8 (WSL dev ortamı; hedef Ubuntu 22.04 = 3.0.x DOĞRULANMADI)",
+      "downloadLocation": "https://www.openssl.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "comment": "Sunucu, sistem paketi libssl-dev, dinamik. Windows istemci OpenSSL KULLANMAZ (bcrypt)."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-sonaserversource"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonaserversource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-sqlite"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonaserversource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-asio"
+    },
+    {
+      "spdxElementId": "SPDXRef-sonaserversource",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-openssl"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-Qt-Commercial",
+      "name": "Qt Commercial License",
+      "extractedText": "Qt Company ticari lisansı (Sona kullanmaz; yalnız seçenek)."
+    },
+    {
+      "licenseId": "LicenseRef-SQLite-PublicDomain",
+      "name": "SQLite public domain dedication",
+      "extractedText": "SQLite kaynağı public domain'dir (sqlite.org/copyright.html)."
+    }
+  ]
+}

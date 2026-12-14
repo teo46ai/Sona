@@ -1,0 +1,22 @@
+# License files that MUST be in the distribution package (scripts/build-windows.ps1 checks they exist).
+# If one is missing packaging fails. A leading # = comment.
+FFmpeg-vcpkg-copyright.txt
+x264-GPL-2.0.txt
+GPL-3.0-or-later.txt
+Qt-LGPL-3.0.txt
+Opus-BSD-3-Clause.txt
+SpeexDSP-BSD-3-Clause.txt
+RNNoise-BSD-3-Clause.txt
+miniaudio-Unlicense-or-MIT-0.txt
+miniz-MIT.txt
+libvpl-MIT.txt
+AMD-AMF-MIT.txt
+nv-codec-headers-MIT.txt
+Lucide-ISC-and-Feather-MIT.txt
+Feather-MIT.txt
+Noto-OFL-1.1.txt
+MIT.txt
+CC0-1.0.txt
+Microsoft-Redist-NOTICE.txt
+DirectXShaderCompiler-LICENSE.txt
+qt/ATTRIBUTIONS.md

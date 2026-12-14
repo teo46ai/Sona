@@ -1,0 +1,8 @@
+SQLite 3.54.1 amalgamation (public domain)
+SQLITE_VERSION_NUMBER 3054001
+SQLITE_SOURCE_ID 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+Kaynak:  https://sqlite.org/2026/sqlite-amalgamation-3540100.zip  (2990966 bayt)
+SHA3-256 (zip, sqlite.org/download.html ile eslesti): 92281c86e2957f9b9305890f9ac04204caa7b677cc868dc326d942689df28e30
+WAL-reset veritabani bozulmasi duzeltmesi 3.51.3 surumunde (https://sqlite.org/releaselog/3_51_3.html madde 23);
+bu surum (3.54.1) >= 3.51.3 oldugundan duzeltmeyi icerir. Yalniz sqlite3.c ve sqlite3.h alinmistir, degistirilmemistir.
+Derleme bayraklari: server/CMakeLists.txt (SONA_SQLITE).

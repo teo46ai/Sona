@@ -1,0 +1,30 @@
+Sona - multi-license project / çok lisanslı proje
+Copyright (c) 2026 Sona contributors
+
+Each part of this repository is licensed as listed below. The full license texts are in licenses/.
+Her bölüm aşağıdaki lisansa tabidir; tam metinler licenses/ klasöründedir.
+
+  client/, updater/              GPL-3.0-or-later    licenses/GPL-3.0-or-later.txt
+  server/                        AGPL-3.0-or-later   licenses/AGPL-3.0-or-later.txt
+  common/, sdk/                  MIT                 licenses/MIT.txt
+  tests/                         GPL-3.0-or-later, except the server tests (tests/server_*.py),
+                                 which are AGPL-3.0-or-later
+  tools/, scripts/, cmake/,      MIT
+  CMakeLists.txt, vcpkg.json
+  sounds/, sounds-candidates/    CC0-1.0             licenses/CC0-1.0.txt
+  docs/, *.md                    CC-BY-4.0           licenses/CC-BY-4.0.txt
+
+Exceptions / İstisnalar
+
+  * third_party/, client/third_party/ (BSD-3-Clause), client/assets/fonts/ (OFL-1.1) and code fetched at build time keep their
+    own licenses. See THIRD_PARTY_NOTICES.md and licenses/.
+  * Line icons embedded in client/src/app/ImageProviders.cpp are taken from Lucide (ISC; some derived
+    from Feather, MIT). See docs/ICON_SOURCES.md and licenses/Lucide-ISC-and-Feather-MIT.txt.
+  * The Sona name and logo (client/assets/sona.*) are not licensed by any
+    of the licenses above. See docs/TRADEMARK_POLICY.draft.md.
+  * The license of the RNNoise model weights compiled into the client binary has not been stated by
+    its upstream. See docs/RELEASE_BLOCKERS.md.
+
+The more specific entry wins. A file header that names a different license overrides this table.
+Contributions are accepted under the Developer Certificate of Origin 1.1 (licenses/DCO-1.1.txt).
+This file does not grant any patent license.

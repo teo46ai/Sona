@@ -1,0 +1,13 @@
+Microsoft bileşenleri / Microsoft components
+
+Bu paketteki vcruntime140*.dll, msvcp140*.dll, concrt140.dll, vccorlib140.dll (Visual C++ Runtime) ve
+dxcompiler.dll, dxil.dll (Windows SDK, Redist\D3D) Microsoft'un malıdır, Sona'nın GPL/MIT lisanslarına
+dahil DEĞİLDİR ve değiştirilmeden, Microsoft'un yazılım lisans koşullarıyla dağıtılır. Bunları yalnız Sona'nın
+parçası olarak ve Microsoft Windows üzerinde kullanabilir/dağıtabilirsiniz; tersine mühendislik,
+değiştirme ve telif bildirimlerini kaldırma Microsoft koşullarına tabidir.
+
+The files listed above are Microsoft Distributable Code, not covered by Sona's licenses. They are shipped
+unmodified under the Microsoft Software License Terms (Visual Studio; Windows SDK). Distribution lists:
+  https://learn.microsoft.com/visualstudio/releases/2026/redistribution
+  https://learn.microsoft.com/legal/windows-sdk/redist
+DirectX Shader Compiler source license: DirectXShaderCompiler-LICENSE.txt

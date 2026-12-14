@@ -1,0 +1,122 @@
+[
+  {
+    "file": "User joined.wav",
+    "event": "Kanala katılma",
+    "algorithm": "E5→A5 yükselen yumuşak iki ton",
+    "usage": "VARSAYILAN 'join' yuvası (AppController.cpp:1457) — takma ad korunur",
+    "sha256": "e876923136a047754c33daa32b7a4156d1da8cf26f52b25abe1faee515f0c55e",
+    "duration_s": 0.52,
+    "peak_dbfs": -11.5,
+    "rms_dbfs": -22.8,
+    "bytes": 99884,
+    "errors": []
+  },
+  {
+    "file": "User left.wav",
+    "event": "Kanaldan ayrılma",
+    "algorithm": "A5→E5 alçalan yumuşak iki ton",
+    "usage": "YENİ takma ad; seçicide görünür, ayrı olay yuvası yok (Leave sentez temasındadır)",
+    "sha256": "12fda9bc3bfa28d746ce7ecec3a171ec33e9c9ccc668f4800c21638ad8f655bf",
+    "duration_s": 0.52,
+    "peak_dbfs": -11.1,
+    "rms_dbfs": -22.8,
+    "bytes": 99884,
+    "errors": []
+  },
+  {
+    "file": "Mute.wav",
+    "event": "Mikrofon kapat",
+    "algorithm": "1100→620 Hz süpürmeli 35 ms klik",
+    "usage": "YENİ takma ad; kodda Mute sentez temasındadır",
+    "sha256": "d904c032548fb3e740cc4d645ecac2c7c3664e688b27d40230f953b3615c033a",
+    "duration_s": 0.09,
+    "peak_dbfs": -12.9,
+    "rms_dbfs": -22.8,
+    "bytes": 17324,
+    "errors": []
+  },
+  {
+    "file": "Unmute.wav",
+    "event": "Mikrofon aç",
+    "algorithm": "620→1100 Hz süpürmeli 35 ms klik",
+    "usage": "YENİ takma ad; kodda Unmute sentez temasındadır",
+    "sha256": "f4efe21ea726fe062de545dced163b6d77d3618c85a46c426bb7ecacd97fbbb6",
+    "duration_s": 0.09,
+    "peak_dbfs": -13.0,
+    "rms_dbfs": -22.8,
+    "bytes": 17324,
+    "errors": []
+  },
+  {
+    "file": "Message.wav",
+    "event": "Kanal mesajı / bahsetme",
+    "algorithm": "D6 tek yumuşak çan (hafif uyumsuz harmonikler)",
+    "usage": "VARSAYILAN 'message' yuvası (CueMessage, CueMention) — takma ad korunur",
+    "sha256": "f723a3bd01e2c67c64c37019974bb887583d600e05430925d92de8452d091a55",
+    "duration_s": 0.45,
+    "peak_dbfs": -10.3,
+    "rms_dbfs": -22.7,
+    "bytes": 86444,
+    "errors": []
+  },
+  {
+    "file": "Direct Message.wav",
+    "event": "Özel mesaj (DM)",
+    "algorithm": "F#5→C#6 hızlı iki nota",
+    "usage": "YENİ takma ad; kodda DM için ayrı yuva yok",
+    "sha256": "8d157dae2ada4cee495e3f6477aab7db1638010c74d0e9f708c01e26851ce308",
+    "duration_s": 0.4,
+    "peak_dbfs": -10.8,
+    "rms_dbfs": -22.7,
+    "bytes": 76844,
+    "errors": []
+  },
+  {
+    "file": "Stream.wav",
+    "event": "Yayın başlangıcı",
+    "algorithm": "330→880 Hz süpürme + A5 vuruşu",
+    "usage": "VARSAYILAN 'stream' yuvası (AppController.cpp:1457) — takma ad korunur",
+    "sha256": "5c7d8a33a66b5fe807fdcfa4b5d444438adce9b8736b5326b80bff09bc0f4338",
+    "duration_s": 0.42,
+    "peak_dbfs": -16.1,
+    "rms_dbfs": -22.8,
+    "bytes": 80684,
+    "errors": []
+  },
+  {
+    "file": "Stream Ended.wav",
+    "event": "Yayın bitişi",
+    "algorithm": "A5 vuruşu + 880→330 Hz süpürme",
+    "usage": "YENİ takma ad; kodda yayın bitişi sesi yok",
+    "sha256": "b3086a958d6112661569ec60427e578e6fb8450c1d42b07b1449df54ba2926b4",
+    "duration_s": 0.4,
+    "peak_dbfs": -15.3,
+    "rms_dbfs": -22.9,
+    "bytes": 76844,
+    "errors": []
+  },
+  {
+    "file": "Reconnected.wav",
+    "event": "Yeniden bağlanma",
+    "algorithm": "A5→E6 kısa olumlu onay",
+    "usage": "YENİ takma ad; kodda Connect sentez temasındadır",
+    "sha256": "61f36420f763743341ffbd4a79e740aaf97b2c5584391dff59cc5a976dbac13c",
+    "duration_s": 0.34,
+    "peak_dbfs": -11.1,
+    "rms_dbfs": -22.8,
+    "bytes": 65324,
+    "errors": []
+  },
+  {
+    "file": "Error.wav",
+    "event": "Hata",
+    "algorithm": "A3→F3 alçak yumuşak çift vuruş",
+    "usage": "YENİ takma ad; kodda Disconnect sentez temasındadır",
+    "sha256": "bdac2e039303dc25659d3dc31fff71854f335eed186ce19ec9db99b8adefa3a1",
+    "duration_s": 0.46,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -22.9,
+    "bytes": 88364,
+    "errors": []
+  }
+]

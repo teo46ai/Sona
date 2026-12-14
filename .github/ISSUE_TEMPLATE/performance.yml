@@ -1,0 +1,59 @@
+name: Performance issue
+description: Stutter, high CPU, memory or latency
+labels: ["performance"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      English or Türkçe. Remove passwords, tokens, keys, server addresses, invite links, user names
+      and file paths before pasting. **Do not report security problems here** (see SECURITY.md).
+- type: input
+  id: version
+  attributes:
+    label: Sona version
+    description: Client and, if relevant, server version
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+      - "Windows 11"
+      - "Windows 10"
+      - "Linux client"
+      - "Linux server"
+      - "Other"
+  validations:
+    required: true
+- type: input
+  id: hardware
+  attributes:
+    label: CPU, GPU and driver
+  validations:
+    required: true
+- type: input
+  id: network
+  attributes:
+    label: Network (LAN, Wi-Fi, internet, server region)
+  validations:
+    required: false
+- type: input
+  id: media
+  attributes:
+    label: Stream resolution, frame rate, quality mode, participants
+  validations:
+    required: false
+- type: textarea
+  id: symptom
+  attributes:
+    label: What is slow and how did you measure it?
+  validations:
+    required: true
+- type: textarea
+  id: metrics
+  attributes:
+    label: Performance panel values or logs
+    description: Sanitised
+  validations:
+    required: false

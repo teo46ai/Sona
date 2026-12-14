@@ -1,0 +1,72 @@
+# --- Derleme çıktıları ve yerel derleme ağacı ---
+build/
+build-*/
+cmake-build-*/
+out/
+dist/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+.ninja_deps
+.ninja_log
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.map
+*.res
+
+# --- Bağımlılıklar ve araç önbellekleri ---
+vcpkg_installed/
+.cache/
+.serena/cache/
+.serena/logs/
+__pycache__/
+*.py[cod]
+
+# --- IDE / editör ---
+.vs/
+.vscode/
+.qmlls.ini
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# --- Yerel ayarlar, sırlar, kimlik bilgileri ---
+.env
+.env.*
+*.local.json
+.claude/settings.local.json
+*.pem
+*.sonakey
+*.key
+*.p12
+*.pfx
+*.jks
+credentials*
+secrets*
+*.secret
+id_rsa*
+known_hosts
+
+# --- Çöp / arşiv / geçici ---
+*.tar.gz
+*.zip
+*.7z
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+Thumbs.db
+desktop.ini
+
+# --- Geliştirici araç yapılandırması (yerel; örnek: docs/dev/serena-project.yml.example) ---
+.serena/
+.caveman.json
