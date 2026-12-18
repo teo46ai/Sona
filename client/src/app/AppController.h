@@ -10,6 +10,7 @@
 #include <QObject>
 #include <QMap>
 #include <QRect>
+#include <QElapsedTimer>
 #include <QSet>
 #include <QPointer>
 #include <QTimer>
@@ -96,6 +97,8 @@ class AppController : public QObject {
     // "NEW MESSAGES" divider: id of the first unread (someone else's) message if any when entering the conversation; else 0
     Q_PROPERTY(qreal firstUnreadId READ firstUnreadIdReal NOTIFY firstUnreadChanged)
     Q_PROPERTY(QVariantList dmConversations READ dmConversations NOTIFY dmChanged)
+    // Largest chat text (UTF-8 bytes) the connected server accepts (4000 for an old server, 262144 for a long-chat server)
+    Q_PROPERTY(int maxChatBytes READ maxChatBytes NOTIFY chatLimitChanged)
     Q_PROPERTY(QVariantMap dmPeerInfo READ dmPeerInfo NOTIFY dmChanged)
     Q_PROPERTY(QVariantList roomMembers READ roomMembers NOTIFY usersChanged)
     Q_PROPERTY(QString myAvatar READ myAvatar NOTIFY usersChanged)
@@ -159,6 +162,10 @@ public:
     Q_INVOKABLE void leaveVoice();
     // false: not sent (not connected / no target) — the input box is not cleared (B5)
     Q_INVOKABLE bool sendChat(const QString& text);
+    Q_INVOKABLE int utf8Size(const QString& text) const;   // composer size counter (UTF-8 bytes of the text as it will be sent)
+    int maxChatBytes() const;
+    // Segments of a rich message (code blocks / long text) for MessageBody.qml: list of {code, html, lang, hl, text, preview, lines, plain}
+    Q_INVOKABLE QVariantList richSegments(const QString& raw) const;
     Q_INVOKABLE void createChannel(const QString& name, const QString& color = QString(), const QString& icon = QString());
     Q_INVOKABLE void deleteChannel(quint32 channelId);
     // Room name, name color ("" = default, "#rrggbb") and icon ("", "preset:x", "emoji:x")
@@ -405,6 +412,8 @@ signals:
     void micTestChanged();
     void pttActiveChanged();
     void toast(const QString& message, bool isError);
+    void chatLimitChanged();
+    void restoreDraft(const QString& text);   // a send the server refused: put the text back into an empty composer
     void connectionFileOpened(const QVariantMap& draft);
     void dmChanged();
     void imagesChanged();
@@ -494,6 +503,9 @@ private:
     void updateFirstUnread();
     qreal firstUnreadIdReal() const { return qreal(firstUnreadId_); }
     QTimer midnight_;   // refresh chat date labels at midnight (H6)
+    QString lastSentText_;          // last chat text handed to the server (restored if the server refuses it)
+    QElapsedTimer lastSent_;
+    mutable QSet<QString> dmOnlinePeers_;   // online DM peers as last shown by dmConversations()   // lower-case DM peers seen online at the last usersChanged (see dmChanged emit)
     QTimer* idleUserRefresh_ = nullptr;   // coalesces usersChanged of one event turn into one update
     ChatModel chatModel_;
     StreamModel streamModel_;

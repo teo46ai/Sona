@@ -2096,6 +2096,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona 파일은 다른 앱에 연결되어 있어 변경하지 않았습니다</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>이 서버는 %1바이트보다 긴 메시지를 지원하지 않습니다(현재: %2바이트). 서버를 업데이트하거나 파일로 보내세요.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>메시지가 너무 큽니다: %1바이트(최대 %2). 파일로 보내세요.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>보낼 파일 선택</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 바이트</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>코드 블록으로 서식 지정(선택 영역 또는 전체 텍스트)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>삭제</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1줄</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>줄 바꿈</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>복사됨</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>코드 복사</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>코드 접기</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>코드 펼치기</translation>
+    </message>
+</context>
 </TS>

@@ -11,6 +11,7 @@ QtObject {
     property real uiScale: 1                // ui/fontScale (bound by Main.qml)
     property int chatSize: 14               // ui/chatFontSize
     property string chatFamily: Qt.application.font.family
+    readonly property string monoFamily: "Consolas"   // code blocks in chat (Qt falls back to another monospace font)
 
     readonly property var themes: ({
         "dark": { title: qsTr("Gece"), light: false,

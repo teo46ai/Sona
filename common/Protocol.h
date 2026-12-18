@@ -31,7 +31,13 @@ constexpr size_t   kAudioHeaderSize   = kUdpHeaderSize + 7;
 constexpr int      kAudioSampleRate   = 48000;
 constexpr int      kAudioFrameSamples = 960;           // 20 ms @ 48 kHz
 constexpr size_t   kNonceSize         = 32;
-constexpr size_t   kMaxChatLength     = 4000;
+constexpr size_t   kMaxChatLength     = 4000;          // LEGACY chat text limit (u16-string messages: ChatSend/DmSend, old servers)
+// Long chat messages (it. 24.9): one logical message of up to 256 KiB of UTF-8 text, carried by the *Long messages with a
+// u32 length (the u16 str() of the legacy messages cannot hold more than 65535 bytes). Only used after both sides announced
+// the capability (ClientCaps / ServerCaps); an old peer never sees them.
+constexpr size_t   kMaxChatBytes      = 256 * 1024;    // 262144 UTF-8 bytes per logical message
+constexpr size_t   kHistoryTextBudget = 2u << 20;      // text bytes of one history response (the frame limit is 4 MiB)
+constexpr uint32_t kCapLongChat       = 1u << 0;       // ClientCaps/ServerCaps flag
 constexpr size_t   kMaxNameLength     = 32;
 constexpr size_t   kMaxChannelName    = 64;            // bytes (may contain emoji)
 constexpr size_t   kFileChunk         = 256 * 1024;    // file transfer chunk
@@ -87,6 +93,9 @@ enum class Msg : uint16_t {
     AdminLogin        = 41,  // str adminName, str password   (TLS v5 only; administrator account independent of the server password)
     AdminLogout       = 42,  // -
     AdminRequest      = 43,  // u32 reqId, str op, u16 n, { str key, str value }*n   (every request is authorized again on the server)
+    ClientCaps        = 44,  // u32 flags (kCapLongChat): sent once after AuthResult; an old server ignores it
+    ChatSendLong      = 45,  // u32 channelId, u32 len, bytes text   (only to a server that announced kCapLongChat)
+    DmSendLong        = 46,  // str toName, u32 len, bytes text
     ClearDm           = 40,  // str dmPeer   (clears only your OWN view and history of the DM up to now; the peer is not affected)
     ActivityClearPrefix = 39,// str prefix   (cannot start with "_") — delete all shared state keys with this prefix
     // Activity file upload uses the file connection: UploadBegin with dmTo = "#etkinlik", caption = "slides"
@@ -134,6 +143,10 @@ enum class Msg : uint16_t {
     AdminState        = 136, // u8 loggedIn, str adminName, str role ("owner"|"moderator"), str note   (result of sign-in/out/revocation)
     AdminResult       = 137, // u32 reqId, u8 ok, str message, u16 nCols, str col*n, u32 nRows, (str cell*nCols)*nRows
     DmCleared         = 135, // str peerName   (result of ClearDm; to all sessions of that user)
+    ServerCaps        = 138, // u32 maxChatBytes, u32 flags (kCapLongChat): after AuthResult; an old client ignores it
+    ChatMessageLong   = 139, // ChatEntry with a u32-length text (to clients that sent kCapLongChat)
+    ChatHistoryLong   = 140, // as ChatHistory with ChatEntryLong
+    DmHistoryLong     = 141, // as DmHistory with ChatEntryLong
     MediaKeys         = 134, // v5, right after AuthResult and on key renewal: MediaKeys struct (inside TLS only)
 
     // ---- File connection (a SEPARATE TCP connection to the same port, so chat is not blocked)
@@ -286,6 +299,14 @@ public:
         u8(e.deleted);
     }
     void bytes(const std::vector<uint8_t>& b) { u32(uint32_t(b.size())); raw(b.data(), b.size()); }
+    // u32 length + bytes (long chat text). The caller has already limited the size; nothing is cut here.
+    void lstr(const std::string& s) { u32(uint32_t(s.size())); raw(s.data(), s.size()); }
+    void chatLong(const ChatEntry& e) {
+        u32(e.channelId); u64(e.messageId); u32(e.userId); str(e.userName);
+        u64(e.timestampMs); lstr(e.text);
+        str(e.toName); u64(e.fileId); str(e.fileName); u64(e.fileSize); u8(e.fileAvailable);
+        u8(e.deleted);
+    }
 };
 
 class Reader {
@@ -338,6 +359,22 @@ public:
         ChatEntry e;
         e.channelId = u32(); e.messageId = u64(); e.userId = u32(); e.userName = str();
         e.timestampMs = u64(); e.text = str();
+        e.toName = str(); e.fileId = u64(); e.fileName = str(); e.fileSize = u64(); e.fileAvailable = u8();
+        e.deleted = u8();
+        return e;
+    }
+    // u32 length + bytes, refused (ok() false, empty) above maxBytes or beyond the end of the frame
+    std::string lstr(size_t maxBytes) {
+        const uint32_t n = u32();
+        if (!ok_ || n > maxBytes || !need(n)) { ok_ = false; return {}; }
+        std::string s(reinterpret_cast<const char*>(p_ + pos_), n);
+        pos_ += n;
+        return s;
+    }
+    ChatEntry chatLong() {
+        ChatEntry e;
+        e.channelId = u32(); e.messageId = u64(); e.userId = u32(); e.userName = str();
+        e.timestampMs = u64(); e.text = lstr(kMaxChatBytes);
         e.toName = str(); e.fileId = u64(); e.fileName = str(); e.fileSize = u64(); e.fileAvailable = u8();
         e.deleted = u8();
         return e;

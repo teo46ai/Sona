@@ -2096,6 +2096,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona 檔案屬於其他應用程式；未變更</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>此伺服器不支援超過 %1 位元組的訊息（你的訊息：%2 位元組）。請更新伺服器或以檔案傳送。</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>訊息過大：%1 位元組（上限 %2）。請以檔案傳送。</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>選擇要傳送的檔案</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 位元組</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>設為程式碼區塊（所選內容或全部文字）</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>刪除</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>自動換行</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>已複製</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>複製程式碼</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>摺疊程式碼</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>展開程式碼</translation>
+    </message>
+</context>
 </TS>

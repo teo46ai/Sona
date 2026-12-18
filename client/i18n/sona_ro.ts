@@ -2106,6 +2106,14 @@ Crearea conturilor de administrator și schimbarea parolelor se fac doar din ter
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Fișierele .sona aparțin altei aplicații; nu s-a schimbat nimic</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Acest server nu acceptă mesaje mai lungi de %1 octeți (al tău: %2 octeți). Actualizează serverul sau trimite ca fișier.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Mesaj prea mare: %1 octeți (maximum %2). Trimite-l ca fișier.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2480,7 +2488,15 @@ Crearea conturilor de administrator și schimbarea parolelor se fac doar din ter
             <source>Gönderilecek dosyaları seç</source>
             <translation>Alegeți fișierele de trimis</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 octeți</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Formatează ca bloc de cod (selecția sau tot textul)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6786,4 +6802,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>Șterge</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 linii</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Împachetare linii</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Copiat</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Copiază codul</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Restrânge codul</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Extinde codul</translation>
+    </message>
+</context>
 </TS>

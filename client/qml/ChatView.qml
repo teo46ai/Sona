@@ -20,8 +20,10 @@ Rectangle {
     }
     // "@name" typing: looking back from the cursor for an "@" after a space or line start
     function updateMention() {
-        const before = input.text.substring(0, input.cursorPosition)
-        const m = before.match(/(^|\s)@([^\s@]{0,32})$/)
+        // only the last characters before the cursor matter (a pasted long text must not be copied on every key)
+        const from = Math.max(0, input.cursorPosition - 40)
+        const before = input.getText(from, input.cursorPosition)
+        const m = before.match(from === 0 ? /(^|\s)@([^\s@]{0,32})$/ : /(\s)@([^\s@]{0,32})$/)
         if (!m || !input.activeFocus) { if (mention.active) mention.close(); return }
         mention.atPos = input.cursorPosition - m[2].length - 1
         if (!mention.active) {
@@ -287,6 +289,25 @@ Rectangle {
     Connections {
         target: app
         function onCurrentChannelChanged() { pending.clear() }
+        // the server refused the message just sent: the text comes back into an empty box
+        function onRestoreDraft(t) { if (input.text.length === 0) input.text = t }
+    }
+    // size of the text as it will be sent (UTF-8 bytes); computed after a short pause, only for longer texts
+    property int draftBytes: 0
+    Timer {
+        id: sizeTimer
+        interval: 200
+        onTriggered: root.draftBytes = input.length > 1500 ? app.utf8Size(input.text) : 0
+    }
+    // Wraps the selection (or the whole text) in a ``` fence: "Send as code"
+    function formatAsCode() {
+        const a = input.selectionStart, b = input.selectionEnd
+        const sel = a !== b
+        const t = sel ? input.getText(a, b) : input.text
+        if (t.trim().length === 0) return
+        const wrapped = "```\n" + t + (t.endsWith("\n") ? "" : "\n") + "```"
+        if (sel) { input.remove(a, b); input.insert(a, wrapped) } else input.text = wrapped
+        input.forceActiveFocus()
     }
 
     // catch a screenshot on Ctrl+V while elsewhere too (text fields handle their own paste first)
@@ -552,7 +573,7 @@ Rectangle {
                                 function popup() { active = true; item.popup() }
                                 sourceComponent: AppMenu {
                                 AppMenuItem { text: qsTr("Metni kopyala"); iconName: "copy"; enabled: model.hasText
-                                              onTriggered: app.copyText(textItem.getText(0, textItem.length)) }
+                                              onTriggered: app.copyText(model.raw) }
                                 AppMenuItem { text: qsTr("Profili göster"); iconName: "user"
                                               onTriggered: window.showProfile(model.userName, msg, 64, 8) }
                                 AppMenuItem { visible: !model.isSelf; text: qsTr("Özel mesaj gönder"); iconName: "message"
@@ -560,7 +581,7 @@ Rectangle {
                                 AppMenuItem { visible: !model.isSelf; text: qsTr("Bahset (@%1)").arg(model.userName); iconName: "at"
                                               onTriggered: { input.insert(input.cursorPosition, "@" + model.userName + " "); input.forceActiveFocus() } }
                                 AppMenuItem { visible: model.isSelf; text: qsTr("Mesajı sil"); iconName: "trash"; danger: true
-                                              onTriggered: root.askDelete(model.messageId, textItem.getText(0, 120), model.fileName) }
+                                              onTriggered: root.askDelete(model.messageId, model.raw.substring(0, 120), model.fileName) }
                                 }
                             }
 
@@ -630,7 +651,7 @@ Rectangle {
                                 // text: shortened if very long ("Show more")
                                 Item {
                                     id: textBox
-                                    visible: model.hasText
+                                    visible: model.hasText && !model.rich
                                     width: parent.width
                                     readonly property int collapsedHeight: Theme.chatSize * 1.45 * 9   // ≈9 lines
                                     readonly property bool isLong: textItem.implicitHeight > collapsedHeight + 40
@@ -640,7 +661,7 @@ Rectangle {
                                     TextEdit {
                                         id: textItem
                                         width: parent.width
-                                        text: root.themeHtml(model.html)
+                                        text: model.rich ? "" : root.themeHtml(model.html)
                                         textFormat: TextEdit.RichText
                                         wrapMode: TextEdit.Wrap
                                         readOnly: true
@@ -669,6 +690,23 @@ Rectangle {
                                             GradientStop { position: 0; color: Qt.rgba(Theme.bg2.r, Theme.bg2.g, Theme.bg2.b, 0) }
                                             GradientStop { position: 1; color: Theme.bg2 }
                                         }
+                                    }
+                                }
+                                // long text or ```code``` blocks: segments (text + code blocks), created only for rows that exist
+                                Loader {
+                                    id: richLoader
+                                    active: model.hasText && model.rich
+                                    width: parent.width
+                                    sourceComponent: MessageBody {
+                                        raw: model.raw
+                                        themeHtml: root.themeHtml
+                                    }
+                                    // context menu over the whole block (Copy message = the raw text)
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        acceptedButtons: Qt.RightButton
+                                        z: 10
+                                        onClicked: msgMenu.popup()
                                     }
                                 }
                                 Text {
@@ -703,7 +741,7 @@ Rectangle {
                                     deletable: model.isSelf
                                     onDeleteRequested: {
                                         if (app.keyboardModifiers() & Qt.ShiftModifier) app.deleteMessage(model.messageId)
-                                        else root.askDelete(model.messageId, textItem.getText(0, 120), model.fileName)
+                                        else root.askDelete(model.messageId, model.raw.substring(0, 120), model.fileName)
                                     }
                                     }
                                 }
@@ -766,7 +804,7 @@ Rectangle {
                                         implicitWidth: 28
                                         implicitHeight: 28
                                         tooltip: qsTr("Metni kopyala")
-                                        onClicked: app.copyText(textItem.getText(0, textItem.length))
+                                        onClicked: app.copyText(model.raw)
                                     }
                                     IconButton {
                                         visible: !model.isSelf
@@ -796,7 +834,7 @@ Rectangle {
                                         tooltip: qsTr("Mesajı sil (Shift: onaysız)")
                                         onClicked: {
                                             if (app.keyboardModifiers() & Qt.ShiftModifier) app.deleteMessage(model.messageId)
-                                            else root.askDelete(model.messageId, textItem.getText(0, 120), model.fileName)
+                                            else root.askDelete(model.messageId, model.raw.substring(0, 120), model.fileName)
                                         }
                                     }
                                 }
@@ -960,6 +998,19 @@ Rectangle {
             border.color: input.activeFocus ? Theme.borderStrong : Theme.border
             Behavior on Layout.preferredHeight { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
+            // size counter: only when the text is long; turns warning near the limit and red above it
+            Text {
+                visible: root.draftBytes > 0
+                anchors.right: parent.right
+                anchors.rightMargin: 14
+                anchors.top: parent.top
+                anchors.topMargin: 2
+                z: 3
+                text: qsTr("%1 / %2 bayt").arg(root.draftBytes).arg(app.maxChatBytes)
+                color: root.draftBytes > app.maxChatBytes ? Theme.danger : root.draftBytes > app.maxChatBytes * 0.9 ? Theme.warning : Theme.textMuted
+                font.pixelSize: Theme.fontTiny
+            }
+
             ColumnLayout {
                 anchors.fill: parent
                 spacing: 0
@@ -990,6 +1041,15 @@ Rectangle {
                     IconButton {
                         Layout.alignment: Qt.AlignBottom
                         Layout.bottomMargin: 7
+                        icon: "code"
+                        iconSize: 19
+                        enabled: input.length > 0
+                        tooltip: qsTr("Kod bloğu olarak biçimlendir (seçili metin ya da tümü)")
+                        onClicked: root.formatAsCode()
+                    }
+                    IconButton {
+                        Layout.alignment: Qt.AlignBottom
+                        Layout.bottomMargin: 7
                         icon: "paperclip"
                         iconSize: 19
                         tooltip: qsTr("Dosya ekle (en fazla 1 GB) — sürükle-bırak veya Ctrl+V ile ekran görüntüsü de yapıştırabilirsin")
@@ -1017,6 +1077,7 @@ Rectangle {
                             onTextChanged: {
                                 if (text.length > 0 && activeFocus) app.notifyTyping()
                                 root.updateMention()
+                                if (length > 1500 || root.draftBytes > 0) sizeTimer.restart()
                             }
                             onCursorPositionChanged: if (mention.active) root.updateMention()
                             Keys.onPressed: (e) => {

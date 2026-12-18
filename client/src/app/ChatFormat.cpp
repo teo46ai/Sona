@@ -1,5 +1,6 @@
 #include "ChatFormat.h"
 
+#include <QHash>
 #include <QRegularExpression>
 #include <QStringList>
 
@@ -148,6 +149,107 @@ Result format(const QString& text, const QString& myName) {
         }
     }
     r.html = out;
+    return r;
+}
+
+namespace {
+
+int countLines(const QString& t) {
+    if (t.isEmpty()) return 0;
+    int n = 1;
+    for (QChar c : t) if (c == '\n') ++n;
+    return n;
+}
+
+QString firstLines(const QString& t, int maxLines) {
+    int pos = 0;
+    for (int i = 0; i < maxLines; ++i) {
+        const int nl = t.indexOf('\n', pos);
+        if (nl < 0) return t;
+        pos = nl + 1;
+    }
+    return t.left(pos > 0 ? pos - 1 : 0);
+}
+
+Segment makeCode(const QString& text, const QString& lang, bool plain) {
+    Segment s;
+    s.code = true;
+    s.plain = plain;
+    s.lang = lang;
+    s.text = text;
+    s.lines = countLines(text);
+    s.preview = s.lines > kPreviewLines ? firstLines(text, kPreviewLines) : text;
+    return s;
+}
+
+}  // namespace
+
+bool isRich(const QString& text) {
+    if (text.size() > kRichChars) return true;
+    const int a = text.indexOf(QLatin1String("```"));
+    return a >= 0 && text.indexOf(QLatin1String("```"), a + 3) >= 0;
+}
+
+QString canonicalLanguage(const QString& tag) {
+    const QString t = tag.toLower();
+    static const QHash<QString, QString> map = {
+        {"python", "python"}, {"py", "python"}, {"python3", "python"},
+        {"cpp", "cpp"}, {"c++", "cpp"}, {"cc", "cpp"}, {"cxx", "cpp"}, {"hpp", "cpp"}, {"h", "c"}, {"c", "c"},
+        {"rust", "rust"}, {"rs", "rust"},
+        {"javascript", "javascript"}, {"js", "javascript"}, {"jsx", "javascript"},
+        {"typescript", "typescript"}, {"ts", "typescript"}, {"tsx", "typescript"},
+        {"powershell", "powershell"}, {"ps1", "powershell"}, {"pwsh", "powershell"}, {"ps", "powershell"},
+        {"bash", "bash"}, {"sh", "bash"}, {"shell", "bash"}, {"zsh", "bash"},
+        {"json", "json"}, {"yaml", "yaml"}, {"yml", "yaml"}};
+    return map.value(t);
+}
+
+// Splits at ``` pairs. Same rules as format(): an unmatched last ``` is ordinary text; "```lang\n" with a single-word first line
+// gives the language; one final line break before the closing fence is not part of the code.
+RichResult formatRich(const QString& text, const QString& myName) {
+    RichResult r;
+    auto addText = [&](QString t, bool afterCode, bool beforeCode) {
+        if (afterCode && t.startsWith('\n')) t.remove(0, 1);
+        if (beforeCode && t.endsWith('\n')) t.chop(1);
+        if (t.trimmed().isEmpty()) return;
+        if (t.size() > kBigTextChars || countLines(t) > kBigTextLines) {   // no regex pass over big text
+            r.segments.push_back(makeCode(t, QString(), true));
+            return;
+        }
+        Segment s;
+        s.html = formatBody(t, myName, r.mentionsMe);
+        r.linkHtml += s.html;
+        r.linkHtml += QLatin1String("<br>");
+        r.segments.push_back(std::move(s));
+    };
+    int pos = 0;
+    bool afterCode = false;
+    while (true) {
+        if (r.segments.size() >= kMaxSegments - 3) {   // bounded number of items: the remainder is one plain block, text kept exactly
+            const QString rest = text.mid(pos);
+            if (!rest.trimmed().isEmpty()) r.segments.push_back(makeCode(rest, QString(), true));
+            break;
+        }
+        const int open = text.indexOf(QLatin1String("```"), pos);
+        const int close = open < 0 ? -1 : text.indexOf(QLatin1String("```"), open + 3);
+        if (open < 0 || close < 0) {
+            addText(text.mid(pos), afterCode, false);
+            break;
+        }
+        addText(text.mid(pos, open - pos), afterCode, true);
+        QString c = text.mid(open + 3, close - open - 3);
+        QString lang;
+        const int nl = c.indexOf('\n');
+        if (nl >= 0 && nl < 20 && !c.left(nl).contains(' ') && !c.left(nl).contains('\t')) {
+            lang = c.left(nl).trimmed().toLower();
+            c = c.mid(nl + 1);
+        }
+        if (c.endsWith('\n')) c.chop(1);
+        if (c.endsWith('\r')) c.chop(1);
+        r.segments.push_back(makeCode(c, lang, false));
+        pos = close + 3;
+        afterCode = true;
+    }
     return r;
 }
 

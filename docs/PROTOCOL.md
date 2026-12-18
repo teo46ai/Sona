@@ -59,7 +59,7 @@ Sunucu  → ServerState(...) + her oda için ChannelMeta + ServerInfo
 | 2 | Auth | str ad, bytes32 proof, bytes32 deviceId |
 | 3 | JoinChannel | u32 channelId |
 | 4 | LeaveChannel | — |
-| 5 | ChatSend | u32 channelId, str text |
+| 5 | ChatSend | u32 channelId, str text (≤ 4000 bayt, eski biçim) |
 | 6 | SetState | u8 flags (Muted=1, Deafened=2, Streaming=4) |
 | 7 | StreamStart | u16 w, u16 h, u8 fps, u8 hasAudio |
 | 8 | StreamStop | — |
@@ -188,6 +188,23 @@ struct DmPeer  { str name; u64 lastTs; str avatar, banner; };
 ```
 `Channel` kaydında `color`/`icon` **yok**; bunlar ayrı `ChannelMeta` ile taşınır (`ServerState` sonrası her oda).
 
+## 4b. Uzun mesajlar (2.14.1; protokol sürümü v5 DEĞİŞMEDİ)
+
+`Writer::str` u16 uzunluklu olduğundan 65 535 bayttan uzun metin taşıyamaz; 4000 baytlık eski sınır buradan geliyordu ve istemci uzun metni **ayrı mesajlara bölüyordu**. 2.14.1 bölmeyi kaldırır: tek mantıksal mesaj tek mesajdır (tek kimlik, tek zaman damgası, tek geçmiş kaydı).
+
+| Tür | Ad | Gövde |
+|---|---|---|
+| 44 (C→S) | ClientCaps | u32 flags (bit0 = `kCapLongChat`); kimlik doğrulamadan hemen sonra, geçmiş isteklerinden önce |
+| 45 (C→S) | ChatSendLong | u32 channelId, u32 len, bayt[len] |
+| 46 (C→S) | DmSendLong | str toName, u32 len, bayt[len] |
+| 138 (S→C) | ServerCaps | u32 maxChatBytes, u32 flags; AuthResult'tan sonra (herkese gönderilir, eski istemci yok sayar) |
+| 139 (S→C) | ChatMessageLong | ChatEntry, `text` u32 uzunluklu (yalnız `ClientCaps` gönderen istemciye) |
+| 140 / 141 (S→C) | ChatHistoryLong / DmHistoryLong | ChatHistory / DmHistory, girişler `ChatEntryLong` |
+
+Kurallar: sunucu metni **bayt** olarak sayar (≤ 262 144 bayt, geçerli UTF-8; ham gövde ≤ 2×). CRLF ve tek CR → LF (belgelenmiş tek normalleştirme); TAB, boş satır, baştaki/sondaki boşluk, girinti **korunur**; TAB/LF dışındaki denetim karakterleri atılır; yalnız boşluktan oluşan mesaj gönderilmez. Sınır aşımında mesaj hiç gönderilmez (kısmi mesaj yok) ve hata döner. TCP çerçeve sınırı (4 MiB) yeterlidir; parçalama/yeniden birleştirme yoktur.
+
+Uyumluluk (hepsi `tests/server_long_chat*.py` ile sınandı): yeni istemci + yeni sunucu → uzun mesaj; yeni istemci + eski sunucu → `ServerCaps` gelmez, istemci 4000 bayt sınırında kalır, uzun metni göndermez ve "bu sunucu desteklemiyor" der (eski sunucu `ClientCaps`/`ChatSendLong`'u yok sayar, bağlantıyı kesmez); eski istemci + yeni sunucu → uzun mesaj tek giriş olarak ≤ 4000 baytta kesilip "[Mesaj kısaltıldı…]" notuyla gelir (asla birden fazla mesaj). Sunucu sınırları: oturum başına 1 MiB birikim / 128 KiB/sn bayt bütçesi, uzun mesajlar için sunucu geneli 4 MiB / 1 MiB/sn, mevcut mesaj hızı (8 birikim, 1.5/sn) korunur; her alıcıya tek paylaşılan çerçeve üretilir (`sendChat`); gönderim kuyruğu sınırı (`kMaxOutBytes`) yavaş okuyucuyu keser.
+
 ## 5. Kritik kısıtlar ve sınırlar
 
 | Sabit | Değer |
@@ -195,7 +212,9 @@ struct DmPeer  { str name; u64 lastTs; str avatar, banner; };
 | `kMaxTcpFrame` | 4 MiB |
 | `kMaxUdpPacket` / `kVideoMaxFragment` | 1200 B / 1176 B |
 | `kAudioSampleRate`, `kAudioFrameSamples` | 48000, 960 (20 ms) |
-| `kMaxChatLength` / `kMaxNameLength` / `kMaxChannelName` | 4000 / 32 / 64 bayt |
+| `kMaxChatLength` / `kMaxNameLength` / `kMaxChannelName` | 4000 / 32 / 64 bayt (`kMaxChatLength`: yalnız eski `str` mesajları) |
+| `kMaxChatBytes` | 262 144 bayt (256 KiB, UTF-8) — uzun sohbet metni; satır sınırı yok |
+| `kHistoryTextBudget` | 2 MiB metin / geçmiş yanıtı ve oda başına bellek geçmişi |
 | `kFileChunk` | 256 KiB |
 | `kMaxProfileImage` | 1536 KiB |
 | `kHistoryPage` | 100 |

@@ -189,6 +189,7 @@ qt_add_executable(telsiz WIN32 MACOSX_BUNDLE
     src/perf/PerfHealth.cpp src/perf/PerfHealth.h src/perf/PerfSnapshot.h src/perf/SystemStats.h
     ${TELSIZ_SYSSTATS_SRC}
     src/app/ChatFormat.cpp src/app/ChatFormat.h
+    src/app/CodeTools.cpp src/app/CodeTools.h
     src/app/linkpreview/SafeFetcher.cpp src/app/linkpreview/SafeFetcher.h src/app/linkpreview/PreviewService.cpp src/app/linkpreview/PreviewService.h src/app/linkpreview/LinkImageProvider.h
     src/app/linkpreview/UrlPolicy.h src/app/linkpreview/AddressPolicy.h src/app/linkpreview/HtmlMeta.h src/app/linkpreview/Adapters.h
     src/net/MediaTransport.cpp src/net/MediaTransport.h
@@ -209,7 +210,7 @@ qt_add_executable(telsiz WIN32 MACOSX_BUNDLE
     src/video/CaptureX11.cpp
     src/video/StreamSender.cpp src/video/StreamSender.h src/video/Packetizer.h
     src/video/StreamReceiver.cpp src/video/StreamReceiver.h
-    src/app/AppController.cpp src/app/AppController.h src/app/TextChunk.h
+    src/app/AppController.cpp src/app/AppController.h
     src/app/ProfileImageDecode.h
     src/app/Models.cpp src/app/Models.h
     src/app/Settings.cpp src/app/Settings.h
@@ -262,6 +263,8 @@ set(TELSIZ_QML_FILES
     qml/UserRow.qml
     qml/UserPanel.qml
     qml/ChatView.qml
+    qml/MessageBody.qml
+    qml/CodeBlock.qml
     qml/StreamStage.qml
     qml/StreamTile.qml
     qml/StreamSetupDialog.qml

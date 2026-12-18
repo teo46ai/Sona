@@ -2101,6 +2101,14 @@ Administrator hesabı açmaq və parol dəyişmək yalnız server terminalından
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona faylları başqa tətbiqə aiddir; dəyişdirilmədi</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Bu server %1 baytdan uzun mesajları dəstəkləmir (sizinki: %2 bayt). Serveri yeniləyin və ya fayl kimi göndərin.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Mesaj çox böyükdür: %1 bayt (maksimum %2). Fayl kimi göndərin.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Administrator hesabı açmaq və parol dəyişmək yalnız server terminalından
             <source>Gönderilecek dosyaları seç</source>
             <translation>Göndəriləcək faylları seç</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 bayt</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Kod bloku kimi formatla (seçim və ya bütün mətn)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Pəncərəsini sistem treyindəki Sona nişanından aça bilərsiniz. Yeni versi
             <translation>Sil</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 sətir</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Sətirləri sındır</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Kopyalandı</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Kodu kopyala</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Kodu yığ</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Kodu aç</translation>
+    </message>
+</context>
 </TS>

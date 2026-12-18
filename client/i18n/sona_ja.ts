@@ -2096,6 +2096,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona ファイルは別のアプリに関連付けられています。変更していません</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>このサーバーは %1 バイトを超えるメッセージに対応していません（今回：%2 バイト）。サーバーを更新するか、ファイルとして送信してください。</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>メッセージが大きすぎます：%1 バイト（上限 %2）。ファイルとして送信してください。</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>送信するファイルを選択</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 バイト</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>コードブロックとして整形（選択範囲または全文）</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>削除</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>行を折り返す</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>コピーしました</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>コードをコピー</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>コードを折りたたむ</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>コードを展開</translation>
+    </message>
+</context>
 </TS>

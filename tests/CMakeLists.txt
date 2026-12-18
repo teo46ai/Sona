@@ -75,10 +75,6 @@ telsiz_test(test_audio_pipeline
             ${TELSIZ_CLIENT_SRC}/audio/JitterBuffer.cpp
     LIBS Qt6::Core ${TELSIZ_OPUS_TARGET})
 
-telsiz_test(test_text_chunk
-    SOURCES ${TELSIZ_TESTS_DIR}/test_text_chunk.cpp
-    LIBS Qt6::Core)
-
 # Link preview: URL/address policy + HTML/oEmbed parsers; no network
 telsiz_test(test_link_policy
     SOURCES ${TELSIZ_TESTS_DIR}/test_link_policy.cpp
@@ -133,6 +129,14 @@ telsiz_test(test_ui_models
             ${TELSIZ_CLIENT_SRC}/app/Models.cpp
             ${TELSIZ_CLIENT_SRC}/app/ChatFormat.cpp
     LIBS Qt6::Core)
+
+# it. 24.9: long messages, code blocks, highlighter, u32 strings
+telsiz_test(test_long_message
+    SOURCES ${TELSIZ_TESTS_DIR}/test_long_message.cpp
+            ${TELSIZ_CLIENT_SRC}/app/ChatFormat.cpp
+            ${TELSIZ_CLIENT_SRC}/app/CodeTools.cpp
+    LIBS Qt6::Core Qt6::Gui Qt6::Quick
+    TIMEOUT 60)
 
 # E3-lite: shared history merge (pure, Qt Core)
 telsiz_test(test_history_merge

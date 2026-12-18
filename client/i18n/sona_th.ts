@@ -2096,6 +2096,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>ไฟล์ .sona ผูกกับแอปอื่นอยู่ จึงไม่ได้เปลี่ยน</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>เซิร์ฟเวอร์นี้ไม่รองรับข้อความที่ยาวกว่า %1 ไบต์ (ของคุณ: %2 ไบต์) โปรดอัปเดตเซิร์ฟเวอร์หรือส่งเป็นไฟล์</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>ข้อความใหญ่เกินไป: %1 ไบต์ (สูงสุด %2) โปรดส่งเป็นไฟล์</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>เลือกไฟล์ที่จะส่ง</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 ไบต์</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>จัดรูปแบบเป็นบล็อกโค้ด (ส่วนที่เลือกหรือทั้งข้อความ)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>ลบ</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 บรรทัด</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>ตัดบรรทัด</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>คัดลอกแล้ว</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>คัดลอกโค้ด</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>ยุบโค้ด</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>ขยายโค้ด</translation>
+    </message>
+</context>
 </TS>

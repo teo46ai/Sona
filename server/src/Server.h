@@ -119,6 +119,9 @@ public:
     Clock::time_point created, lastRecv, lastKeyForward;
     double chatTokens = 8;                       // chat rate limit (token bucket)
     Clock::time_point chatRefill;
+    double chatByteTokens = 1024.0 * 1024.0;     // chat BYTE budget per session (it. 24.9; long messages cost their size)
+    Clock::time_point chatByteRefill;
+    bool longChat = false;                       // the client announced kCapLongChat (ClientCaps): it may get *Long messages
     Clock::time_point lastTyping;
     Clock::time_point actWindow;                 // activity message rate limit (one second window)
     int actCount = 0;
@@ -235,7 +238,11 @@ private:
     // Returns false if the disk write fails: the caller tells the client.
     bool postMessage(proto::ChatEntry e, const std::string& dmPeerL);
     proto::ChatEntry decorate(proto::ChatEntry e) const;
-    void writeEntries(proto::Writer& w, const std::vector<proto::ChatEntry>& list) const;
+    // longFmt: ChatEntryLong (u32 text length, for clients with kCapLongChat); else the legacy entry (text shortened if > 4000 bytes)
+    void writeEntries(proto::Writer& w, const std::vector<proto::ChatEntry>& list, bool longFmt = false) const;
+    // Sends one stored message to the sessions: ChatMessageLong to long-capable clients for a long text, else the legacy frame.
+    void sendChat(const std::vector<std::shared_ptr<Session>>& targets, const proto::ChatEntry& e);
+    void handleChatText(Session& s, proto::Msg type, proto::Reader& r);
 
     // profiller / dosyalar
     void saveProfiles() { storage_.saveProfiles(profiles_); }
@@ -375,6 +382,9 @@ private:
     uint64_t udpRejected_ = 0;                        // unverified / replayed packets
     std::map<uint32_t, proto::Channel> channels_;
     std::map<uint32_t, std::deque<proto::ChatEntry>> history_;
+    std::set<uint32_t> historyTrimmed_;   // rooms whose in-memory history was cut by the byte budget (older messages exist on disk)
+    double chatGlobalBytes_ = 4.0 * 1024 * 1024;   // server-wide budget for LONG messages (> 4000 bytes), refilled continuously
+    Clock::time_point chatGlobalRefill_ = Clock::now();
     std::map<std::string, std::pair<std::string, Profile>> profiles_;  // lname -> (name, profile)
     // Profile picture reply frame cache: repeated requests for a picture neither re-read the file nor
     // copy it; copies in the queues of clients that do not read point at one shared frame (16 MB queue

@@ -226,6 +226,11 @@ Geçersiz `count` (0xFFFF) ve dev `frameId` sıçramasının bellek/CPU şişirm
 ### 6.5 Sunucu duman testi (çalışan sunucuya karşı)
 ```bash
 python3 tests/server_smoke.py 127.0.0.1 7777 <şifre>
+
+# Uzun mesaj / kod paylaşımı (2.14.1) — sunucu kendi başlatılır; SONA_STORAGE=file|sqlite
+SONA_STORAGE=sqlite python3 tests/server_long_chat.py build/server/telsiz-server 17801 /tmp/long
+# Eski sunucu ikilisiyle uyumluluk (önceki sürüm kaynağından derlenmiş ikili gerekir)
+python3 tests/server_long_chat_compat.py <eski telsiz-server> 17841 /tmp/long-old
 ```
 25+ adım: yanlış şifre, çift ad, UDP Hello, ses iletimi, sohbet/geçmiş, DM, avatar/banner, devam ettirilebilir dosya
 yükleme/indirme, silme yetkisi, görüntü + NACK, oda adı/rengi/simgesi, okundu, etkinlik kataloğu/başlatma/durum.

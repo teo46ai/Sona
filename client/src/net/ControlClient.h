@@ -47,7 +47,11 @@ public:
     // convenience
     void joinChannel(quint32 id);
     void leaveChannel();
-    void sendChat(quint32 channelId, const QString& text);
+    // Chat text goes out as ONE message: ChatSendLong when the server announced long-chat support, else the legacy u16 message.
+    // false = not sent (text over the server's limit); nothing is cut or split.
+    bool sendChat(quint32 channelId, const QString& text);
+    // Largest chat text (UTF-8 bytes) the connected server accepts: 4000 for an old server until ServerCaps arrives.
+    quint32 maxChatBytes() const { return maxChatBytes_; }
     void setState(quint8 flags);
     void startStream(int w, int h, int fps, bool audio);
     void stopStream();
@@ -55,7 +59,7 @@ public:
     void unsubscribeStream(quint32 userId);
     void requestKeyframe(quint32 streamerId);
     void requestHistory(quint32 channelId, quint64 beforeId = 0);
-    void sendDm(const QString& toName, const QString& text);
+    bool sendDm(const QString& toName, const QString& text);
     void requestDmHistory(const QString& peer, quint64 beforeId = 0);
     void requestDmList();
     void clearDm(const QString& peer);
@@ -97,6 +101,7 @@ signals:
     void userLeft(quint32 userId);
     void userUpdated(const proto::User& u);
     void chatMessage(const proto::ChatEntry& e);
+    void chatLimitChanged();   // the server announced its chat size limit (ServerCaps) or the connection was reset
     void chatHistory(quint32 channelId, quint64 beforeId, bool hasMore, const std::vector<proto::ChatEntry>& entries);
     void dmHistory(const QString& peer, quint64 beforeId, bool hasMore, const std::vector<proto::ChatEntry>& entries);
     void dmList(const std::vector<proto::DmPeer>& peers);
@@ -143,6 +148,9 @@ private:
     QString password_;
     QString serverName_;
     quint64 tcpOut_ = 0, tcpIn_ = 0;
+    quint32 maxChatBytes_ = 4000;       // proto::kMaxChatLength until the server announces more (ServerCaps)
+    bool serverLongChat_ = false;
+    void announceCaps();                // ClientCaps right before the first request (ordering on the TCP stream)
     bool authenticated_ = false;
     bool closing_ = false;
     bool rejected_ = false;

@@ -2096,6 +2096,14 @@ Membuat akun administrator dan mengubah kata sandi hanya dapat dilakukan dari te
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Berkas .sona milik aplikasi lain; tidak diubah</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Server ini tidak mendukung pesan lebih dari %1 byte (pesan Anda: %2 byte). Perbarui server atau kirim sebagai berkas.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Pesan terlalu besar: %1 byte (maksimum %2). Kirim sebagai berkas.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Membuat akun administrator dan mengubah kata sandi hanya dapat dilakukan dari te
             <source>Gönderilecek dosyaları seç</source>
             <translation>Pilih file yang akan dikirim</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 byte</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Format sebagai blok kode (pilihan atau seluruh teks)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Anda bisa membuka jendelanya dari ikon Sona di baki sistem. Untuk memakai versi 
             <translation>Hapus</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 baris</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Bungkus baris</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Disalin</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Salin kode</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Ciutkan kode</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Perluas kode</translation>
+    </message>
+</context>
 </TS>

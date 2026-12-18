@@ -2101,6 +2101,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>קובצי ‎.sona משויכים ליישום אחר; לא בוצע שינוי</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>שרת זה אינו תומך בהודעות ארוכות מ-%1 בייטים (שלך: %2 בייטים). עדכן את השרת או שלח כקובץ.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>ההודעה גדולה מדי: %1 בייטים (מקסימום %2). שלח אותה כקובץ.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>בחירת קבצים לשליחה</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 בייטים</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>עיצוב כבלוק קוד (הבחירה או כל הטקסט)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>מחיקה</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 שורות</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>גלישת שורות</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>הועתק</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>העתק קוד</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>כווץ קוד</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>הרחב קוד</translation>
+    </message>
+</context>
 </TS>

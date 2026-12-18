@@ -2101,6 +2101,14 @@ Crear cuentas de administrador y cambiar contraseñas solo se puede desde la ter
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Los archivos .sona pertenecen a otra aplicación; no se ha cambiado</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Este servidor no admite mensajes de más de %1 bytes (el tuyo: %2 bytes). Actualiza el servidor o envíalo como archivo.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Mensaje demasiado grande: %1 bytes (máximo %2). Envíalo como archivo.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Crear cuentas de administrador y cambiar contraseñas solo se puede desde la ter
             <source>Gönderilecek dosyaları seç</source>
             <translation>Elige los archivos que quieres enviar</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 bytes</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Dar formato de bloque de código (selección o todo el texto)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Puedes abrir su ventana desde el icono de Sona en la bandeja del sistema. Para u
             <translation>Eliminar</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 líneas</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Ajustar líneas</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Copiar código</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Contraer código</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Expandir código</translation>
+    </message>
+</context>
 </TS>

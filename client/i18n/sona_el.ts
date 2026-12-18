@@ -2101,6 +2101,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Τα αρχεία .sona ανήκουν σε άλλη εφαρμογή· δεν άλλαξε κάτι</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Αυτός ο διακομιστής δεν υποστηρίζει μηνύματα μεγαλύτερα από %1 byte (το δικό σου: %2 byte). Ενημέρωσε τον διακομιστή ή στείλε το ως αρχείο.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Το μήνυμα είναι πολύ μεγάλο: %1 byte (το πολύ %2). Στείλε το ως αρχείο.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>Επιλογή αρχείων για αποστολή</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 byte</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Μορφοποίηση ως μπλοκ κώδικα (επιλογή ή όλο το κείμενο)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>Διαγραφή</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 γραμμές</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Αναδίπλωση γραμμών</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Αντιγράφηκε</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Αντιγραφή κώδικα</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Σύμπτυξη κώδικα</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Ανάπτυξη κώδικα</translation>
+    </message>
+</context>
 </TS>

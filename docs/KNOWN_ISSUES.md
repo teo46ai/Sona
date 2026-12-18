@@ -25,6 +25,8 @@
 
 ## B. Bilinen sınırlamalar (tasarım gereği, kodda belgelenmiş)
 
+> **Uzun mesaj / kod paylaşımı (2.14.1):** sınır 262 144 UTF-8 bayttır (satır sınırı yok); eski sunucu 4000 bayt, eski istemci kısaltılmış tek giriş görür (`docs/PROTOCOL.md` §4b). Sınırlamalar: (1) sözdizimi renkleri yaklaşıktır (hafif, düzenli ifadesiz tarayıcı; çok satırlı sözcüksel köşe durumları ve hedef dillerin tamamı değil); (2) kod bloğu ``` çitiyle tanınır, çitsiz 4000 karakterden uzun metin düz blok olarak gösterilir (renk yok); (3) gerçek fare tıklamasıyla "Kodu kopyala/genişlet" ve sağdan sola arayüz dillerinde kod bloğu yerleşimi otomatik testte **doğrulanmadı** (mantık birim testli, ekran görüntüsü soldan sağa için alındı); (4) `loadBefore(100)` en kötü durumda geçici ~25 MB metin tutar (geçmiş hız sınırıyla sınırlı); (5) ağ yoğun iken uzun mesaj "sunucu yoğun" hatasıyla reddedilebilir, metin kutuda korunur.
+
 | # | Konu | Açıklama | Kaynak |
 |---|---|---|---|
 | B1 | **Uçtan uca şifreleme yok** | v5 taşıma şifrelemesidir (TLS 1.3 + AES-256-GCM); sunucu her şeyi görür. "Eski sunucu" seçeneği düz metindir. | `docs/SECURITY.md` |

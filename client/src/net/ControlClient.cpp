@@ -68,6 +68,9 @@ void ControlClient::connectToServer(const QString& host, quint16 port, const QSt
     rejected_ = false;
     trustMode_.clear();
     authenticated_ = false;
+    maxChatBytes_ = uint32_t(proto::kMaxChatLength);   // an old server never announces more
+    serverLongChat_ = false;
+    emit chatLimitChanged();
     username_ = username;
     password_ = password;
     buf_.clear();
@@ -230,6 +233,7 @@ void ControlClient::handleFrame(proto::Msg type, const uint8_t* data, size_t len
         }
         authenticated_ = true;
         pingTimer_.start();
+        announceCaps();
         emit authenticated(uid, token, udpPort, serverName_);
         break;
     }
@@ -245,6 +249,7 @@ void ControlClient::handleFrame(proto::Msg type, const uint8_t* data, size_t len
         fileToken_ = QByteArray(reinterpret_cast<const char*>(k.fileToken), int(sizeof(k.fileToken)));
         authenticated_ = true;
         pingTimer_.start();
+        announceCaps();
         emit authenticated(pendingUserId_, 0, pendingUdpPort_, serverName_);
         break;
     }
@@ -261,7 +266,39 @@ void ControlClient::handleFrame(proto::Msg type, const uint8_t* data, size_t len
     case proto::Msg::UserJoined: { auto u = r.user(); if (r.ok()) emit userJoined(u); break; }
     case proto::Msg::UserLeft: { const auto id = r.u32(); if (r.ok()) emit userLeft(id); break; }
     case proto::Msg::UserUpdate: { auto u = r.user(); if (r.ok()) emit userUpdated(u); break; }
+    case proto::Msg::ServerCaps: {
+        const uint32_t maxChat = r.u32();
+        const uint32_t flags = r.u32();
+        if (r.ok() && (flags & proto::kCapLongChat) && maxChat > proto::kMaxChatLength) {
+            serverLongChat_ = true;
+            maxChatBytes_ = std::min<uint32_t>(maxChat, uint32_t(proto::kMaxChatBytes));
+            emit chatLimitChanged();
+        }
+        break;
+    }
     case proto::Msg::ChatMessage: { auto e = r.chat(); if (r.ok()) emit chatMessage(e); break; }
+    case proto::Msg::ChatMessageLong: { auto e = r.chatLong(); if (r.ok()) emit chatMessage(e); break; }
+    case proto::Msg::ChatHistoryLong: {
+        const uint32_t ch = r.u32();
+        const uint64_t before = r.u64();
+        const bool more = r.u8() != 0;
+        const uint16_t n = r.u16();
+        std::vector<proto::ChatEntry> list;
+        list.reserve(n);
+        for (uint16_t i = 0; i < n && r.ok(); ++i) list.push_back(r.chatLong());
+        if (r.ok()) emit chatHistory(ch, before, more, list);
+        break;
+    }
+    case proto::Msg::DmHistoryLong: {
+        const QString peer = QString::fromStdString(r.str());
+        const uint64_t before = r.u64();
+        const bool more = r.u8() != 0;
+        const uint16_t n = r.u16();
+        std::vector<proto::ChatEntry> list;
+        for (uint16_t i = 0; i < n && r.ok(); ++i) list.push_back(r.chatLong());
+        if (r.ok()) emit dmHistory(peer, before, more, list);
+        break;
+    }
     case proto::Msg::ChatHistory: {
         const uint32_t ch = r.u32();
         const uint64_t before = r.u64();
@@ -442,23 +479,27 @@ void ControlClient::handleFrame(proto::Msg type, const uint8_t* data, size_t len
 }
 
 // ------------------------------------------------------------------ helpers
-// Cuts at the byte limit; does not split a UTF-8 sequence.
-static void cutUtf8(std::string& s, size_t max) {
-    if (s.size() <= max) return;
-    size_t n = max;
-    while (n > 0 && (static_cast<unsigned char>(s[n]) & 0xC0) == 0x80) --n;
-    s.resize(n);
+void ControlClient::announceCaps() {
+    proto::Writer w;
+    w.u32(proto::kCapLongChat);
+    send(proto::Msg::ClientCaps, w.buf);   // an old server ignores unknown messages
 }
 
 void ControlClient::joinChannel(quint32 id) { proto::Writer w; w.u32(id); send(proto::Msg::JoinChannel, w.buf); }
 void ControlClient::leaveChannel() { send(proto::Msg::LeaveChannel); }
-void ControlClient::sendChat(quint32 ch, const QString& text) {
+bool ControlClient::sendChat(quint32 ch, const QString& text) {
+    const std::string t = u8(text);
+    if (t.empty() || t.size() > maxChatBytes_) return false;   // never cut or split: the caller reports it
     proto::Writer w;
     w.u32(ch);
-    std::string t = u8(text);
-    cutUtf8(t, proto::kMaxChatLength);
-    w.str(t);
-    send(proto::Msg::ChatSend, w.buf);
+    if (serverLongChat_ && t.size() > proto::kMaxChatLength) {
+        w.lstr(t);
+        send(proto::Msg::ChatSendLong, w.buf);
+    } else {
+        w.str(t);
+        send(proto::Msg::ChatSend, w.buf);
+    }
+    return true;
 }
 void ControlClient::setState(quint8 flags) { proto::Writer w; w.u8(flags); send(proto::Msg::SetState, w.buf); }
 void ControlClient::startStream(int wd, int h, int fps, bool audio) {
@@ -473,13 +514,19 @@ void ControlClient::requestKeyframe(quint32 id) { proto::Writer w; w.u32(id); se
 void ControlClient::requestHistory(quint32 id, quint64 before) {
     proto::Writer w; w.u32(id); w.u64(before); send(proto::Msg::RequestHistory, w.buf);
 }
-void ControlClient::sendDm(const QString& to, const QString& text) {
+bool ControlClient::sendDm(const QString& to, const QString& text) {
+    const std::string t = u8(text);
+    if (t.empty() || t.size() > maxChatBytes_) return false;
     proto::Writer w;
     w.str(u8(to));
-    std::string t = u8(text);
-    cutUtf8(t, proto::kMaxChatLength);
-    w.str(t);
-    send(proto::Msg::DmSend, w.buf);
+    if (serverLongChat_ && t.size() > proto::kMaxChatLength) {
+        w.lstr(t);
+        send(proto::Msg::DmSendLong, w.buf);
+    } else {
+        w.str(t);
+        send(proto::Msg::DmSend, w.buf);
+    }
+    return true;
 }
 void ControlClient::requestDmHistory(const QString& peer, quint64 before) {
     proto::Writer w; w.str(u8(peer)); w.u64(before); send(proto::Msg::RequestDmHistory, w.buf);

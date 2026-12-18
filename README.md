@@ -52,7 +52,7 @@
 |---|---|
 | **Voice** | Opus at 48 kHz, jitter buffer with packet loss concealment, echo cancellation (SpeexDSP), noise suppression (RNNoise, optional at build time), voice activation or push-to-talk, per-user volume, device selection and recovery |
 | **Screen sharing** | Screen or window, 720p, 1080p, 1440p or source resolution (up to 4K) at 30 or 60 FPS, system audio, a short highlight around what you share (Windows), several viewers and streams, adaptive bitrate and frame rate, NACK retransmission and decoder recovery |
-| **Messaging** | Room chat, direct messages, history, file transfer with pause and resume, link previews, notifications |
+| **Messaging** | Room chat, direct messages, history, file transfer with pause and resume, link previews, notifications; long messages (up to 256 KiB of UTF-8 text) and source code sharing as one message, with fenced code blocks, copy, collapse and light syntax colors (needs server and client 2.14.1 or later) |
 | **Self-hosting** | Linux server, admin panel, users, rooms, roles and permissions, flat-file storage (SQLite experimental) |
 | **Activities** | Built-in shared whiteboard, plus an experimental Activity SDK |
 | **Languages** | 30 interface languages, right-to-left layouts, Unicode and IME input, themes |

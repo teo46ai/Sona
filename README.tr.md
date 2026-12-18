@@ -52,7 +52,7 @@
 |---|---|
 | **Ses** | 48 kHz Opus, paket kaybı gizlemeli jitter buffer, yankı engelleme (SpeexDSP), gürültü engelleme (RNNoise, derlemede isteğe bağlı), ses algılama ya da bas-konuş, kişi bazlı ses düzeyi, cihaz seçimi ve kurtarma |
 | **Ekran paylaşımı** | Ekran ya da pencere; 720p, 1080p, 1440p veya kaynak çözünürlüğü (4K'ya kadar), 30 ya da 60 FPS; sistem sesi, paylaşılan alanı kısa süre gösteren çerçeve (Windows), birden çok izleyici ve yayın, uyarlamalı bit hızı ve kare hızı, NACK ile yeniden iletim ve çözücü kurtarma |
-| **Mesajlaşma** | Oda sohbeti, özel mesaj, geçmiş, duraklatılabilir dosya aktarımı, bağlantı önizlemesi, bildirimler |
+| **Mesajlaşma** | Oda sohbeti, özel mesaj, geçmiş, duraklatılabilir dosya aktarımı, bağlantı önizlemesi, bildirimler; uzun mesaj (256 KiB'a kadar UTF-8 metin) ve kaynak kodu tek mesaj olarak paylaşma: ``` kod blokları, kopyalama, daraltma ve hafif sözdizimi renkleri (sunucu ve istemci 2.14.1 veya üzeri gerekir) |
 | **Kendi sunucunuz** | Linux sunucu, yönetim paneli, kullanıcı, oda, rol ve yetki yönetimi, düz dosya depolama (SQLite deneysel) |
 | **Etkinlikler** | Yerleşik ortak beyaz tahta, deneysel Activity SDK |
 | **Diller** | 30 arayüz dili, sağdan sola yerleşim, Unicode ve IME girişi, temalar |

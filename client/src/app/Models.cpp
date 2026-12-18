@@ -149,7 +149,9 @@ QVariant ChatModel::data(const QModelIndex& idx, int role) const {
         const QString ext = m.fileName.section('.', -1).toLower();
         return m.fileId && (ext == "png" || ext == "jpg" || ext == "jpeg" || ext == "gif" || ext == "webp" || ext == "bmp");
     }
-    case HasTextRole: return !m.html.isEmpty();
+    case HasTextRole: return !m.html.isEmpty() || !m.raw.isEmpty();
+    case RawRole: return m.raw;
+    case RichRole: return m.rich;
     case DeletedRole: return m.deleted;
     case ReadersRole: return m.readers;
     default: return {};
@@ -163,7 +165,7 @@ QHash<int, QByteArray> ChatModel::roleNames() const {
             {MentionRole, "mentionsMe"},  {TimestampRole, "timestamp"}, {EmojiOnlyRole, "emojiOnly"},
             {FileIdRole, "fileId"},       {FileNameRole, "fileName"}, {FileSizeRole, "fileSize"},
             {FileAvailableRole, "fileAvailable"}, {IsImageRole, "isImage"}, {HasTextRole, "hasText"},
-            {DeletedRole, "deleted"}, {ReadersRole, "readers"}};
+            {DeletedRole, "deleted"}, {ReadersRole, "readers"}, {RawRole, "raw"}, {RichRole, "rich"}};
 }
 
 void ChatModel::setItems(const QVector<ChatItem>& items) {

@@ -2101,6 +2101,14 @@ Beheerdersaccounts aanmaken en wachtwoorden wijzigen kan alleen via de serverter
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona-bestanden horen bij een andere toepassing; niet gewijzigd</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Deze server ondersteunt geen berichten langer dan %1 bytes (jouw bericht: %2 bytes). Werk de server bij of verstuur het als bestand.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Bericht te groot: %1 bytes (maximaal %2). Verstuur het als bestand.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Beheerdersaccounts aanmaken en wachtwoorden wijzigen kan alleen via de serverter
             <source>Gönderilecek dosyaları seç</source>
             <translation>Te verzenden bestanden kiezen</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 bytes</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Opmaken als codeblok (selectie of volledige tekst)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Je kunt het venster openen via het Sona-pictogram in het systeemvak. Om de nieuw
             <translation>Verwijderen</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 regels</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Regels afbreken</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Gekopieerd</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Code kopiëren</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Code inklappen</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Code uitklappen</translation>
+    </message>
+</context>
 </TS>

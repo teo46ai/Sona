@@ -2106,6 +2106,14 @@ Tworzenie kont administratorów i zmiana haseł są możliwe tylko z terminala s
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Pliki .sona należą do innej aplikacji; nic nie zmieniono</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Ten serwer nie obsługuje wiadomości dłuższych niż %1 bajtów (twoja: %2 bajtów). Zaktualizuj serwer lub wyślij jako plik.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Wiadomość jest za duża: %1 bajtów (maksymalnie %2). Wyślij ją jako plik.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2480,7 +2488,15 @@ Tworzenie kont administratorów i zmiana haseł są możliwe tylko z terminala s
             <source>Gönderilecek dosyaları seç</source>
             <translation>Wybierz pliki do wysłania</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 bajtów</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Sformatuj jako blok kodu (zaznaczenie lub cały tekst)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6786,4 +6802,31 @@ Jej okno możesz otworzyć ikoną Sona w zasobniku systemowym. Aby użyć nowej 
             <translation>Usuń</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>Wiersze: %1</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Zawijaj wiersze</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Skopiowano</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Kopiuj kod</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Zwiń kod</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Rozwiń kod</translation>
+    </message>
+</context>
 </TS>

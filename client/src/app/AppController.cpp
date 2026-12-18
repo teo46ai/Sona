@@ -5,7 +5,6 @@
 
 #include "crypto/Aead.h"
 #include "ActivityManager.h"
-#include "TextChunk.h"
 #include "app/HistoryMerge.h"
 
 #include "audio/AudioEngine.h"
@@ -304,6 +303,18 @@ AppController::AppController(QObject* parent)
     idleUserRefresh_->setInterval(0);
     connect(idleUserRefresh_, &QTimer::timeout, this, [this] { idleUserModel_.setList(idleUsers()); });
     connect(this, &AppController::usersChanged, idleUserRefresh_, qOverload<>(&QTimer::start));
+    // The DM list and the DM header read "online" from users_ but only refresh on dmChanged: a peer who left stayed green
+    // until the conversation was clicked. Emit dmChanged when the set of online DM peers changes (not on every usersChanged).
+    connect(this, &AppController::usersChanged, this, [this] {
+        QSet<QString> online;
+        for (const auto& [id, u] : users_) {
+            const QString k = QString::fromStdString(u.name).toLower();
+            if (dmConvs_.contains(k)) online.insert(k);
+        }
+        if (online == dmOnlinePeers_) return;
+        dmOnlinePeers_ = online;
+        emit dmChanged();
+    });
     connect(control_, &ControlClient::channelMeta, this, [this](const proto::Channel& c) {
         auto it = channels_.find(c.id);
         if (it == channels_.end()) return;
@@ -319,7 +330,14 @@ AppController::AppController(QObject* parent)
         history_.remove(id);
         if (currentChannel_ == id) selectChannel(channelModel_.firstId());
     });
-    connect(control_, &ControlClient::serverError, this, [this](const QString& m) { emit toast(m, true); });
+    connect(control_, &ControlClient::serverError, this, [this](const QString& m) {
+        emit toast(m, true);
+        // A refused chat send (rate limit, size): the composer was already cleared, so give the text back (only the
+        // message sent in the last few seconds, only into an empty box).
+        if (!lastSentText_.isEmpty() && lastSent_.isValid() && lastSent_.elapsed() < 4000) emit restoreDraft(lastSentText_);
+        lastSentText_.clear();
+    });
+    connect(control_, &ControlClient::chatLimitChanged, this, &AppController::chatLimitChanged);
     connect(control_, &ControlClient::dmHistory, this, &AppController::onDmHistory);
     connect(control_, &ControlClient::dmList, this, &AppController::onDmList);
     connect(control_, &ControlClient::dmCleared, this, &AppController::onDmCleared);
@@ -1126,23 +1144,59 @@ void AppController::selectChannel(quint32 channelId) {
     }
 }
 
+int AppController::maxChatBytes() const { return int(control_->maxChatBytes()); }
+
+int AppController::utf8Size(const QString& text) const {
+    // line breaks count as the single LF the server stores
+    qsizetype crlf = 0;
+    for (qsizetype i = 0; i + 1 < text.size(); ++i) if (text.at(i) == '\r' && text.at(i + 1) == '\n') ++crlf;
+    return int(text.toUtf8().size() - crlf);
+}
+
 bool AppController::sendChat(const QString& text) {
-    const QString t = text.trimmed();
-    if (t.isEmpty()) return false;
+    if (text.trimmed().isEmpty()) return false;   // nothing but whitespace: not sent, the box is left as it is
     if (!control_->isConnected()) {
         emit toast(tr("Bağlı değil: mesaj gönderilemedi, yazdığın metin korundu"), true);
         return false;
     }
-    // The protocol limit is in UTF-8 BYTES. QString::left() counts UTF-16 units; with CJK/emoji text
-    // ControlClient truncated a piece over 4000 bytes (data loss + broken UTF-8).
-    const QStringList parts = chunkUtf8(t, int(proto::kMaxChatLength));
-    if (!currentDm_.isEmpty()) {
-        for (const QString& part : parts) control_->sendDm(currentDm_, part);
-        return true;
+    // The text is sent EXACTLY as typed or pasted (no trimming, no splitting): one logical message. CRLF becomes LF
+    // (the server does the same); everything else - indentation, tabs, blank lines, trailing spaces - is kept.
+    QString t = text;
+    t.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
+    t.replace(QLatin1Char('\r'), QLatin1Char('\n'));
+    const int bytes = t.toUtf8().size();
+    const int limit = int(control_->maxChatBytes());
+    if (bytes > limit) {
+        if (limit <= int(proto::kMaxChatLength))
+            emit toast(tr("Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.")
+                           .arg(limit).arg(bytes), true);
+        else
+            emit toast(tr("Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.").arg(bytes).arg(limit), true);
+        return false;   // the text stays in the box
     }
-    if (!currentChannel_) return false;
-    for (const QString& part : parts) control_->sendChat(currentChannel_, part);
-    return true;
+    bool sent = false;
+    if (!currentDm_.isEmpty()) sent = control_->sendDm(currentDm_, t);
+    else if (currentChannel_) sent = control_->sendChat(currentChannel_, t);
+    if (sent) {
+        lastSentText_ = text;
+        lastSent_.start();
+    }
+    return sent;
+}
+
+QVariantList AppController::richSegments(const QString& raw) const {
+    const chatfmt::RichResult r = chatfmt::formatRich(raw, myName_);
+    QVariantList out;
+    out.reserve(r.segments.size());
+    for (const chatfmt::Segment& s : r.segments) {
+        if (!s.code) {
+            out.push_back(QVariantMap{{"code", false}, {"html", s.html}});
+        } else {
+            out.push_back(QVariantMap{{"code", true}, {"lang", s.lang}, {"hl", chatfmt::canonicalLanguage(s.lang)},
+                                      {"text", s.text}, {"preview", s.preview}, {"lines", s.lines}, {"plain", s.plain}});
+        }
+    }
+    return out;
 }
 
 ChatItem AppController::toChatItem(const proto::ChatEntry& e) const {
@@ -1158,9 +1212,10 @@ ChatItem AppController::toChatItem(const proto::ChatEntry& e) const {
     it.deleted = e.deleted != 0;
     if (it.deleted) return it;
 
-    // Short messages of emoji only are shown large
-    {
-        const QString raw = QString::fromStdString(e.text).trimmed();
+    it.raw = QString::fromStdString(e.text);
+    // Short messages of emoji only are shown large (never for a long text: nothing to scan then)
+    if (e.text.size() <= 64) {
+        const QString raw = it.raw.trimmed();
         int emojis = 0;
         bool onlyEmoji = !raw.isEmpty();
         for (char32_t cp : raw.toUcs4()) {
@@ -1174,7 +1229,15 @@ ChatItem AppController::toChatItem(const proto::ChatEntry& e) const {
     }
 
     // Formatting (escaping, links, inline code, @mention): ChatFormat.cpp, tested by test_ui_models
-    const chatfmt::Result f = chatfmt::format(QString::fromStdString(e.text), myName_);
+    if (chatfmt::isRich(it.raw)) {
+        // long text or a code block: shown by segments (MessageBody.qml); html only feeds the link previews
+        const chatfmt::RichResult rr = chatfmt::formatRich(it.raw, myName_);
+        it.rich = true;
+        it.mentionsMe = rr.mentionsMe;
+        it.html = rr.linkHtml.left(20000);
+        return it;
+    }
+    const chatfmt::Result f = chatfmt::format(it.raw, myName_);
     it.mentionsMe = f.mentionsMe;
     it.html = f.html;
     return it;
@@ -2142,14 +2205,17 @@ QVariantList AppController::dmConversations() const {
     for (const auto& c : dmConvs_) list.push_back(&c);
     std::sort(list.begin(), list.end(), [](const DmConv* a, const DmConv* b) { return a->lastTs > b->lastTs; });
     QVariantList out;
+    QSet<QString> shown;   // what the list shows now: the usersChanged check compares against this (not against an old guess)
     for (const DmConv* c : list) {
         bool online = false;
         for (const auto& [id, u] : users_)
             if (QString::fromStdString(u.name).compare(c->name, Qt::CaseInsensitive) == 0) online = true;
+        if (online) shown.insert(c->name.toLower());
         out.push_back(QVariantMap{{"name", c->name}, {"lastTs", double(c->lastTs)}, {"unread", c->unread},
                                   {"avatar", c->avatar}, {"banner", c->banner}, {"online", online},
                                   {"active", currentDm_.compare(c->name, Qt::CaseInsensitive) == 0}});
     }
+    dmOnlinePeers_ = shown;
     return out;
 }
 

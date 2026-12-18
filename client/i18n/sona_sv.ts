@@ -2101,6 +2101,14 @@ Administratörskonton skapas och lösenord byts bara från serverns terminal, in
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona-filer hör till ett annat program; inget ändrades</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Den här servern stöder inte meddelanden längre än %1 byte (ditt: %2 byte). Uppdatera servern eller skicka som fil.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Meddelandet är för stort: %1 byte (högst %2). Skicka det som fil.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Administratörskonton skapas och lösenord byts bara från serverns terminal, in
             <source>Gönderilecek dosyaları seç</source>
             <translation>Välj filer att skicka</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 byte</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Formatera som kodblock (markering eller hela texten)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Du kan öppna fönstret från Sona-ikonen i aktivitetsfältet. Vill du använda 
             <translation>Radera</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 rader</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Radbryt</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Kopierat</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Kopiera kod</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Fäll ihop kod</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Fäll ut kod</translation>
+    </message>
+</context>
 </TS>

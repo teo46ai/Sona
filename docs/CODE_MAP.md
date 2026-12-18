@@ -74,7 +74,9 @@
 | `ActivityFiles.cpp` | 400 | Etkinlik dosya yükleme/indirme (ayrı TCP) |
 | `Models.cpp` | 350 | `ChannelModel`, `ChatModel`, `StreamModel`, `KeyedListModel` (anahtarlı hedefli liste farkı; boştaki kullanıcılar) |
 | `UiMetrics.cpp` | ~600 | Geliştirme ölçümü (`TELSIZ_UI_METRICS`, `TELSIZ_UI_BENCH`): kare/render/meşguliyet, sinyal hızı, nesne sayımı, senaryo adımları |
-| `ChatFormat.cpp` | ~150 | `chatfmt::format`: sohbet metni → RichText HTML (kaçış, bağlantı, @etiket tam ad, satır içi kod, markdown alt kümesi, kod bloğu); `test_ui_models` sınar |
+| `ChatFormat.cpp` | ~250 | `chatfmt::format`: sohbet metni → RichText HTML (kaçış, bağlantı, @etiket tam ad, satır içi kod, markdown alt kümesi, kod bloğu); `chatfmt::formatRich`: uzun metin / ``` blokları → segment listesi (kod birebir, en çok 40 segment, büyük düz metin tek blok); `test_ui_models`, `test_long_message` sınar |
+| `CodeTools.cpp` | ~260 | `CodeHighlighter` (QSyntaxHighlighter; python, c/cpp, rust, js/ts, powershell, bash, json, yaml; yalnız renk, metne dokunmaz; 100 000 karakter üstü ve 2000 karakter üstü satır düz) + `codeTools.attach` (QML) |
+| `MessageBody.qml`, `CodeBlock.qml` | ~60 / ~140 | Uzun/kod içeren mesaj gövdesi: metin + kod blokları; kod bloğu: dil etiketi, "Kodu kopyala" (ham kod, çit yok), daralt/genişlet (önizleme 20 satır), satır kaydırma, yatay kaydırma |
 | `Settings.cpp` | 215 | `defaults()` (anahtar→değer), kayıtlı sunucular (`servers/list`), INI tür düzeltme |
 | `ImageProviders.cpp` | 443 | Vektör ikon yolları, avatar/banner, dosya ikonu, parıltı |
 | `SecureStore.cpp` | 96 | DPAPI / makine anahtarlı gizleme |
@@ -237,6 +239,8 @@ Etkinlik testleri: `tests/test_activity_package.cpp`, `tests/test_activity_host.
 | `tools/video-quality.py` | `bench_video --dump` dökümleri: Y/U/V PSNR, Y SSIM, BT.709 renk çubuğu farkı |
 | `scripts/bench-video.py` | `bench_video` 10 profil (720p30…4K60, statik/kaydırma/hareket, 4 izleyici) + özet tablo |
 | `scripts/bench-recovery.py` | Kurtarma matrisi (`--seeds`, `--video-only`; gösterilmeyen kare ve geç RTX sütunları) |
+| `tests/test_long_message.cpp` | `formatRich` (1000 satır python birebir, 5000 satır log, 2000 satır C++, bozuk/eksik çit, segment sınırı), `CodeHighlighter` (metin değişmez, süre sınırı), `Writer::lstr`/`Reader::lstr` |
+| `tests/server_long_chat.py` | Sunucu: 13 metin türü, tam azami bayt / +1, UTF-8 bayt sayımı, bozuk UTF-8/çerçeve, DM, geçmiş + yeniden başlatma (dosya ve SQLite), silme, bayt hız sınırı, eski istemci kısaltma notu; `server_long_chat_compat.py`: eski sunucu |
 | `tests/test_ui_models.cpp` | `KeyedListModel` sinyal doğruluğu/hedefli güncelleme, `ChatModel` ekleme/okuyan, `ChatFormat` (etiket, bağlantı, kaçış, markdown), kanal okunmamış/etiket sayacı |
 | `tests/ui_regression.py` | Gerçek ikili offscreen: QML uyarısı, iki turlu QObject sızıntısı, gizle/göster, temiz çıkış (CTest) |
 | `scripts/bench-ui.py` | UI benchmark senaryoları (başlangıç, boşta, sohbet 100/1k/10k, ölçek, pencereler, yeniden bağlanma, arka plan) |

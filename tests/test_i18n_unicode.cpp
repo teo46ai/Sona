@@ -12,7 +12,6 @@
 
 #include "app/Fonts.h"
 #include "app/LanguageManager.h"
-#include "app/TextChunk.h"
 #include "app/TextUtil.h"
 #include "net/FilePolicy.h"
 
@@ -92,8 +91,8 @@ int main(int argc, char** argv) {
     QString mixed;
     for (const Sample& s : samples) {
         mixed += s.text + ' ';
-        const QStringList parts = chunkUtf8(s.text + family, 7, 5);
-        CHECK(parts.join(QString()) == s.text + family, "%s: split/join", s.name);
+        // chat text is sent unsplit (it. 24.9): the exact UTF-8 bytes of the sample must round-trip
+        CHECK(QString::fromUtf8((s.text + family).toUtf8()) == s.text + family, "%s: UTF-8 round trip", s.name);
         int glyphs = 0, missing = 0;
         QStringList used;
         shape(s.text, glyphs, missing, used);

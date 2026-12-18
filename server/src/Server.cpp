@@ -26,6 +26,9 @@
 #include <sstream>
 #include <fstream>
 
+// defined with the other chat text helpers below
+static bool trimHistoryBytes(std::deque<proto::ChatEntry>& h);
+
 using asio::ip::tcp;
 using asio::ip::udp;
 
@@ -431,7 +434,10 @@ bool Server::start(std::string& err) {
     }
     uint64_t maxId = 0;
     for (const auto& [id, c] : channels_)
+    {
         history_[id] = storage_.loadRecent(storage_.channelFile(id), size_t(cfg_.historySize), maxId);
+        if (trimHistoryBytes(history_[id])) historyTrimmed_.insert(id);
+    }
     // include the highest DM message id (ids must not collide)
     storage_.scanMaxMessageId(maxId);
     nextMessageId_ = maxId + 1;
@@ -584,6 +590,65 @@ std::vector<uint8_t> Server::serverStatePayload() const {
     return w.buf;
 }
 
+// ---- chat text (it. 24.9)
+// A chat message keeps its exact form: indentation, TAB, blank lines, trailing spaces. Only CRLF/CR become LF and control
+// characters other than TAB/LF are dropped. blank = nothing but whitespace (such a message is not sent).
+static std::string sanitizeChat(const std::string& in, bool& blank) {
+    std::string o;
+    o.reserve(in.size());
+    blank = true;
+    for (size_t i = 0; i < in.size(); ++i) {
+        const unsigned char c = static_cast<unsigned char>(in[i]);
+        if (c == '\r') {
+            if (i + 1 < in.size() && in[i + 1] == '\n') continue;   // CRLF
+            o += '\n';
+            continue;
+        }
+        if (c == '\n' || c == '\t') { o += char(c); continue; }
+        if (c < 0x20 || c == 0x7F) continue;
+        if (c != ' ') blank = false;
+        o += char(c);
+    }
+    return o;
+}
+
+// What a client WITHOUT long-chat support gets for a long message: one entry, cut at a character boundary and clearly marked
+// (never several messages). Short texts are unchanged.
+static std::string legacyChatText(const std::string& t) {
+    if (t.size() <= proto::kMaxChatLength) return t;
+    static const std::string notice = "\n\xE2\x80\xA6 [Mesaj kısaltıldı: tamamı için Sona 2.14.1 veya üstü gerekir]";
+    size_t n = proto::kMaxChatLength - notice.size();
+    while (n > 0 && (static_cast<unsigned char>(t[n]) & 0xC0) == 0x80) --n;
+    return t.substr(0, n) + notice;
+}
+
+// Keeps the NEWEST entries whose text fits the byte budget (at least one); older ones are dropped. true = something was dropped.
+static bool trimToTextBudget(std::vector<proto::ChatEntry>& list, size_t budget) {
+    size_t total = 0, keep = 0;
+    for (size_t i = list.size(); i-- > 0;) {
+        const size_t n = list[i].text.size();
+        if (keep > 0 && total + n > budget) break;
+        total += n;
+        ++keep;
+    }
+    if (keep == list.size()) return false;
+    list.erase(list.begin(), list.end() - std::ptrdiff_t(keep));
+    return true;
+}
+
+// The in-memory history of a room is bounded by BYTES as well (200 messages of 256 KiB would be 50 MiB per room).
+static bool trimHistoryBytes(std::deque<proto::ChatEntry>& h) {
+    size_t total = 0;
+    for (const auto& e : h) total += e.text.size();
+    bool cut = false;
+    while (h.size() > 1 && total > proto::kHistoryTextBudget) {
+        total -= h.front().text.size();
+        h.pop_front();
+        cut = true;
+    }
+    return cut;
+}
+
 proto::ChatEntry Server::decorate(proto::ChatEntry e) const {
     e.fileAvailable = e.fileId && files_.count(e.fileId) ? 1 : 0;
     // Bind the message owner to the persistent account: old versions stored the session id, which could collide
@@ -592,9 +657,40 @@ proto::ChatEntry Server::decorate(proto::ChatEntry e) const {
     return e;
 }
 
-void Server::writeEntries(proto::Writer& w, const std::vector<proto::ChatEntry>& list) const {
+void Server::writeEntries(proto::Writer& w, const std::vector<proto::ChatEntry>& list, bool longFmt) const {
     w.u16(uint16_t(list.size()));
-    for (const auto& e : list) w.chat(decorate(e));
+    for (const auto& e : list) {
+        proto::ChatEntry d = decorate(e);
+        if (longFmt) {
+            w.chatLong(d);
+        } else {
+            d.text = legacyChatText(d.text);
+            w.chat(d);
+        }
+    }
+}
+
+void Server::sendChat(const std::vector<std::shared_ptr<Session>>& targets, const proto::ChatEntry& e) {
+    std::shared_ptr<const std::vector<uint8_t>> legacy, lng;
+    for (const auto& s : targets) {
+        if (e.text.size() > proto::kMaxChatLength && s->longChat) {
+            if (!lng) {
+                proto::Writer w;
+                w.chatLong(e);
+                lng = std::make_shared<const std::vector<uint8_t>>(proto::makeFrame(proto::Msg::ChatMessageLong, w.buf));
+            }
+            s->send(lng);
+        } else {
+            if (!legacy) {
+                proto::ChatEntry l = e;
+                l.text = legacyChatText(e.text);
+                proto::Writer w;
+                w.chat(l);
+                legacy = std::make_shared<const std::vector<uint8_t>>(proto::makeFrame(proto::Msg::ChatMessage, w.buf));
+            }
+            s->send(legacy);
+        }
+    }
 }
 
 // ------------------------------------------------------------- TCP messages
@@ -830,6 +926,12 @@ void Server::handleAuth(const std::shared_ptr<Session>& s, proto::Reader& r) {
     if (!issueMediaKeys(*s)) { users_.erase(s->user.id); s->close("could not generate keys"); return; }
     s->send(proto::Msg::ServerState, serverStatePayload());
     s->send(proto::Msg::ServerInfo, serverInfoPayload());
+    {   // capabilities (old clients ignore this message): the client sends long chat only if it sees kCapLongChat here
+        proto::Writer cw;
+        cw.u32(uint32_t(proto::kMaxChatBytes));
+        cw.u32(proto::kCapLongChat);
+        s->send(proto::Msg::ServerCaps, cw.buf);
+    }
     for (const auto& [id, c] : channels_) {   // room color/icon (old clients ignore this message)
         if (!c.color && c.icon.empty()) continue;
         proto::Writer cw;
@@ -882,19 +984,22 @@ bool Server::postMessage(proto::ChatEntry e, const std::string& dmPeerL) {
         auto& h = history_[e.channelId];
         h.push_back(e);
         while (h.size() > size_t(cfg_.historySize)) h.pop_front();
-        w.chat(decorate(e));
-        broadcast(proto::Msg::ChatMessage, w.buf);
+        if (trimHistoryBytes(h)) historyTrimmed_.insert(e.channelId);
+        std::vector<std::shared_ptr<Session>> targets;   // copy first: send() may close a slow client and change users_
+        targets.reserve(users_.size());
+        for (auto& [id, sess] : users_) targets.push_back(sess);
+        sendChat(targets, decorate(e));
     } else {
         const std::string fromL = lowerAscii(e.userName);
         if (!storage_.append(storage_.dmFile(fromL, dmPeerL), e)) {
             logLine("! could not write DM record (disk/permission problem)");
             return false;   // iletilmez
         }
-        w.chat(decorate(e));
-        auto f = std::make_shared<const std::vector<uint8_t>>(proto::makeFrame(proto::Msg::ChatMessage, w.buf));
-        if (Session* a = findUserByName(fromL)) a->send(f);
+        std::vector<std::shared_ptr<Session>> targets;
+        if (Session* a = findUserByName(fromL)) targets.push_back(a->shared_from_this());
         if (dmPeerL != fromL)
-            if (Session* b = findUserByName(dmPeerL)) b->send(f);
+            if (Session* b = findUserByName(dmPeerL)) targets.push_back(b->shared_from_this());
+        sendChat(targets, decorate(e));
     }
     return saved;
 }
@@ -1001,6 +1106,68 @@ bool validChannelIcon(const std::string& ic) {
     return false;
 }
 
+// ChatSend/DmSend (u16 text, up to 4000 bytes) and ChatSendLong/DmSendLong (u32 text, up to 256 KiB): one message either way.
+void Server::handleChatText(Session& s, proto::Msg type, proto::Reader& r) {
+    const bool isChannel = type == proto::Msg::ChatSend || type == proto::Msg::ChatSendLong;
+    const bool isLong = type == proto::Msg::ChatSendLong || type == proto::Msg::DmSendLong;
+    uint32_t ch = 0;
+    std::string toName;
+    if (isChannel) ch = r.u32();
+    else toName = r.str();
+    // the text before CRLF -> LF can be a little longer than the limit (the limit is checked after normalizing)
+    std::string raw = isLong ? r.lstr(proto::kMaxChatBytes * 2) : r.str();
+    if (!r.ok()) {
+        if (isLong) sendError(s, "Mesaj biçimi geçersiz ya da çok büyük");
+        return;
+    }
+    bool blank = true;
+    std::string text = sanitizeChat(raw, blank);
+    if (text.empty() || blank) return;
+    const size_t limit = isLong ? proto::kMaxChatBytes : proto::kMaxChatLength;
+    if (text.size() > limit) {
+        sendError(s, "Mesaj çok uzun (en fazla " + std::to_string(limit) + " bayt)");
+        return;
+    }
+    if (!validUtf8(text)) { sendError(s, "Mesaj geçerli UTF-8 değil"); return; }
+
+    const auto now = Clock::now();
+    s.chatTokens = std::min(8.0, s.chatTokens + std::chrono::duration<double>(now - s.chatRefill).count() * 1.5);
+    s.chatRefill = now;
+    if (s.chatTokens < 1.0) { sendError(s, "Çok hızlı mesaj gönderiyorsun, biraz yavaşla."); return; }
+    s.chatTokens -= 1.0;
+    // byte budget: 1 MiB burst, 128 KiB/s per session (about 4 maximum-size messages, then one per 2 s)
+    s.chatByteTokens = std::min(1024.0 * 1024.0, s.chatByteTokens + std::chrono::duration<double>(now - s.chatByteRefill).count() * 128.0 * 1024.0);
+    s.chatByteRefill = now;
+    const double cost = double(text.size());
+    if (s.chatByteTokens < cost) { sendError(s, "Çok fazla veri gönderiyorsun, biraz bekle."); return; }
+    if (text.size() > proto::kMaxChatLength) {   // long messages also draw on a server-wide budget (many senders at once)
+        chatGlobalBytes_ = std::min(4.0 * 1024 * 1024, chatGlobalBytes_ + std::chrono::duration<double>(now - chatGlobalRefill_).count() * 1024.0 * 1024.0);
+        chatGlobalRefill_ = now;
+        if (chatGlobalBytes_ < cost) { sendError(s, "Sunucu şu an yoğun, uzun mesajı biraz sonra tekrar gönder."); return; }
+        chatGlobalBytes_ -= cost;
+    }
+    s.chatByteTokens -= cost;
+
+    proto::ChatEntry e;
+    e.userId = s.user.id;
+    e.userName = s.user.name;
+    e.text = std::move(text);
+    if (isChannel) {
+        if (!channels_.count(ch)) return;
+        e.channelId = ch;
+        if (!postMessage(std::move(e), "")) sendError(s, "Mesaj kaydedilemedi (sunucuda disk sorunu)");
+    } else {
+        const std::string peerL = lowerAscii(sanitize(toName, false));
+        auto pit = profiles_.find(peerL);
+        if (pit == profiles_.end() || peerL == s.lname || peerL.empty() || peerL[0] == '#') {
+            sendError(s, "Kullanıcı bulunamadı");
+            return;
+        }
+        e.toName = pit->second.first;
+        if (!postMessage(std::move(e), peerL)) sendError(s, "Mesaj kaydedilemedi (sunucuda disk sorunu)");
+    }
+}
+
 void Server::handleReady(const std::shared_ptr<Session>& sp, proto::Msg type, proto::Reader& r) {
     Session& s = *sp;
     // Limit control-plane floods (SetState/Stream*/Subscribe/room operations...) per session.
@@ -1027,43 +1194,17 @@ void Server::handleReady(const std::shared_ptr<Session>& sp, proto::Msg type, pr
         broadcastUser(proto::Msg::UserUpdate, s);
         break;
 
-    case proto::Msg::ChatSend:
-    case proto::Msg::DmSend: {
-        uint32_t ch = 0;
-        std::string toName;
-        if (type == proto::Msg::ChatSend) ch = r.u32();
-        else toName = r.str();
-        std::string text = r.str();
-        if (!r.ok()) break;
-        text = sanitize(text, true);
-        if (text.empty() || text.size() > proto::kMaxChatLength || !validUtf8(text)) break;
-
-        const auto now = Clock::now();
-        s.chatTokens = std::min(8.0, s.chatTokens + std::chrono::duration<double>(now - s.chatRefill).count() * 1.5);
-        s.chatRefill = now;
-        if (s.chatTokens < 1.0) { sendError(s, "Çok hızlı mesaj gönderiyorsun, biraz yavaşla."); break; }
-        s.chatTokens -= 1.0;
-
-        proto::ChatEntry e;
-        e.userId = s.user.id;
-        e.userName = s.user.name;
-        e.text = std::move(text);
-        if (type == proto::Msg::ChatSend) {
-            if (!channels_.count(ch)) break;
-            e.channelId = ch;
-            if (!postMessage(std::move(e), "")) sendError(s, "Mesaj kaydedilemedi (sunucuda disk sorunu)");
-        } else {
-            const std::string peerL = lowerAscii(sanitize(toName, false));
-            auto pit = profiles_.find(peerL);
-            if (pit == profiles_.end() || peerL == s.lname || peerL.empty() || peerL[0] == '#') {
-                sendError(s, "Kullanıcı bulunamadı");
-                break;
-            }
-            e.toName = pit->second.first;
-            if (!postMessage(std::move(e), peerL)) sendError(s, "Mesaj kaydedilemedi (sunucuda disk sorunu)");
-        }
+    case proto::Msg::ClientCaps: {
+        const uint32_t flags = r.u32();
+        if (r.ok()) s.longChat = (flags & proto::kCapLongChat) != 0;
         break;
     }
+    case proto::Msg::ChatSend:
+    case proto::Msg::DmSend:
+    case proto::Msg::ChatSendLong:
+    case proto::Msg::DmSendLong:
+        handleChatText(s, type, r);
+        break;
     case proto::Msg::RequestHistory: {
         const uint32_t ch = r.u32();
         const uint64_t before = r.u64();
@@ -1073,17 +1214,18 @@ void Server::handleReady(const std::shared_ptr<Session>& sp, proto::Msg type, pr
         if (before == 0) {
             const auto& h = history_[ch];
             list.assign(h.begin(), h.end());
-            hasMore = h.size() >= size_t(cfg_.historySize) && cfg_.historySize > 0;
+            hasMore = (h.size() >= size_t(cfg_.historySize) && cfg_.historySize > 0) || historyTrimmed_.count(ch) > 0;
         } else {
             if (!historyAllowed(s)) break;
             list = storage_.loadBefore(storage_.channelFile(ch), before, proto::kHistoryPage, hasMore);
         }
+        if (trimToTextBudget(list, proto::kHistoryTextBudget)) hasMore = true;   // byte budget, not only a message count
         proto::Writer w;
         w.u32(ch);
         w.u64(before);
         w.u8(hasMore ? 1 : 0);
-        writeEntries(w, list);
-        s.send(proto::Msg::ChatHistory, w.buf);
+        writeEntries(w, list, s.longChat);
+        s.send(s.longChat ? proto::Msg::ChatHistoryLong : proto::Msg::ChatHistory, w.buf);
         if (before == 0) sendReadState(s, ch, {});
         break;
     }
@@ -1133,12 +1275,13 @@ void Server::handleReady(const std::shared_ptr<Session>& sp, proto::Msg type, pr
             list.erase(std::remove_if(list.begin(), list.end(), [&](const proto::ChatEntry& e) { return e.messageId <= cut; }), list.end());
             if (list.size() != n0) hasMore = false;
         }
+        if (trimToTextBudget(list, proto::kHistoryTextBudget)) hasMore = true;
         proto::Writer w;
         w.str(pit->second.first);
         w.u64(before);
         w.u8(hasMore ? 1 : 0);
-        writeEntries(w, list);
-        s.send(proto::Msg::DmHistory, w.buf);
+        writeEntries(w, list, s.longChat);
+        s.send(s.longChat ? proto::Msg::DmHistoryLong : proto::Msg::DmHistory, w.buf);
         if (before == 0) sendReadState(s, 0, peerL);
         break;
     }

@@ -2101,6 +2101,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>.sona ফাইল অন্য অ্যাপের সঙ্গে যুক্ত; কিছু বদলানো হয়নি</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>এই সার্ভার %1 বাইটের বেশি দীর্ঘ বার্তা সমর্থন করে না (আপনার: %2 বাইট)। সার্ভার আপডেট করুন বা ফাইল হিসেবে পাঠান।</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>বার্তা খুব বড়: %1 বাইট (সর্বোচ্চ %2)। ফাইল হিসেবে পাঠান।</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>পাঠানোর ফাইল বেছে নিন</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 বাইট</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>কোড ব্লক হিসেবে ফরম্যাট করুন (নির্বাচিত অংশ বা পুরো লেখা)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>মুছুন</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 লাইন</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>লাইন মোড়ানো</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>কপি হয়েছে</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>কোড কপি করুন</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>কোড সংকুচিত করুন</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>কোড প্রসারিত করুন</translation>
+    </message>
+</context>
 </TS>

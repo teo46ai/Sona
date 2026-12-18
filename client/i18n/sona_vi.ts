@@ -2096,6 +2096,14 @@ Tạo tài khoản quản trị và đổi mật khẩu chỉ thực hiện đư
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Tệp .sona thuộc về ứng dụng khác; không thay đổi</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Máy chủ này không hỗ trợ tin nhắn dài hơn %1 byte (tin của bạn: %2 byte). Hãy cập nhật máy chủ hoặc gửi dưới dạng tệp.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Tin nhắn quá lớn: %1 byte (tối đa %2). Hãy gửi dưới dạng tệp.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2468,7 +2476,15 @@ Tạo tài khoản quản trị và đổi mật khẩu chỉ thực hiện đư
             <source>Gönderilecek dosyaları seç</source>
             <translation>Chọn tệp cần gửi</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 byte</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Định dạng thành khối mã (phần chọn hoặc toàn bộ văn bản)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6766,4 +6782,31 @@ Bạn có thể mở cửa sổ từ biểu tượng Sona ở khay hệ thống.
             <translation>Xóa</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 dòng</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Ngắt dòng</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Đã sao chép</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Sao chép mã</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Thu gọn mã</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Mở rộng mã</translation>
+    </message>
+</context>
 </TS>

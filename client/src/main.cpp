@@ -31,6 +31,7 @@
 #include "app/UiMetrics.h"
 #include "perf/PerfMonitor.h"
 #include "audio/AudioEngine.h"
+#include "app/CodeTools.h"
 #include "platform/AppIdentity.h"
 #include "platform/Platform.h"
 #include "platform/WindowFrame.h"
@@ -192,6 +193,8 @@ int main(int argc, char* argv[]) {
     engine.rootContext()->setContextProperty("appSettings", controller.settingsObject());
     // link previews: no work when idle; requests are made when the chat view reports visible lines (settings: ui/linkPreviews, ui/linkPreviewsGeneric)
     engine.rootContext()->setContextProperty("linkPreviews", &linkPreviews);
+    CodeTools codeTools;   // syntax colors of code blocks (read-only highlighting)
+    engine.rootContext()->setContextProperty("codeTools", &codeTools);
     engine.rootContext()->setContextProperty("admin", &adminController);
     engine.rootContext()->setContextProperty("updates", &updates);
     engine.rootContext()->setContextProperty("tray", &tray);

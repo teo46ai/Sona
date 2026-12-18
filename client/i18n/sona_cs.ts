@@ -2106,6 +2106,14 @@ Zakládání účtů správců a změna hesel je možná jen z terminálu server
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Soubory .sona patří jiné aplikaci; nic se nezměnilo</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Tento server nepodporuje zprávy delší než %1 bajtů (vaše: %2 bajtů). Aktualizujte server nebo odešlete soubor.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Zpráva je příliš velká: %1 bajtů (maximum %2). Odešlete ji jako soubor.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2480,7 +2488,15 @@ Zakládání účtů správců a změna hesel je možná jen z terminálu server
             <source>Gönderilecek dosyaları seç</source>
             <translation>Vyberte soubory k odeslání</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 bajtů</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Formátovat jako blok kódu (výběr nebo celý text)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6786,4 +6802,31 @@ Její okno otevřete ikonou Sona v oznamovací oblasti. Chcete-li používat nov
             <translation>Smazat</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>Řádků: %1</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Zalamovat řádky</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Zkopírováno</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Kopírovat kód</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Sbalit kód</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Rozbalit kód</translation>
+    </message>
+</context>
 </TS>

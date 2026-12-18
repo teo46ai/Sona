@@ -2101,6 +2101,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>‎.sona فائلیں کسی اور ایپ سے منسلک ہیں؛ کچھ نہیں بدلا</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>یہ سرور %1 بائٹس سے لمبے پیغامات کی حمایت نہیں کرتا (آپ کا: %2 بائٹس)۔ سرور اپ ڈیٹ کریں یا فائل کے طور پر بھیجیں۔</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>پیغام بہت بڑا ہے: %1 بائٹس (زیادہ سے زیادہ %2)۔ اسے فائل کے طور پر بھیجیں۔</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2474,7 +2482,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>بھیجنے کے لیے فائلیں منتخب کریں</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 بائٹس</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>کوڈ بلاک کے طور پر فارمیٹ کریں (منتخب یا پورا متن)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6776,4 +6792,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>حذف کریں</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>%1 لائنیں</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>لائنیں لپیٹیں</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>کاپی ہو گیا</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>کوڈ کاپی کریں</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>کوڈ سمیٹیں</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>کوڈ پھیلائیں</translation>
+    </message>
+</context>
 </TS>

@@ -8,7 +8,7 @@ Görünen karakter sayısı bunların ikisi de değildir: kesme işlemleri graph
 
 | Konu | Davranış |
 |---|---|
-| Uzun sohbet metni | `chunkUtf8` kod noktası sınırında böler (önceden vardı); `ControlClient` yedek kesmesi artık UTF-8 dizisini bölmez |
+| Uzun sohbet metni | 2.14.1'den beri bölünmez: tek mesaj, ≤ 262 144 UTF-8 bayt; bayt sınırı kod noktasında kesilmez (sunucu yalnız eski istemciler için kısaltır) |
 | Bildirim/DM özeti, arama alıntısı, avatar harfi | grapheme sınırında (emoji dizisi, bayrak, birleşik işaret bölünmez) |
 | Arama (sohbet, hızlı geçiş, bahsetme, ayarlar, dil seçici) | NFD + casefold + İ/ı→i + ß→ss. Yalnız arama; adlar ve anahtarlar değiştirilmez |
 | Kaydedilen dosya adı | yön denetim karakterleri (U+202E vb.) temizlenir; ZWJ korunur |

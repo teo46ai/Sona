@@ -2106,6 +2106,14 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
         <source>.sona dosyaları başka bir uygulamaya bağlı; değiştirilmedi</source>
         <translation>Файли .sona пов’язані з іншою програмою; нічого не змінено</translation>
     </message>
+    <message>
+        <source>Bu sunucu %1 bayttan uzun mesajları desteklemiyor (mesajın: %2 bayt). Sunucuyu güncelle ya da dosya olarak gönder.</source>
+        <translation>Цей сервер не підтримує повідомлення довші за %1 байт (ваше: %2 байт). Оновіть сервер або надішліть файлом.</translation>
+    </message>
+    <message>
+        <source>Mesaj çok büyük: %1 bayt (en fazla %2). Dosya olarak gönder.</source>
+        <translation>Повідомлення завелике: %1 байт (максимум %2). Надішліть файлом.</translation>
+    </message>
 </context>
     <context>
         <name>AppIdentity</name>
@@ -2480,7 +2488,15 @@ Yönetici hesabı açma ve parola değiştirme yalnız sunucu terminalinden yap�
             <source>Gönderilecek dosyaları seç</source>
             <translation>Виберіть файли для надсилання</translation>
         </message>
-    </context>
+        <message>
+        <source>%1 / %2 bayt</source>
+        <translation>%1 / %2 байт</translation>
+    </message>
+    <message>
+        <source>Kod bloğu olarak biçimlendir (seçili metin ya da tümü)</source>
+        <translation>Оформити як блок коду (виділення або весь текст)</translation>
+    </message>
+</context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -6786,4 +6802,31 @@ Penceresini sistem tepsisindeki Sona simgesinden açabilirsiniz. Yeni sürümü 
             <translation>Видалити</translation>
         </message>
     </context>
+<context>
+    <name>CodeBlock</name>
+    <message>
+        <source>%1 satır</source>
+        <translation>Рядків: %1</translation>
+    </message>
+    <message>
+        <source>Satırları kaydır</source>
+        <translation>Переносити рядки</translation>
+    </message>
+    <message>
+        <source>Kopyalandı</source>
+        <translation>Скопійовано</translation>
+    </message>
+    <message>
+        <source>Kodu kopyala</source>
+        <translation>Копіювати код</translation>
+    </message>
+    <message>
+        <source>Kodu daralt</source>
+        <translation>Згорнути код</translation>
+    </message>
+    <message>
+        <source>Kodu genişlet</source>
+        <translation>Розгорнути код</translation>
+    </message>
+</context>
 </TS>

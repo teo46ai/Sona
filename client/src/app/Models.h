@@ -55,7 +55,9 @@ struct ChatItem {
     quint64 messageId = 0;
     quint32 userId = 0;
     QString userName;
-    QString html;     // escaped + links
+    QString html;     // escaped + links (rich message: only the html of the ordinary text, for link previews)
+    QString raw;      // the message text exactly as sent (Copy message, code blocks); never changed by formatting
+    bool rich = false; // long message or ```code``` block: shown by segments (chatfmt::formatRich), not by html
     qint64 timestampMs = 0;
     bool mentionsMe = false;
     bool emojiOnly = false;   // emoji only -> show large
@@ -75,7 +77,7 @@ public:
         MessageIdRole = Qt::UserRole + 1, UserIdRole, UserNameRole, HtmlRole, TimeRole, DateRole,
         CompactRole, ShowDateRole, SelfRole, MentionRole, TimestampRole,
         EmojiOnlyRole, FileIdRole, FileNameRole, FileSizeRole, FileAvailableRole, IsImageRole, HasTextRole,
-        DeletedRole, ReadersRole
+        DeletedRole, ReadersRole, RawRole, RichRole
     };
     using QAbstractListModel::QAbstractListModel;
 

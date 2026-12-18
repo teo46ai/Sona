@@ -21,6 +21,38 @@ değiştirilmez. Bağlantı dosyasını yeniden üretmek: `sudo sona-admin expor
 - Ayrıntı: [`docs/en/server-setup.md`](docs/en/server-setup.md), [`docs/en/connection-files.md`](docs/en/connection-files.md).
 - Gerçek VPS'te **doğrulanmadı** (WSL'de denendi).
 
+## Sunucu 2.14.1'e elle güncelleme (uzun mesaj / kod paylaşımı)
+
+**Masaüstü güncelleyicisi (SonaUpdater) kendi kurduğun sunucuyu güncellemez**; yalnız Windows istemcisini günceller. Uzun
+mesajlar için sunucu da 2.14.1 olmalı: eski sunucuda istemci 4000 bayttan uzun metni göndermez ("bu sunucu desteklemiyor"
+der), eski istemci yeni sunucuda uzun mesajı tek bir kısaltılmış giriş olarak görür. Protokol v5 aynı; hesaplar, mesajlar,
+dosyalar ve ayarlar değişmez (depolama biçimi aynı, geçiş yok).
+
+Paket: `sona-server-src-2.14.1.tar.gz` (kök: `common/ server/ third_party/`). Sunucu her zaman sunucuda kaynaktan derlenir.
+```powershell
+scp sona-server-src-2.14.1.tar.gz root@<sunucu>:/root/
+```
+Sunucuda (önce yedek; hizmet yalnız `cp/tar` süresince durur):
+```bash
+sudo -i
+TS=$(date +%Y%m%d-%H%M); B=/root/sona-yedek-$TS; mkdir -p $B
+systemctl stop telsiz
+cp -a /usr/local/bin/telsiz-server /usr/local/bin/sona-admin /usr/local/bin/telsiz-cert $B/
+cp -a /etc/systemd/system/telsiz.service $B/; cp -a /etc/systemd/system/telsiz.service.d $B/ 2>/dev/null || true
+tar -czf $B/etc-telsiz.tar.gz -C / etc/telsiz                  # server.conf, sunucu şifresi, TLS anahtar/sertifika
+tar -czf $B/var-lib-telsiz.tar.gz -C / var/lib/telsiz          # hesaplar, yöneticiler, mesajlar (dosya/SQLite), odalar, dosyalar
+tar -czf $B/letsencrypt.tar.gz -C / etc/letsencrypt 2>/dev/null || true
+systemctl start telsiz
+
+rm -rf /root/sona-src && mkdir -p /root/sona-src && tar -xzf /root/sona-server-src-2.14.1.tar.gz -C /root/sona-src
+ls /root/sona-src                     # beklenen: common  server  third_party
+cd /root/sona-src && bash server/install.sh
+```
+`install.sh` korur: `server.conf`, sunucu şifresi, TLS anahtar/sertifikası, `/var/lib/telsiz` verisi (hesaplar, yönetici
+hesapları, mesaj geçmişi, dosya/SQLite arka ucu) ve hizmet yapılandırması. Doğrulama: `systemctl status telsiz --no-pager -n 5`
+ve istemcide uzun bir mesaj gönder. Geri dönüş: yukarıdaki `$B` içindeki ikilileri `/usr/local/bin/` altına geri kopyala,
+`systemctl start telsiz` (veri biçimi değişmedi, veri geri yüklemesi gerekmez).
+
 Aşağıdaki güncelleme bölümleri eski sürümlerin kayıtlarıdır.
 
 ---
