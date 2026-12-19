@@ -221,6 +221,48 @@ int main() {
         CHECK(o.targetKbps > 14000);
     }
 
+    // 10) random loss that does not depend on the rate: 10% is cut even though 90% arrives, never below the soft floor,
+    //     3% is left alone, a clean link recovers, Fixed mode keeps the target
+    {
+        const auto lossy = [](int sent, int permille) {
+            Sample s;
+            s.viewer = 1;
+            s.ageMs = 500;
+            s.lossPermille = s.rawPermille = permille;
+            s.rxKbps = sent * (1000 - permille) / 1000;
+            s.queueDelayMs = 5;
+            return s;
+        };
+        Controller c;
+        c.reset(40000);
+        int64_t t = 0;
+        int target = 40000;
+        for (int i = 0; i < 30; ++i, t += 1000) {
+            const int sent = target * 97 / 100;
+            target = c.step(makeInput(t, 40000, sent, {lossy(sent, 30)})).targetKbps;
+        }
+        CHECK(target == 40000);
+        Output o;
+        for (int i = 0; i < 90; ++i, t += 1000) {
+            const int sent = target * 97 / 100;
+            o = c.step(makeInput(t, 40000, sent, {lossy(sent, 100)}));
+            target = o.targetKbps;
+        }
+        CHECK(target == 10000);
+        CHECK(o.reason == Reason::NetworkLoss);
+        for (int i = 0; i < 40; ++i, t += 1000) {
+            const int sent = target * 97 / 100;
+            target = c.step(makeInput(t, 40000, sent, {lossy(sent, 0)})).targetKbps;
+        }
+        CHECK(target == 40000);
+        c.setMode(Mode::Fixed);
+        for (int i = 0; i < 30; ++i, t += 1000) {
+            o = c.step(makeInput(t, 40000, 38800, {lossy(38800, 100)}));
+            CHECK(o.targetKbps == 40000);
+        }
+        CHECK(o.insufficient);
+    }
+
     if (g_fail) {
         std::printf("%d CHECKS FAILED\n", g_fail);
         return 1;

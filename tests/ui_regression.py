@@ -35,6 +35,7 @@ SCENARIO = ("waitsession:20000;wait:1500;"
             "lang:ar;lang:ja;lang:de;lang:tr;snapshot:lang1;lang:he;lang:zh_CN;lang:hi;lang:tr;snapshot:lang2;"
             "reconnect:3;wait:1500;snapshot:reconnect1;reconnect:3;wait:1500;snapshot:reconnect2;"
             "watch:4:1000;wait:800;snapshot:watch1;watch:4:1000;wait:800;snapshot:watch2;"
+            "stagecheck:1000;wait:500;"
             "hide;idle:1500:hidden;show;wait:500;quit")
 
 
@@ -97,6 +98,7 @@ def main():
         if d > a.leak_tolerance: fails.append(f"{k}: QObject growth in the second round {d} > {a.leak_tolerance}")
     ime = [r for r in rec if r.get("type") == "ime"]
     if not ime or not all(ime[0].get(k) for k in ("held", "committed", "sent")): fails.append(f"IME senaryosu: {ime}")
+    if not any(r.get("type") == "stagecheck" for r in rec): fails.append("stagecheck did not run")
     errs = [r["msg"] for r in rec if r.get("type") == "error"]
     if errs: fails.append("scenario error:" + "; ".join(errs))
     shutil.rmtree(work, ignore_errors=True)

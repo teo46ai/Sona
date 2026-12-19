@@ -83,6 +83,8 @@ public:
         }
     }
     bool newerThanAll(uint64_t ctr) const { return !any_ || ctr > highest_; }
+    // Counters start at 0 and grow by one per packet, so this is the number of packets the sender has sealed.
+    uint64_t sealedByPeer() const { return any_ ? highest_ + 1 : 0; }
 
 private:
     std::bitset<kReplayBits> seen_;
@@ -168,7 +170,19 @@ public:
         if (!aead_->open(nonce, wire, kHeaderSize, wire + kHeaderSize, len - kHeaderSize, out)) return -1;
         if (newest) *newest = window_.newerThanAll(h.counter);
         window_.commit(h.counter);
+        ++accepted_;
         return static_cast<int>(len - kOverhead);
+    }
+
+    // Upload loss since the previous call: packets the peer sealed (counter advance) and packets that arrived.
+    // A packet arriving after the call that skipped it makes "received" exceed "expected" in the next window.
+    void takeLossWindow(uint64_t& expected, uint64_t& received)
+    {
+        const uint64_t sealed = window_.sealedByPeer();
+        expected = sealed - takenSealed_;
+        received = accepted_ - takenAccepted_;
+        takenSealed_ = sealed;
+        takenAccepted_ = accepted_;
     }
 
     uint8_t epoch() const { return epoch_; }
@@ -178,6 +192,7 @@ private:
     Opener() = default;
     std::unique_ptr<crypto::Aead> aead_;
     ReplayWindow window_;
+    uint64_t accepted_ = 0, takenSealed_ = 0, takenAccepted_ = 0;
     uint8_t iv_[crypto::kIvSize] = {};
     uint32_t connId_ = 0;
     uint8_t epoch_ = 0;

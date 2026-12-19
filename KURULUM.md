@@ -21,6 +21,32 @@ değiştirilmez. Bağlantı dosyasını yeniden üretmek: `sudo sona-admin expor
 - Ayrıntı: [`docs/en/server-setup.md`](docs/en/server-setup.md), [`docs/en/connection-files.md`](docs/en/connection-files.md).
 - Gerçek VPS'te **doğrulanmadı** (WSL'de denendi).
 
+## Ekran paylaşımında paket kaybı: sunucuda bakılacaklar
+
+Kayıp **yaşanırken** sunucuda çalıştır (hepsi salt okunur):
+
+```bash
+journalctl -u telsiz --since "-30 min" | grep -E "status:|uplink loss"
+grep -A1 '^Udp:' /proc/net/snmp          # RcvbufErrors / SndbufErrors artıyor mu
+sysctl net.core.rmem_max net.core.wmem_max   # 8388608 olmalı
+vmstat 5 6                               # "st" (steal) sütunu
+mtr -rwzbc 100 <yayıncının-ya-da-izleyicinin-IP'si>
+```
+
+| Gözlem | Anlamı |
+|---|---|
+| `uplink loss: <ad> … [streaming]` yüksek, `RcvbufErrors` sabit | Yayıncıdan sunucuya giden yolda kayıp (internet yolu) |
+| `uplink loss` yüksek **ve** `RcvbufErrors` artıyor, ya da `st` yüksek | Sunucu yetişemiyor (VPS yükü, komşu makineler, tampon ayarı) |
+| `status:` satırında `dropped` artıyor | Sunucu gönderim tamponu dolu |
+| `rate-limited` artıyor | Sunucunun oturum hız sınırı devrede |
+| `uplink loss` yok, izleyicide kayıp var | Sunucudan izleyiciye giden yolda kayıp |
+
+`uplink loss` satırı bu sürümün sunucusuyla gelir; `status:` ile birlikte 5 dakikada bir yazılır (`server.conf`:
+`stats_interval=30` ile sıklaştır, sonra geri al). Loglarda kullanıcı adı ve IP bulunabilir; paylaşmadan önce sil.
+
+Bu satır için sunucu güncellenmeli: aşağıdaki adımlar aynen geçerli, paket adı `sona-server-src-2.14.2.tar.gz`
+(2.14.1 sunucusu zaten uzun mesajı destekler; 2.14.2 yalnız bu kayıt satırını ekler).
+
 ## Sunucu 2.14.1'e elle güncelleme (uzun mesaj / kod paylaşımı)
 
 **Masaüstü güncelleyicisi (SonaUpdater) kendi kurduğun sunucuyu güncellemez**; yalnız Windows istemcisini günceller. Uzun

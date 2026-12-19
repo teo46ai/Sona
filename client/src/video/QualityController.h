@@ -54,6 +54,7 @@ public:
     static constexpr int64_t kMaxAgeMs = 3000;       // older samples are ignored
     static constexpr int kWindow = 5;                // persistence window (ticks)
     static constexpr int kNeedBad = 3;               // minimum bad ticks in the window
+    static constexpr int kHeavyLossPermille = 50;    // loss above this, sustained, cuts without other evidence
     static constexpr int kCleanToRecover = 3;
     static constexpr int kSoftFloorPct = 25;
     static constexpr int kHardFloorAfterTicks = 10;  // allow the hard floor if evidence lasts at the soft floor
@@ -61,6 +62,7 @@ public:
     void reset(int userKbps) {
         target_ = userKbps;
         window_ = 0;
+        heavyWindow_ = 0;
         windowN_ = 0;
         clean_ = 0;
         lastGood_ = 0;
@@ -85,7 +87,7 @@ public:
         o.validViewers = int(v.size());
 
         // bad/severe/evidence per viewer
-        int bad = 0, severe = 0, evidence = 0, delayBad = 0;
+        int bad = 0, severe = 0, evidence = 0, delayBad = 0, heavy = 0;
         const bool sentKnown = in.sentKbps > 0;
         // static content: the encoder produces far below the target -> little data is NOT capacity evidence
         const bool sparse = sentKnown && in.sentKbps < target_ * 40 / 100;
@@ -97,6 +99,7 @@ public:
             if (lossBad || dBad) ++bad;
             if (lossSev || dSev) ++severe;
             if (dBad) ++delayBad;
+            if (s->lossPermille > kHeavyLossPermille && !sparse) ++heavy;
             // capacity evidence: the viewer receives clearly less than sent OR (loss+delay together, not sparse)
             if ((lossBad || dBad) && (rxShort || (lossBad && dBad && !sparse))) ++evidence;
         }
@@ -112,6 +115,11 @@ public:
         const bool persistent = badTicks >= kNeedBad;
         // severe collapse: two CONSECUTIVE bad samples with evidence suffice (a stray fake spike does not cut)
         const bool sevPersist = severe > 0 && evidence > 0 && (window_ & 3u) == 3u;
+        // Sustained heavy loss is reason enough on its own: a link losing 10% still delivers 90% of what is sent, so the
+        // reception-rate evidence above never appears. Such a cut stops at the soft floor (random loss does not shrink with rate).
+        heavyWindow_ = ((heavyWindow_ << 1) | (heavy > 0 ? 1u : 0u)) & ((1u << kWindow) - 1);
+        const bool capacityCut = anyBad && evidence > 0 && (persistent || sevPersist);
+        const bool lossCut = heavy > 0 && popcount(heavyWindow_) >= kNeedBad;
 
         const int userK = std::max(in.userKbps, kHardFloorKbps);
         const int softFloor = std::max(kHardFloorKbps, userK * kSoftFloorPct / 100);
@@ -119,7 +127,7 @@ public:
         // with a healthy viewer present a single weak viewer cannot lower the stream by more than half
         if (o.validViewers > bad && bad > 0) floorK = std::max(floorK, userK / 2);
 
-        if (anyBad && evidence > 0 && (persistent || sevPersist)) {
+        if (capacityCut || lossCut) {
             clean_ = 0;
             // measured receive rate (weakest viewer with evidence)
             int rxMin = 0;
@@ -127,6 +135,7 @@ public:
                 if (s->rxKbps > 0 && (s->lossPermille > 25 || s->queueDelayMs > 70)) rxMin = rxMin ? std::min(rxMin, s->rxKbps) : s->rxKbps;
             o.reason = severe > 0 && delayBad == 0 ? Reason::NetworkLoss
                        : delayBad > 0 ? Reason::NetworkDelay : Reason::ViewerCapacity;
+            if (!capacityCut && delayBad == 0) o.reason = Reason::NetworkLoss;
             if (rxMin > 0 && in.sentKbps > 0 && rxMin < in.sentKbps * 80 / 100) o.reason = Reason::ViewerCapacity;
             if (mode_ == Mode::Fixed) {
                 o.insufficient = true;
@@ -139,7 +148,7 @@ public:
                 if (rxMin > 0) t = std::min(t, std::max(rxMin * 9 / 10, 1));
                 // no hard floor while a healthy viewer exists (a weak viewer cannot pull everyone to the floor)
                 const bool shielded = o.validViewers > bad;
-                const int lim = (!shielded && floorTicks_ >= kHardFloorAfterTicks) ? kHardFloorKbps : floorK;
+                const int lim = (capacityCut && !shielded && floorTicks_ >= kHardFloorAfterTicks) ? kHardFloorKbps : floorK;
                 if (t <= lim) { t = lim; ++floorTicks_; } else floorTicks_ = 0;
                 if (rxMin > 0) lastGood_ = std::max(lastGood_, std::min(userK, rxMin * 95 / 100));
                 target_ = std::max(std::min(t, target_), kHardFloorKbps);
@@ -193,6 +202,7 @@ private:
     int user_ = 0;
     int target_ = 0;
     unsigned window_ = 0;
+    unsigned heavyWindow_ = 0;
     int windowN_ = 0;
     int clean_ = 0;
     int lastGood_ = 0;

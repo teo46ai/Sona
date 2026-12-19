@@ -2557,6 +2557,19 @@ void Server::housekeeping() {
                     (unsigned long long)(rtxSent_ - lastRtx_), (unsigned long long)udpDropped_,
                     (unsigned long long)udpRateLimited_, (unsigned long long)udpRejected_,
                     (unsigned long long)rtxGlobalLimited_, (unsigned long long)udpPktIn_, (unsigned long long)udpPktOut_);
+            // Upload loss (client -> server), per user: separates a bad uplink / server receive drops from download loss.
+            for (const auto& [id, s] : users_) {
+                if (!s->opener) continue;
+                uint64_t expected = 0, received = 0;
+                s->opener->takeLossWindow(expected, received);
+                if (expected < 200 || received >= expected) continue;
+                const double pct = 100.0 * double(expected - received) / double(expected);
+                const bool streaming = (s->user.flags & proto::FlagStreaming) != 0;
+                if (pct < 1.0 && !streaming) continue;
+                logLine("uplink loss: %s %.1f%% (%llu of %llu packets)%s", s->user.name.c_str(), pct,
+                        (unsigned long long)(expected - received), (unsigned long long)expected,
+                        streaming ? " [streaming]" : "");
+            }
             if (storage_.sqliteMode()) {
                 const auto& ss = storage_.stats();
                 logLine("storage (sqlite): WAL %lld KB (peak %lld KB), checkpoints %llu (failed %llu), max %llu µs, total %.1f ms, write errors %llu, pending frames peak %llu, WAL>256MB warnings %llu",

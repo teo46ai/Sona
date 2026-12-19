@@ -231,6 +231,8 @@ python3 tests/server_smoke.py 127.0.0.1 7777 <şifre>
 SONA_STORAGE=sqlite python3 tests/server_long_chat.py build/server/telsiz-server 17801 /tmp/long
 # Eski sunucu ikilisiyle uyumluluk (önceki sürüm kaynağından derlenmiş ikili gerekir)
 python3 tests/server_long_chat_compat.py <eski telsiz-server> 17841 /tmp/long-old
+# Yükleme yönü kaybı günlüğü (sunucu stats_interval = 2 ile çalışıyor olmalı)
+python3 tests/server_uplink_loss.py 127.0.0.1 7777 <şifre> <sunucu günlük dosyası>
 ```
 25+ adım: yanlış şifre, çift ad, UDP Hello, ses iletimi, sohbet/geçmiş, DM, avatar/banner, devam ettirilebilir dosya
 yükleme/indirme, silme yetkisi, görüntü + NACK, oda adı/rengi/simgesi, okundu, etkinlik kataloğu/başlatma/durum.

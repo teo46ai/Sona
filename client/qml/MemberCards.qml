@@ -8,7 +8,6 @@ import QtQuick.Layouts
 Rectangle {
     id: root
     color: Theme.bg1
-    signal watchRequested(int userId)
 
     readonly property bool inDm: app.currentDm !== ""
     readonly property var members: inDm ? (app.dmPeerInfo.name ? [app.dmPeerInfo] : []) : app.roomMembers
@@ -219,10 +218,8 @@ Rectangle {
                 onClicked: {
                     if (root.inDm) return
                     if (card.isSelf) window.openSettings(0)
-                    else if (card.live) {
-                        if (!card.watching) app.watchStream(card.u.userId)
-                        root.watchRequested(card.u.userId)
-                    } else window.showProfile(card.u.name, cardMa, cardMa.mouseX + 12, cardMa.mouseY)
+                    else if (card.live) app.watchStream(card.u.userId)
+                    else window.showProfile(card.u.name, cardMa, cardMa.mouseX + 12, cardMa.mouseY)
                 }
                 onDoubleClicked: if (!root.inDm && !card.isSelf) app.openDm(card.u.name)
             }

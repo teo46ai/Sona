@@ -1911,6 +1911,7 @@ void AppController::watchStream(quint32 userId) {
     if (userId == myId_ || !control_->isConnected()) return;
     auto uit = users_.find(userId);
     if (uit == users_.end() || !(uit->second.flags & proto::FlagStreaming)) return;
+    emit watchRequested();
     if (receivers_.contains(userId)) return;
     // sole owner is ReceiverSet (unique_ptr); NO QObject parent. Created on the main thread (affinity: GUI)
     auto rx = std::make_unique<StreamReceiver>(userId, nullptr);

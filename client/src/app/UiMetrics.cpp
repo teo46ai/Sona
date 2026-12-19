@@ -736,6 +736,23 @@ void UiMetrics::nextStep() {
             });
         };
         (*step)();
+    } else if (cmd == "stagecheck") {         // stagecheck:<userId> stage switching and full screen exit (regression)
+        const quint32 uid = a.value(1).toUInt();
+        QObject* loader = win_ ? win_->findChild<QObject*>(QStringLiteral("mainLoader")) : nullptr;
+        QObject* view = loader ? loader->property("item").value<QObject*>() : nullptr;
+        if (!view) { qWarning("Error: stagecheck: main view not found"); nextStep(); return; }
+        const auto expect = [](bool ok, const char* what) { if (!ok) qWarning("Error: stagecheck: %s", what); };
+        app_->watchStream(uid);
+        expect(view->property("stageVisible").toBool(), "watching did not open the stage");
+        view->setProperty("preferStage", false);   // people cards
+        app_->watchStream(uid);                    // watch button on a card, already watched
+        expect(view->property("stageVisible").toBool(), "watch button did not return to the stage");
+        QMetaObject::invokeMethod(win_, "toggleStageFullscreen");
+        expect(win_->property("stageFullscreen").toBool(), "full screen not entered");
+        app_->unwatchStream(uid);                  // last stream gone while in full screen
+        expect(!win_->property("stageFullscreen").toBool(), "full screen kept after the last stream ended");
+        write(QJsonObject{{"type", "stagecheck"}});
+        after(500);
     } else if (cmd == "reconnect") {          // reconnect:<n> close/reconnect to the same server
         beginPhase(cmd);
         const QStringList p = qEnvironmentVariable("TELSIZ_AUTOCONNECT").split('|');

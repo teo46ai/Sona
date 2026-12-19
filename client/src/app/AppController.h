@@ -407,6 +407,8 @@ signals:
     void remoteAttachmentFailed(const QString& url, const QString& reason);
     void inputLevelChanged();
     void usersChanged();
+    // The user asked to watch a stream (new or already watched): the view shows the stage.
+    void watchRequested();
     void focusedStreamChanged();
     void statsTick();
     void micTestChanged();

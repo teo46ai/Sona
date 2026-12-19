@@ -24,6 +24,7 @@ ApplicationWindow {
     readonly property bool showMain: inSession || (app.connectionState === 1 && app.autoConnecting)
     readonly property bool maximized: frame.maximized || visibility === Window.Maximized
     property bool stageFullscreen: false
+    onInSessionChanged: if (!inSession && stageFullscreen) toggleStageFullscreen()   // the main view (and its stream) is gone
     property alias toastItem: toast
 
     palette.toolTipBase: Theme.tooltipBg

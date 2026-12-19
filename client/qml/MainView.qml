@@ -18,7 +18,15 @@ Item {
 
     onHasStreamsChanged: if (hasStreams) preferStage = true
     // Resource management: when the stage is invisible (people cards view) receivers can pause presentation (decoding continues)
-    onStageVisibleChanged: app.setStageVisible(stageVisible)
+    onStageVisibleChanged: {
+        app.setStageVisible(stageVisible)
+        // the last stream ended in full screen: the title bar and the exit button must come back
+        if (!stageVisible && stageFullscreen) window.toggleStageFullscreen()
+    }
+    Connections {
+        target: app
+        function onWatchRequested() { root.preferStage = true }
+    }
     Component.onCompleted: app.setStageVisible(stageVisible)
     function openActivities() { actPanel.open() }
 
@@ -301,7 +309,6 @@ Item {
                     // left: cards of people in the room (or the DM person's profile) — width adjustable by dragging
                     MemberCards {
                         visible: !root.stageVisible
-                        onWatchRequested: root.preferStage = true
                         Layout.fillHeight: true
                         Layout.preferredWidth: Math.max(root.membersMin, Math.min(root.membersMax, root.membersWidth))
                     }

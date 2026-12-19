@@ -3,6 +3,12 @@
 > Her madde **kaynak koddan doğrulanmıştır**. Doğrulanamayan iddialar "doğrulanmadı" diye işaretlenir.
 > Düzeltme yaparken ilgili satırı güncelle veya sil.
 
+## İterasyon 24.10 sınırları (paket kaybı)
+
+- "Gece var, sabah yok" biçimindeki kaybın kök nedeni **bilinmiyor**. Sunucunun `uplink loss` satırı ve `KURULUM.md`'deki komutlarla
+  kayıp anında ölçülmeli. Kalıcı ağır kayıpta bit hızı düşürme yalnız sentetik testle doğrulandı; gerçek ağda **doğrulanmadı**.
+- Pacer tabanı (12 Mbps; ilk sürümde 6 Mbps) ve tek XOR paritesi (art arda 2+ kaybı onaramaz) değiştirilmedi; ölçüm bekliyor.
+
 ## İterasyon 24.6 sınırları
 
 - Kurulum sihirbazı WSL'de denendi; gerçek VPS'te ve gerçek Let's Encrypt ile **doğrulanmadı**. Düşük bellekli derlemede takılmanın nedeni olarak swap darboğazı **varsayımdır**.
